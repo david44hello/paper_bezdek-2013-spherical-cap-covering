@@ -1,0 +1,116 @@
+\begin{tikzpicture}[>=Latex, font=\small]
+
+\begin{scope}[xshift=0cm]
+  \node[anchor=south, font=\bfseries\small, align=center] at (0, 2.95)
+    {(a) Concentric weighted-centroid ball\strut\\$B(q, M(K)) \subseteq K$ on $\mathbb{S}^3$\strut};
+
+  \def\Rcap{2.60}
+  \fill[gray!8] (0,0) circle (\Rcap);
+  \draw[black!70, thick] (0,0) circle (\Rcap);
+
+  \begin{scope}
+    \clip (0,0) circle (\Rcap);
+    \fill[blue!10] (-0.55, -1.10) -- (-0.20, 2.90) -- (3.0, 2.90) -- (3.0, -1.25) -- cycle;
+    \draw[red!70!black, very thick] (-0.62, -2.7) -- (-0.22, 2.75);
+    \draw[blue!55!black, thick] (-0.50, -1.10) -- (2.8, -1.26);
+  \end{scope}
+
+  \draw[orange!85!black, line width=2.8pt] (-28.1:\Rcap) arc (-28.1:95.1:\Rcap);
+
+  \coordinate (Q) at (0.94, 0.45);
+  \fill[green!28!teal!25, draw=green!40!black, very thick] (Q) circle (1.12);
+
+  \coordinate (F) at (-0.38, 0.54);
+  \draw[green!35!black, thick, <->] (F) -- (Q);
+  \node[anchor=south, font=\scriptsize\bfseries, text=green!25!black]
+    at (0.76, 0.62) {$\alpha \ge M(K)$};
+
+  \draw[->, red!70!black, very thick] (-0.47, -0.78) -- (0.20, -0.83);
+  \node[anchor=west, font=\scriptsize\bfseries, text=red!70!black] at (0.22, -0.83) {$w$};
+
+  \fill[black] (-0.06, -0.02) circle (1.8pt);
+  \node[anchor=north east, font=\scriptsize\bfseries] at (-0.12, -0.06) {$o$};
+  \fill[green!30!black] (Q) circle (2.2pt);
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!25!black] at (1.02, 0.45) {$q$};
+
+  \node[font=\footnotesize\bfseries, text=blue!55!black] at (1.84, 1.48) {$K$};
+  \node[font=\scriptsize\bfseries, scale=0.88, text=green!25!black] at (0.90, -0.20) {$B(q, M(K))$};
+  \node[anchor=south west, font=\scriptsize\bfseries, text=orange!80!black] at (42:2.70) {$A = K \cap \partial B(o,a)$};
+  \node[anchor=east, font=\scriptsize\bfseries, text=red!70!black] at (-0.42, 2.00) {$\partial H_w$};
+  \node[anchor=north east, font=\scriptsize, text=black!75] at (-132:2.72) {$B(o,a)$};
+
+  \draw[black!65, dashed, ->] (-0.06, -0.02) -- (152:\Rcap);
+  \node[anchor=south, font=\scriptsize, text=black!75] at (152:1.42) {$a$};
+\end{scope}
+
+\begin{scope}[xshift=7.9cm]
+  \node[anchor=south, font=\bfseries\small, align=center] at (0, 2.95)
+    {(b) Cylinder lift $\smash{\widetilde{K}}_i = (C_i \times \mathbb{R}) \cap B_{\mathbb{S}^3}(o,a)$\strut\\($\mathbb{S}^2 \hookrightarrow \mathbb{S}^3$)\strut};
+
+  \def\cx{0}
+  \def\cy{-0.25}
+  \def\rx{2.50}
+  \def\ry{0.88}
+
+  \fill[gray!6] (\cx,\cy) circle (\rx);
+  \draw[black!65, thick] (\cx,\cy) circle (\rx);
+
+  \fill[blue!6] (\cx,\cy) ellipse (\rx cm and \ry cm);
+  \draw[blue!55!black, thick, densely dashed] (\cx-\rx,\cy) arc (180:0:\rx cm and \ry cm);
+  \draw[blue!55!black, thick] (\cx-\rx,\cy) arc (180:360:\rx cm and \ry cm);
+
+  \draw[black!55, ->] (0, \cy-2.35) -- (0, \cy+2.85);
+  \node[anchor=west, font=\scriptsize] at (0.06, \cy+2.75) {extra coord.\ $x_4$};
+
+  \coordinate (B1) at (0.28, -0.78);
+  \coordinate (B2) at (1.52, -0.72);
+  \coordinate (B3) at (1.80, -0.22);
+  \coordinate (B4) at (1.02,  0.14);
+  \coordinate (B5) at (0.24, -0.20);
+
+  \coordinate (T1) at (0.28, 1.46);
+  \coordinate (T2) at (1.52, 1.18);
+  \coordinate (T3) at (1.80, 0.85);
+  \coordinate (T4) at (1.02, 1.56);
+  \coordinate (T5) at (0.24, 1.66);
+
+  \draw[orange!70!black, dashed] (B5) -- (T5);
+  \draw[orange!70!black, dashed] (B4) -- (T4);
+  \draw[orange!70!black, dashed] (T5) .. controls (0.63, 1.68) .. (T4) .. controls (1.44, 1.28) .. (T3);
+  \draw[orange!70!black, dashed] (T5) -- (T1);
+
+  \fill[orange!22, draw=orange!80!black, very thick]
+    (B1) -- (B2) -- (B3) -- (B4) -- (B5) -- cycle;
+
+  \fill[orange!14, fill opacity=0.60] (B1) -- (T1) .. controls (0.92, 1.40) .. (T2) -- (B2) -- cycle;
+  \fill[orange!10, fill opacity=0.50] (B2) -- (T2) .. controls (1.68, 1.04) .. (T3) -- (B3) -- cycle;
+  \draw[orange!80!black, thick] (B1) -- (T1);
+  \draw[orange!80!black, thick] (B2) -- (T2);
+  \draw[orange!80!black, thick] (B3) -- (T3);
+
+  \draw[orange!85!black, very thick] (T1) .. controls (0.92, 1.40) .. (T2) .. controls (1.68, 1.04) .. (T3);
+  \draw[orange!70!black, thick] (T1) -- (T5) .. controls (0.63, 1.68) .. (T4) .. controls (1.44, 1.28) .. (T3);
+
+  \coordinate (P) at (1.02, 0.78);
+  \coordinate (Qbase) at (1.02, -0.36);
+  \fill[green!30!teal!30, draw=green!35!black, thick] (P) circle (0.40);
+  \fill[green!30!black] (P) circle (1.8pt);
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!25!black] at (1.08, 0.84) {$p$};
+
+  \fill[green!35!teal!35, draw=green!35!black, thick] (Qbase) ellipse (0.50 cm and 0.21 cm);
+  \fill[green!30!black] (Qbase) circle (1.8pt);
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!25!black] at (1.07, -0.36) {$q$};
+
+  \draw[->, very thick, green!30!black, densely dashed] (1.02, 0.70) -- (1.02, -0.28);
+
+  \fill[black] (0, \cy) circle (1.8pt);
+  \node[anchor=east, font=\scriptsize\bfseries] at (-0.08, \cy-0.05) {$o$};
+
+  \node[anchor=east, font=\scriptsize\bfseries, text=blue!55!black] at (-0.65, -0.45) {$B_{\mathbb{S}^2}(o,a)$};
+  \node[anchor=west, font=\scriptsize\bfseries, text=orange!75!black] at (1.86, 0.58) {$\widetilde{K}_i$};
+  \node[anchor=north west, font=\scriptsize\bfseries, text=orange!80!black] at (1.62, -1.04) {$K_i$};
+  \draw[->, orange!75!black, thin] (1.64, -1.04) -- (1.42, -0.74);
+  \node[anchor=south east, font=\scriptsize, text=black!75] at (-1.75, 1.78) {$B_{\mathbb{S}^3}(o,a)$};
+\end{scope}
+
+\end{tikzpicture}

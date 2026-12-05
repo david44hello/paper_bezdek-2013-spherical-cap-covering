@@ -1,0 +1,59 @@
+\begin{tikzpicture}
+\begin{axis}[
+    width=13.0cm,
+    height=8.0cm,
+    xmin=0, xmax=1.64,
+    ymin=0.25, ymax=1.12,
+    xlabel={Cap angular radius $a$ (radians)},
+    ylabel={Guaranteed covering ratio $\sum r_i / a$},
+    xtick={0, 0.3927, 0.7854, 1.0996, 1.2566, 1.5708},
+    xticklabels={$0$, $\frac{\pi}{8}$, $\frac{\pi}{4}$, $\frac{7\pi}{20}$, $\frac{2\pi}{5}$, $\frac{\pi}{2}$},
+    ytick={0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 1.00},
+    grid=major,
+    grid style={gray!22, line width=0.4pt},
+    legend style={at={(0.46,0.985)}, anchor=north, font=\tiny, fill=white, fill opacity=0.96, draw=gray!60, cells={anchor=west}},
+    tick label style={font=\scriptsize},
+    label style={font=\small\bfseries},
+    clip=true
+]
+
+\addplot[ultra thick, blue!75!black, forget plot] coordinates {(0,1) (0.02, 0.98033)};
+\addplot[domain=0.02:1.5708, samples=160, ultra thick, blue!75!black]
+  {2*sin(deg(x/2)) / (x * (2*sin(deg(x/2)) + cos(deg(x/2))))};
+\addlegendentry{NEW bound $B(a)/a = \frac{2}{a(2+\cot(a/2))}$ (all $d$, Hilbert)}
+
+\addplot[domain=0.44:1.5708, samples=140, very thick, dashed, orange!85!black]
+  {(pi / x) * (2 - 3*cos(deg(x)) + (cos(deg(x)))^3) / 4};
+\addlegendentry{Bezdek--Schneider volume ratio $R_4(a)$ on $\mathbb{S}^4$}
+
+\addplot[domain=0.68:1.5708, samples=120, very thick, dashdotted, violet!80!black]
+  {(8 / (3 * x)) * (3*x/8 - sin(deg(2*x))/4 + sin(deg(4*x))/32)};
+\addlegendentry{Bezdek--Schneider volume ratio $R_5(a)$ on $\mathbb{S}^5$}
+
+\addplot[domain=0:1.5708, samples=2, red!75!black, dotted, line width=0.95pt] {0.489898};
+\addlegendentry{Steinhagen: $1/c_4$, $1/c_5$, and $1/\sqrt{6} \ge 1/c_d$ ($d \ge 6$)}
+\addplot[domain=0:1.5708, samples=2, red!75!black, dotted, line width=0.95pt, forget plot] {0.447214};
+\addplot[domain=0:1.5708, samples=2, red!75!black, dotted, line width=0.95pt, forget plot] {0.408248};
+
+\node[anchor=south west, font=\tiny\bfseries, scale=0.88, text=red!70!black] at (axis cs:0.02, 0.494) {$1/c_4 = \sqrt{6}/5 \approx 0.490$};
+\node[anchor=west, font=\tiny\bfseries, scale=0.82, text=red!70!black] at (axis cs:0.02, 0.468) {$1/c_5 = 1/\sqrt{5} \approx 0.447$};
+\node[anchor=north west, font=\tiny\bfseries, scale=0.88, text=red!70!black] at (axis cs:0.02, 0.403) {$1/\sqrt{6} \approx 0.408 \ge 1/c_d$ ($d \ge 6$)};
+
+\addplot[only marks, mark=*, mark size=2.9pt, draw=black, fill=orange!90!black, forget plot] coordinates {(1.09956, 0.50082)};
+\addplot[only marks, mark=square*, mark size=2.7pt, draw=black, fill=violet!85!black, forget plot] coordinates {(1.25664, 0.47138)};
+\addplot[only marks, mark=diamond*, mark size=3.1pt, draw=black, fill=blue!80!black, forget plot] coordinates {(1.5708, 0.42441)};
+
+\node[anchor=south west, font=\tiny, scale=0.75, fill=white, fill opacity=0.96, text opacity=1, draw=orange!75!black, inner sep=1.5pt, rounded corners=1.2pt]
+  (c4) at (axis cs:0.03, 0.545) {$d=4$ split $a_0=\frac{7\pi}{20}$: $\approx 0.5008 > \frac{1}{2} > \frac{1}{c_4}+0.01$};
+\draw[->, >=Latex, orange!75!black, line width=0.75pt] (c4.south east) to[out=-10, in=176] (axis cs:1.08, 0.502);
+
+\node[anchor=west, font=\tiny, fill=white, fill opacity=0.96, text opacity=1, draw=violet!75!black, inner sep=2pt, rounded corners=1.2pt]
+  (c5) at (axis cs:0.03, 0.305) {$d=5$ split $a_1=\frac{2\pi}{5}$: $\approx 0.471 > 0.46 > \frac{1}{c_5}+0.01$};
+\draw[->, >=Latex, violet!75!black, line width=0.75pt] (c5.east) -- (axis cs:1.242, 0.463);
+
+\node[anchor=east, font=\tiny, fill=white, fill opacity=0.96, text opacity=1, draw=blue!75!black, inner sep=1.8pt, rounded corners=1.2pt]
+  (c6) at (axis cs:1.60, 0.305) {$d \ge 6$: $\frac{4}{3\pi} \approx 0.424 > \frac{1}{\sqrt{6}}+0.01$};
+\draw[->, >=Latex, blue!75!black, line width=0.75pt] (c6.north east) -- (axis cs:1.570, 0.412);
+
+\end{axis}
+\end{tikzpicture}
