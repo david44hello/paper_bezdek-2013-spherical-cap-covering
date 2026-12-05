@@ -5,9 +5,11 @@ Author: Dave Goel
 ## Papers (Version 1 — Pure-Hand, Computer-Free)
 
 - **Focused article (19 pages):** `bezdek_cap_covering_focused_v1.01_84b751cc.pdf`
+  - Hexagon Math: https://hexagonmath.org/2612.00530
   - Zenodo (all versions): https://doi.org/10.5281/zenodo.24866581
   - Clean LaTeX source: `tex/short/`
 - **Expanded edition (37 pages):** `bezdek_cap_covering_expanded_v1.00_15efd047.pdf`
+  - Hexagon Math: https://hexagonmath.org/2612.00531
   - Zenodo (all versions): https://doi.org/10.5281/zenodo.24866573
   - Clean LaTeX source: `tex/expanded/`
 
