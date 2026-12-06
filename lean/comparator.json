@@ -1,0 +1,41 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "BezdekCapRegistry.clipped_unclipped_equiv",
+    "BezdekCapRegistry.theorem_1_1_s2s3",
+    "BezdekCapRegistry.theorem_1_1_eq_single_cap",
+    "BezdekCapRegistry.theorem_1_1_eq_lunes",
+    "BezdekCapRegistry.theorem_1_2_s3_ball",
+    "BezdekCapRegistry.MFunc_nonneg",
+    "BezdekCapRegistry.MFunc_countable_subadditive",
+    "BezdekCapRegistry.vol_s3_cap",
+    "BezdekCapRegistry.area_s3_cap_rim",
+    "BezdekCapRegistry.MFunc_full_cap",
+    "BezdekCapRegistry.contactWeight_eq_tan",
+    "BezdekCapRegistry.contactWeight_pi_div_two",
+    "BezdekCapRegistry.theorem_1_3a_hilbert_dim_free",
+    "BezdekCapRegistry.theorem_1_3b_hilbert_large_cap",
+    "BezdekCapRegistry.theorem_1_3c_steinhagen_gap",
+    "BezdekCapRegistry.theorem_1_3c_steinhagen_gap_ge_6",
+    "BezdekCapRegistry.theorem_1_4_higher_d",
+    "BezdekCapRegistry.proposition_2_1_bbl_trace",
+    "BezdekCapRegistry.lemma_3_1_s3_proj",
+    "BezdekCapRegistry.remark_3_2_dimensional_descent",
+    "BezdekCapRegistry.lemma_4_1_balanced_contact",
+    "BezdekCapRegistry.proposition_4_2_finite_dim_free",
+    "BezdekCapRegistry.hilbert_inradius_eq_dist_normal_hull",
+    "BezdekCapRegistry.bezdek_schneider_large_cap",
+    "BezdekCapRegistry.dimFreeBound_concavity_and_min",
+    "BezdekCapRegistry.bezdekSchneiderRatio_strictMonoOn",
+    "BezdekCapRegistry.borell_brascamp_lieb_marginal",
+    "BezdekCapRegistry.bezdek_schneider_vol_inradius"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
