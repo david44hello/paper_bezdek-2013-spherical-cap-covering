@@ -189,11 +189,11 @@ alignment:
     module: RegistryChallenge
     status: proved
     note: Proves B(o,a) is closed spherically convex with spherical inradius a for all d >= 1 and 0 < a <= pi/2.
-  - source: Theorem 1.1 Multi-lune equality case at a = pi/2
+  - source: Theorem 1.1 Multi-lune equality case at a = pi/2 (consecutive sectors of a strictly increasing partition of [0, pi])
     lean: BezdekCapRegistry.theorem_1_1_eq_lunes
     module: RegistryChallenge
     status: proved
-    note: Proves lunes sharing a common (d-2)-sphere in partial B(o,pi/2) cover B(o,pi/2) with inradius sum pi/2 for all d >= 2.
+    note: Proves that lunes formed from consecutive sectors of any strictly increasing partition 0 = theta_0 < ... < theta_m = pi of [0, pi] (sharing the common (d-2)-sphere orthogonal to o and e_1 in partial B(o,pi/2)) are closed spherically convex, lie in and cover B(o,pi/2), and have inradius sum pi/2 for all d >= 2.
   - source: Theorem 1.2 Concentric weighted-centroid ball on S^3 (0 < a <= pi/2)
     lean: BezdekCapRegistry.theorem_1_2_s3_ball
     module: RegistryChallenge
@@ -259,11 +259,11 @@ alignment:
     module: RegistryChallenge
     status: proved
     note: Unconditional general-d projection inequality with exact -(d-3)/(1+s) defect.
-  - source: Proposition 2.1 Weighted spherical trace inequality (d >= 3, 0 < a < pi/2)
+  - source: Proposition 2.1 Weighted spherical trace inequality (d >= 3, 0 < a < pi/2, 2-plane projection and smooth positive weight on [0, 1 + eps_0])
     lean: BezdekCapRegistry.proposition_2_1_bbl_trace
     module: RegistryChallenge
     status: proved
-    note: Unconditional weighted spherical trace inequality for all Lipschitz test functions with zero weighted mean.
+    note: Unconditional weighted spherical trace inequality for projection norm s(X) = projNorm E X onto any two-dimensional subspace E <= R^{d+1}, any smooth positive weight m on [0, 1 + eps_0] (for some eps_0 > 0) whose inverse power m^{-1/(d+1)} is convex and nondecreasing on [0, 1 + eps_0], and every Lipschitz test function f on S^d with zero m(s)-weighted mean on K.
   - source: Lemma 3.1 S^3 projection inequality (0 < a < pi/2)
     lean: BezdekCapRegistry.lemma_3_1_s3_proj
     module: RegistryChallenge
