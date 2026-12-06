@@ -51,6 +51,52 @@ sources:
   type: paper
   location: https://hexagonmath.org/2612.00531
   relationship: background
+- title: Lectures on Sphere Arrangements - the Discrete Geometric Side
+  authors:
+  - Károly Bezdek
+  id: 10.1007/978-1-4614-8118-8
+  type: book
+  location: https://doi.org/10.1007/978-1-4614-8118-8
+  relationship: background
+  note: >-
+    Fields Institute Monographs, vol. 32, Springer, New York, 2013. Origin of Bezdek's (2013)
+    spherical cap covering problem addressed by this formalization.
+- title: On extensions of the Brunn-Minkowski and Prékopa-Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation
+  authors:
+  - Herm Jan Brascamp
+  - Elliott H. Lieb
+  id: 10.1016/0022-1236(76)90004-5
+  type: paper
+  location: https://doi.org/10.1016/0022-1236(76)90004-5
+  relationship: formalizes
+  note: >-
+    J. Funct. Anal. 22(4), 1976, 366-389. Formalizes Theorem 3.3 (critical (-1/N)-concave marginal
+    inequality for all N >= 1) unconditionally by coordinate induction in
+    BezdekCapRegistry.borell_brascamp_lieb_marginal.
+- title: Convex set functions in d-space
+  authors:
+  - Christer Borell
+  id: 10.1007/BF02018814
+  type: paper
+  location: https://doi.org/10.1007/BF02018814
+  relationship: independently-proves
+  note: >-
+    Period. Math. Hungar. 6(2), 1975, 111-136. Independently proves the critical (-1/N)-concave
+    marginal inequality for all N >= 1 via 1D coordinate induction in
+    BezdekCapRegistry.borell_brascamp_lieb_marginal.
+- title: Covering Large Balls with Convex Sets in Spherical Space
+  authors:
+  - Károly Bezdek
+  - Rolf Schneider
+  id: arXiv:1110.4316
+  type: paper
+  location: https://arxiv.org/abs/1110.4316
+  relationship: formalizes
+  note: >-
+    Beiträge Algebra Geom. 51(1), 2010, 229-235. Formalizes both Theorem 2 (spherical
+    volume-inradius inequality, BezdekCapRegistry.bezdek_schneider_vol_inradius, for all d >= 2)
+    and the large-cap covering theorem (BezdekCapRegistry.bezdek_schneider_large_cap, for
+    pi/2 <= a <= pi and all d >= 2).
 status:
   scope: >-
     Formalizes the Focused paper (v1.01, Hexagon 2612.00530, Zenodo 10.5281/zenodo.24866581, 19
