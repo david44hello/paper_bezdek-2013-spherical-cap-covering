@@ -1,0 +1,316 @@
+version: v0.4
+project:
+  name: Bezdek's (2013) Spherical Cap Covering Inequality Holds on the 2- and 3-Sphere
+  description: >-
+    This formalization proves unconditionally in Lean 4 from Lean's three standard axioms alone
+    (propext, Classical.choice, Quot.sound), with zero custom axioms, zero external mathematical
+    hypotheses, and zero sorry in lean/BezdekCap/ and lean/RegistrySolution.lean, 28 mapped
+    declarations covering all numbered main results and supporting statements of the paper: (1)
+    Bezdek's (2013) sharp spherical cap covering inequality on S^2 and S^3 for all 0 < a <= pi/2
+    including cap-clipped pieces and equality cases (Theorem 1.1); (2) the concentric
+    weighted-centroid inscribed ball theorem B_{S^3}(q, M(K)) <= K on S^3 (Theorem 1.2) together
+    with exact cap volume, rim area, and M-functional properties; (3) the dimension-free centered
+    contact lower bound on arbitrary real Hilbert spheres S(H) (dim H >= 2) for 0 < a <= pi/2, the
+    finite-section Hilbert-sphere extension of Bezdek-Schneider for pi/2 <= a <= pi (including
+    cap-clipped hemisphere covers at a = pi/2), and the strict +1/100 gap above the Steinhagen
+    inradius-to-half-width ratio 1/c_d in every finite dimension d >= 4 (Theorem 1.3(a,b,c)); (4)
+    the general-d (d >= 3) projection inequality isolating the -(d-3)/(1+s) defect (Theorem 1.4),
+    the weighted spherical trace inequality (Proposition 2.1), the S^3 projection inequality
+    (Lemma 3.1), general-d cone-cylinder dimensional descent (Remark 3.2), the balanced supporting
+    contact family (Lemma 4.1), the finite-dimensional centered contact bound (Proposition 4.2),
+    and the Hilbert-space bipolar inradius identity; and (5) self-contained unconditional Lean
+    proofs of the two cited classical inequalities used in the paper (the critical (-1/N)-concave
+    Borell-Brascamp-Lieb marginal theorem for all N >= 1 and the Bezdek-Schneider spherical
+    volume-inradius inequality for all d >= 2).
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.MG
+  - math.FA
+  - math.CA
+  msc2020:
+  - 52A55
+  - 52C17
+  - 52A40
+sources:
+- title: Bezdek's (2013) Spherical Cap Covering Inequality Holds on the 2- and 3-Sphere
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24866581
+  type: paper
+  location: https://hexagonmath.org/2612.00530
+  relationship: formalizes
+- title: 'Expanded Version of "Bezdek''s (2013) Spherical Cap Covering Inequality Holds on the 2- and 3-Sphere"'
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24866573
+  type: paper
+  location: https://hexagonmath.org/2612.00531
+  relationship: background
+- title: Lectures on Sphere Arrangements - the Discrete Geometric Side
+  authors:
+  - Károly Bezdek
+  id: 10.1007/978-1-4614-8118-8
+  type: book
+  location: https://doi.org/10.1007/978-1-4614-8118-8
+  relationship: background
+  note: >-
+    Fields Institute Monographs, vol. 32, Springer, New York, 2013. Origin of Bezdek's (2013)
+    spherical cap covering problem addressed by this formalization.
+- title: On extensions of the Brunn-Minkowski and Prékopa-Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation
+  authors:
+  - Herm Jan Brascamp
+  - Elliott H. Lieb
+  id: 10.1016/0022-1236(76)90004-5
+  type: paper
+  location: https://doi.org/10.1016/0022-1236(76)90004-5
+  relationship: formalizes
+  note: >-
+    J. Funct. Anal. 22(4), 1976, 366-389. Formalizes Theorem 3.3 (critical (-1/N)-concave marginal
+    inequality for all N >= 1) unconditionally by coordinate induction in
+    BezdekCapRegistry.borell_brascamp_lieb_marginal.
+- title: Convex set functions in d-space
+  authors:
+  - Christer Borell
+  id: 10.1007/BF02018814
+  type: paper
+  location: https://doi.org/10.1007/BF02018814
+  relationship: independently-proves
+  note: >-
+    Period. Math. Hungar. 6(2), 1975, 111-136. Independently proves the critical (-1/N)-concave
+    marginal inequality for all N >= 1 via 1D coordinate induction in
+    BezdekCapRegistry.borell_brascamp_lieb_marginal.
+- title: Covering Large Balls with Convex Sets in Spherical Space
+  authors:
+  - Károly Bezdek
+  - Rolf Schneider
+  id: arXiv:1110.4316
+  type: paper
+  location: https://arxiv.org/abs/1110.4316
+  relationship: formalizes
+  note: >-
+    Beiträge Algebra Geom. 51(1), 2010, 229-235. Formalizes both Theorem 2 (spherical
+    volume-inradius inequality, BezdekCapRegistry.bezdek_schneider_vol_inradius, for all d >= 2)
+    and the large-cap covering theorem (BezdekCapRegistry.bezdek_schneider_large_cap, for
+    pi/2 <= a <= pi and all d >= 2).
+status:
+  scope: >-
+    Formalizes the Focused paper (v1.01, Hexagon 2612.00530, Zenodo 10.5281/zenodo.24866581, 19
+    pp.) in Lean 4.35.0: all 28 mapped declarations in BezdekCap.Paper.Statements are proved
+    unconditionally from Lean's three standard axioms alone (propext, Classical.choice,
+    Quot.sound), with zero custom axioms, zero external hypotheses, and zero sorry anywhere in
+    lean/BezdekCap/ or lean/RegistrySolution.lean. The self-contained Mathlib-only Palomar
+    challenge (lean/RegistryChallenge.lean, 496 lines / 23.4 KiB, namespace BezdekCapRegistry)
+    compares all 28 unconditional declarations directly against lean/RegistrySolution.lean
+    (which discharges every statement in one line from BezdekCap.Paper.Statements), and the
+    companion 28-target comparator under comparator/ compares comparator/Challenge.lean directly
+    against BezdekCap. Explicitly NOT formalized in Lean: historical literature background in
+    Section 1, the pointer remark to the companion Expanded edition (Hexagon 2612.00531, Zenodo
+    10.5281/zenodo.24866573), and Conjecture 6.1 / Open Problem 6.2 in Section 6 (open problems).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, Google Gemini sessions authored the Lean 4 formalization and
+      audit scripts; a separate Google Gemini session independently audited definitions/statements
+      and ran cold builds, kernel replay, and comparator verification; and a separate OpenAI Codex
+      session independently audited statement fidelity against the paper (no shared writing role).
+fidelity:
+  divergences: >-
+    None on any of the 28 mapped declarations (all numbered theorems, propositions, lemmas,
+    remarks, and mapped running-text formulas). Both cited classical inequalities used in the
+    paper's proofs (Brascamp-Lieb 1976 Theorem 3.3 / Borell 1975 critical marginal quasiconcavity
+    and Bezdek-Schneider 2010 Theorem 2 spherical volume-inradius inequality) are proved
+    unconditionally in Lean from Mathlib, so all 28 exported statements carry zero external
+    hypotheses. Scope and proof-route precisions documented in lean/WHAT_TO_READ.md,
+    lean/AUDIT_NOTES.md, lean/CLAIM_MAP.tsv, and lean/PROOF_STEPS.tsv: (1) public dimFreeBound a
+    agrees with B(a) on every positive radius a in (0, pi/2] appearing in the theorems, while
+    Lean's totalized division by zero gives dimFreeBound 0 = 1 rather than the continuous
+    extension B(0) = 0 (implemented separately inside SteinhagenGap.lean as dimFreeExt); (2)
+    bezdek_schneider_vol_inradius proves the volume-inradius inequality used by the paper, while
+    the historical characterization of equality for convex bodies is outside the mapped result;
+    (3) in the dim H = 2 circle case of Theorem 1.3(b), HilbertTransfer.lean uses the angular
+    measure bound length(K_i) <= 2*r(K_i) directly, covering both closed arcs and empty-interior
+    sets such as antipodal endpoints of a semicircle; (4) Proposition 4.2 solves the 2x2 linear
+    system (I - P)v = b in FiniteDimFree.lean via positive determinant and Cramer's rule rather
+    than summing the Neumann series explicitly; (5) Proposition 2.1 smooths Lipschitz functions
+    via Euclidean radial bump convolution at a generic radius r_0 in (3/4, 5/4) via polar Fubini
+    and Rademacher's theorem rather than zonal spherical convolution; and (6) Theorem 1.2
+    formalizes the slice coarea density bound rho_E <= 1/2 directly in integral form over angular
+    intervals.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  - Google Gemini
+  notes: >-
+    An independent verifier executed cold bash scripts/check.sh from empty (3,017 jobs, 3.13 GiB
+    peak RSS, 28/28 standard axioms alone), whole-library kernel_replay.sh (26 declaration-bearing
+    modules, 54,693 exported records, 6/6 configured export checkers: leanchecker,
+    leanchecker-paranoid, lean4lean, bundled nanoda, con-leche, con-ron), a separate standalone
+    nanoda 0.4.32 run on the retained export (56,767 declarations), 3-mode 28-target lake
+    comparator on comparator/Challenge.lean vs BezdekCap (standard, 6-kernel --paranoid, external
+    nanoda 0.4.32), 3-mode 28-target lake comparator on RegistryChallenge vs RegistrySolution
+    (standard, 6-kernel --paranoid, external nanoda 0.4.32), and a negative changed-definition
+    control (properly rejected, exit 1). An independent cross-model reader matched all 24
+    definitions, all 28 mapped declarations, and the signed verifier receipts against the posted
+    Focused v1.01 paper (Hexagon 2612.00530, Zenodo 10.5281/zenodo.24866581, PDF MD5
+    84b751cc9b1d64c119eb2735c0024332, TeX MD5 d731437ac0034b699d7eee7b7a112ce4), passing all 28
+    Lean theorems and machine receipts and identifying five documentation-only precisions
+    (dimFreeBound at radius zero, historical Bezdek-Schneider equality clause, S^1 antipodal
+    endpoints, Cramer's rule in Proposition 4.2, and separate standalone nanoda invocation), all
+    closed in documentation/map files with byte-identical Lean and comparator inputs verified by
+    independent readback.
+alignment:
+  namespace: BezdekCapRegistry
+  statements:
+  - source: Section 1 Clipping equivalence for closed spherically convex covers (0 < a <= pi/2)
+    lean: BezdekCapRegistry.clipped_unclipped_equiv
+    module: RegistryChallenge
+    status: proved
+    note: Proves clipping to B(o,a) preserves closed spherical convexity, coverage, and does not increase inradius sum in any real inner product space.
+  - source: Theorem 1.1 Sharp cap covering on S^2 and S^3 (0 < a <= pi/2)
+    lean: BezdekCapRegistry.theorem_1_1_s2s3
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional sharp bound sum r(K_i) >= sum r(K_i cap B(o,a)) >= a for d in {2,3} and 0 < a <= pi/2.
+  - source: Theorem 1.1 Single-cap equality case K_1 = B(o,a)
+    lean: BezdekCapRegistry.theorem_1_1_eq_single_cap
+    module: RegistryChallenge
+    status: proved
+    note: Proves B(o,a) is closed spherically convex with spherical inradius a for all d >= 1 and 0 < a <= pi/2.
+  - source: Theorem 1.1 Multi-lune equality case at a = pi/2 (consecutive sectors of a strictly increasing partition of [0, pi])
+    lean: BezdekCapRegistry.theorem_1_1_eq_lunes
+    module: RegistryChallenge
+    status: proved
+    note: Proves that lunes formed from consecutive sectors of any strictly increasing partition 0 = theta_0 < ... < theta_m = pi of [0, pi] (sharing the common (d-2)-sphere orthogonal to o and e_1 in partial B(o,pi/2)) are closed spherically convex, lie in and cover B(o,pi/2), and have inradius sum pi/2 for all d >= 2.
+  - source: Theorem 1.2 Concentric weighted-centroid ball on S^3 (0 < a <= pi/2)
+    lean: BezdekCapRegistry.theorem_1_2_s3_ball
+    module: RegistryChallenge
+    status: proved
+    note: Proves Vol(K) > 0, Q(K) != 0, B_{S^3}(Q(K)/|Q(K)|, M(K)) <= K, and r(K) >= M(K) unconditionally.
+  - source: Section 1 Nonnegativity of M-functional
+    lean: BezdekCapRegistry.MFunc_nonneg
+    module: RegistryChallenge
+    status: proved
+    note: Proves M(K) >= 0 for all 0 < a <= pi/2.
+  - source: Section 1 Countable subadditivity of M-functional
+    lean: BezdekCapRegistry.MFunc_countable_subadditive
+    module: RegistryChallenge
+    status: proved
+    note: Proves M(Union_n K_n) <= sum_n M(K_n) whenever summable.
+  - source: Section 1 & Section 3 S^3 cap volume formula
+    lean: BezdekCapRegistry.vol_s3_cap
+    module: RegistryChallenge
+    status: proved
+    note: Proves Vol(B(o,a)) = 2*pi*(a - sin a cos a) on S^3.
+  - source: Section 1 & Section 3 S^3 cap rim area formula
+    lean: BezdekCapRegistry.area_s3_cap_rim
+    module: RegistryChallenge
+    status: proved
+    note: Proves Area(partial B(o,a)) = 4*pi*sin^2 a on S^3 for 0 < a < pi/2.
+  - source: Section 1 & Section 3 Full-cap normalization M(B(o,a)) = a
+    lean: BezdekCapRegistry.MFunc_full_cap
+    module: RegistryChallenge
+    status: proved
+    note: Proves M(B(o,a)) = a for all 0 < a <= pi/2.
+  - source: Section 1 Contact weight tangent identity on [0, pi/2)
+    lean: BezdekCapRegistry.contactWeight_eq_tan
+    module: RegistryChallenge
+    status: proved
+    note: Proves contactWeight r = tan r / (1 + tan r) on [0, pi/2).
+  - source: Section 1 Contact weight endpoint value at pi/2
+    lean: BezdekCapRegistry.contactWeight_pi_div_two
+    module: RegistryChallenge
+    status: proved
+    note: Proves contactWeight (pi/2) = 1.
+  - source: Theorem 1.3(a) Dimension-free lower bound on any real Hilbert sphere (0 < a <= pi/2)
+    lean: BezdekCapRegistry.theorem_1_3a_hilbert_dim_free
+    module: RegistryChallenge
+    status: proved
+    note: Proves sum r_i >= sum contactWeight(r_i) >= 2/(2 + cot(a/2)) in any real Hilbert space with dim >= 2.
+  - source: Theorem 1.3(b) Hilbert-sphere extension of Bezdek-Schneider (pi/2 <= a <= pi)
+    lean: BezdekCapRegistry.theorem_1_3b_hilbert_large_cap
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof of sum r(K_i) >= a on any real Hilbert sphere (and clipped sum >= pi/2 at a = pi/2).
+  - source: Theorem 1.3(c) Strict +1/100 gap above Steinhagen ratio for all d >= 4
+    lean: BezdekCapRegistry.theorem_1_3c_steinhagen_gap
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof of (1/a) sum r(K_i cap B(o,a)) > 1/c_d + 1/100 for all d >= 4 and 0 < a <= pi/2.
+  - source: Theorem 1.3(c) Steinhagen gap for d >= 6 from Theorem 1.3(a) alone
+    lean: BezdekCapRegistry.theorem_1_3c_steinhagen_gap_ge_6
+    module: RegistryChallenge
+    status: proved
+    note: Direct deduction of the +1/100 gap for all d >= 6 from B(a)/a >= 4/(3*pi).
+  - source: Theorem 1.4 Higher-dimensional projection inequality (d >= 3, 0 < a < pi/2)
+    lean: BezdekCapRegistry.theorem_1_4_higher_d
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional general-d projection inequality with exact -(d-3)/(1+s) defect.
+  - source: Proposition 2.1 Weighted spherical trace inequality (d >= 3, 0 < a < pi/2, 2-plane projection and smooth positive weight on [0, 1 + eps_0])
+    lean: BezdekCapRegistry.proposition_2_1_bbl_trace
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional weighted spherical trace inequality for projection norm s(X) = projNorm E X onto any two-dimensional subspace E <= R^{d+1}, any smooth positive weight m on [0, 1 + eps_0] (for some eps_0 > 0) whose inverse power m^{-1/(d+1)} is convex and nondecreasing on [0, 1 + eps_0], and every Lipschitz test function f on S^d with zero m(s)-weighted mean on K.
+  - source: Lemma 3.1 S^3 projection inequality (0 < a < pi/2)
+    lean: BezdekCapRegistry.lemma_3_1_s3_proj
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional S^3 projection inequality int_K (2 - 3s) dV + cot a int_A (1 - s) dA <= 0.
+  - source: Remark 3.2 General-d dimensional descent via cone-cylinder lift
+    lean: BezdekCapRegistry.remark_3_2_dimensional_descent
+    module: RegistryChallenge
+    status: proved
+    note: Proves Bezdek's cap-clipped inequality on S^{d+1} implies it on S^d for every d >= 2 and 0 < a <= pi/2.
+  - source: Lemma 4.1 Balanced supporting contact family at maximal inball
+    lean: BezdekCapRegistry.lemma_4_1_balanced_contact
+    module: RegistryChallenge
+    status: proved
+    note: Existence of finite balanced unit tangent contact family u_j in q^perp with X.u_j <= tan(r)*(X.q) on K.
+  - source: Proposition 4.2 Finite-dimensional centered contact bound (d >= 1, 0 < a <= pi/2)
+    lean: BezdekCapRegistry.proposition_4_2_finite_dim_free
+    module: RegistryChallenge
+    status: proved
+    note: Proves sum r_i >= sum contactWeight(r_i) >= 2/(2 + cot(a/2)) in every finite dimension d >= 1.
+  - source: Section 4.2 Hilbert-space bipolar inradius identity
+    lean: BezdekCapRegistry.hilbert_inradius_eq_dist_normal_hull
+    module: RegistryChallenge
+    status: proved
+    note: Proves dist(0, cl conv N) = sin r(K) in any real Hilbert space with dim >= 2.
+  - source: Section 1 & Section 4.2 Finite-dimensional Bezdek-Schneider large-cap theorem
+    lean: BezdekCapRegistry.bezdek_schneider_large_cap
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof of sum r(K_i) >= a for all d >= 2 and pi/2 <= a <= pi.
+  - source: Section 4.2 & Section 6 Strict concavity of B(a), strict decrease and minimum 4/(3*pi) > 0.4244 of B(a)/a
+    lean: BezdekCapRegistry.dimFreeBound_concavity_and_min
+    module: RegistryChallenge
+    status: proved
+    note: Proves StrictConcaveOn B, StrictAntiOn (B(a)/a), lower bound 4/(3*pi), attained value at pi/2, and 0.4244 < 4/(3*pi) on (0, pi/2].
+  - source: Section 4.2 Strict monotonicity of Bezdek-Schneider ratio R_d(a)
+    lean: BezdekCapRegistry.bezdekSchneiderRatio_strictMonoOn
+    module: RegistryChallenge
+    status: proved
+    note: Proves R_d(a) is strictly increasing on (0, pi/2] for every d >= 2.
+  - source: Section 2 Critical (-1/N)-concave Borell-Brascamp-Lieb marginal theorem
+    lean: BezdekCapRegistry.borell_brascamp_lieb_marginal
+    module: RegistryChallenge
+    status: proved
+    note: Self-contained unconditional Lean proof of Brascamp-Lieb (1976) Theorem 3.3 / Borell (1975) for all N >= 1.
+  - source: Section 1 & Section 4.2 Bezdek-Schneider spherical volume-inradius inequality
+    lean: BezdekCapRegistry.bezdek_schneider_vol_inradius
+    module: RegistryChallenge
+    status: proved
+    note: Volume-inradius inequality used here (Bezdek-Schneider 2010 Theorem 2 for all d >= 2). The historical characterization of equality for convex bodies is outside the mapped result.

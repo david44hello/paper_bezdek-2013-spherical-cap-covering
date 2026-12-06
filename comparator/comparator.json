@@ -1,0 +1,40 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "BezdekCap",
+  "theorem_names": [
+    "BezdekCap.clipped_unclipped_equiv",
+    "BezdekCap.theorem_1_1_s2s3",
+    "BezdekCap.theorem_1_1_eq_single_cap",
+    "BezdekCap.theorem_1_1_eq_lunes",
+    "BezdekCap.theorem_1_2_s3_ball",
+    "BezdekCap.MFunc_nonneg",
+    "BezdekCap.MFunc_countable_subadditive",
+    "BezdekCap.vol_s3_cap",
+    "BezdekCap.area_s3_cap_rim",
+    "BezdekCap.MFunc_full_cap",
+    "BezdekCap.contactWeight_eq_tan",
+    "BezdekCap.contactWeight_pi_div_two",
+    "BezdekCap.theorem_1_3a_hilbert_dim_free",
+    "BezdekCap.theorem_1_3b_hilbert_large_cap",
+    "BezdekCap.theorem_1_3c_steinhagen_gap",
+    "BezdekCap.theorem_1_3c_steinhagen_gap_ge_6",
+    "BezdekCap.theorem_1_4_higher_d",
+    "BezdekCap.proposition_2_1_bbl_trace",
+    "BezdekCap.lemma_3_1_s3_proj",
+    "BezdekCap.remark_3_2_dimensional_descent",
+    "BezdekCap.lemma_4_1_balanced_contact",
+    "BezdekCap.proposition_4_2_finite_dim_free",
+    "BezdekCap.hilbert_inradius_eq_dist_normal_hull",
+    "BezdekCap.bezdek_schneider_large_cap",
+    "BezdekCap.dimFreeBound_concavity_and_min",
+    "BezdekCap.bezdekSchneiderRatio_strictMonoOn",
+    "BezdekCap.borell_brascamp_lieb_marginal",
+    "BezdekCap.bezdek_schneider_vol_inradius"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
