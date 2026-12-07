@@ -37,7 +37,7 @@
 
 \title{\textbf{Expanded Version of ``Bezdek's (2013) Spherical Cap Covering Inequality Holds on the 2- and 3-Sphere''}}
 \author{Dave Goel}
-\date{First version: December 5, 2026. This version: December 6, 2026.}
+\date{First version: December 5, 2026. This version: December 7, 2026.}
 
 \begin{document}
 \maketitle
@@ -45,9 +45,9 @@
 \noindent\textbf{NOTE:} This is an expanded version of the more focused article \cite{Goel2026foc}: \url{https://hexagonmath.org/2612.00530}
 
 \begin{abstract}
-Let $B(o,a) \subset \Sd$ ($d \ge 2$) be a spherical cap of angular radius $0 < a < \pi/2$. Following Bezdek and Schneider's (2010) theorem for hemispheres and larger caps, K\'aroly Bezdek asked in 2013 whether every finite covering of $B(o,a)$ by closed spherically convex bodies $K_1,\dots,K_m$ has spherical inradius sum---the sum of angular radii of the largest spherical balls inscribed in each piece---at least $a$. In Part~I (matching the focused companion article \cite{Goel2026foc}), we resolve this problem unconditionally on both $\Sn{2}$ and $\Sn{3}$, including for the cap-clipped pieces $K_i \cap B(o,a)$, and extend Bezdek and Schneider's large-cap bound to every real Hilbert sphere. We also prove a dimension-free lower bound that (combined with the Bezdek--Schneider volume bound in dimensions $4$ and $5$) ensures the normalized inradius sum exceeds Steinhagen's inradius-to-half-width ratio by more than $1/100$ in every dimension $d \ge 4$, and derive a higher-dimensional projection inequality whose extra negative term vanishes precisely at $d = 3$, pinpointing why $\Sn{4}$ is the first open dimension.
+Following Bezdek and Schneider's (2010) theorem for hemispheres and larger caps, K\'aroly Bezdek asked in 2013 whether every finite covering of a strictly subhemispherical spherical cap $B(o,a) \subset \Sd$ ($0 < a < \pi/2$, $d \ge 2$) by closed spherically convex bodies has spherical inradius sum at least $a$. In Part~I (matching the focused companion article \cite{Goel2026foc}), we resolve this problem unconditionally on both $\Sn{2}$ and $\Sn{3}$, including for the cap-clipped pieces, extend Bezdek and Schneider's large-cap theorem to every real Hilbert sphere, prove a dimension-free lower bound clearing Steinhagen's inradius-to-half-width ratio by more than $1/100$ in every dimension $d \ge 4$, and derive a higher-dimensional projection inequality whose extra negative term vanishes precisely at $d = 3$, showing why $\Sn{4}$ is the first open dimension.
 
-Parts~II and~III present two further completely analytic lines of higher-dimensional results beyond the focused article. In Part~II (Section~7), we prove covering theorems across every remaining finite dimension $d \ge 4$ for all cap radii $0 < a \le \pi/2$ under a fixed relative lower bound on the contact-tangent covariance at maximal inballs, allowing arbitrarily many exceptional pieces of small total inradius share. In Part~III (Section~8), targeting the first open dimension $\Sn{4}$, we develop sharp and uniform analytic upper bounds on the projected polar volume of balanced rank-four contact laws on the unit tangent sphere $\Sn{3} \subset T_c\Sn{4} \cong \R^4$---the key $3$-dimensional volume quantity governing codimension-one great-section covering comparisons on $\Sn{4}$: we determine the exact sharp simplex maximum in every finite rank, establish uniform bounds below the critical benchmark threshold $34.17$ for all six-contact laws, concentrated six-group supports, bounded-chord laws, and bounded signed-height products, and prove a pooled-isotropy stability transfer for singular multi-slice laws. The results of Part~I are verified in Lean.\footnote{Theorems 1.1--1.4, Proposition 2.1, Lemmas 3.1 and 4.1, and Proposition 4.2 (Part~I) are proved in Lean 4 from Lean's three standard axioms alone, checked with lake comparator using nanoda 0.4.32, and registered on Palomar (\url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000044&version=1}); Lean source: \url{https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/tree/v2.00/lean}}
+Parts~II and~III present two further analytic lines of higher-dimensional results beyond the focused article. In Part~II, we prove covering theorems across every remaining finite dimension $d \ge 4$ for all caps $0 < a \le \pi/2$ under a fixed relative lower bound on the contact-tangent covariance at maximal inballs, allowing arbitrarily many exceptional pieces of small total inradius share. In Part~III, targeting the first open dimension $\Sn{4}$, we develop sharp and uniform upper bounds on the projected polar volume of balanced rank-four contact laws on the unit tangent sphere $\Sn{3} \subset T_c\Sn{4} \cong \R^4$: we determine the exact sharp simplex maximum in every finite rank, establish uniform bounds below the codimension-one great-section covering threshold for all six-contact laws, concentrated six-group supports, bounded-chord laws, and bounded signed-height products, and prove a pooled-isotropy stability transfer for singular multi-slice laws. The results of Part~I are verified in Lean.\footnote{Theorems 1.1--1.4, Proposition 2.1, Lemmas 3.1 and 4.1, and Proposition 4.2 (Part~I) are proved in Lean 4 from Lean's three standard axioms alone, checked with lake comparator using nanoda 0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000044&version=1} with Lean source: \url{https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/tree/v2.00/lean}}
 \end{abstract}
 
 \noindent\textbf{MSC 2020:} 52A55, 52C17, 52A40.\\
@@ -55,8 +55,140 @@ Parts~II and~III present two further completely analytic lines of higher-dimensi
 
 \begin{figure}[p]
 \centering
-\resizebox{\textwidth}{!}{\input{figures/fig1_expanded_before_after.tex}}
-\caption{Before-and-after status of Bezdek's spherical cap covering problem across intrinsic sphere dimension $d$ ($\Sd \subset \R^{d+1}$, plus infinite-dimensional real Hilbert spheres $\mathbb{S}(\Hilb)$) and cap radius $a \in (0,\pi]$. Prior results (solid light green) covered only the Euclidean limit $a \to 0^+$ \cite{Kadets2005} (and \cite{ABezdek2007} for $d = 2$) and finite-dimensional caps with $a \ge \pi/2$ \cite{BezdekSchneider2010}. Part~I resolves the problem unconditionally on $\Sn{2}$ and $\Sn{3}$ for all $0 < a < \pi/2$ (hatched dark green) and extends the exact $a \ge \pi/2$ bound to every real Hilbert sphere (with cap-clipped pieces at $a = \pi/2$). Parts~II and~III establish completely analytic higher-dimensional results (dotted blue): all-$d$ contact-covariance covering theorems at floors $0.99/d$ (all $d \ge 4$) and $0.70/(d-1)$ ($d \ge 2500$, Section~7) and rank-four projected polar volume bounds targeting $\Sn{4}$ (Section~8).}
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    prior/.style={fill=green!28!teal!20, draw=green!45!black, line width=0.8pt},
+    newfull/.style={fill=teal!42!green!52, draw=green!25!black, line width=1.15pt, postaction={pattern=north east lines, pattern color=green!20!black!40}},
+    newcond/.style={fill=blue!16!cyan!14, draw=blue!45!black, line width=0.85pt, postaction={pattern=dots, pattern color=blue!45!black!40}},
+    open/.style={fill=white, draw=gray!65, dashed, line width=0.7pt}
+]
+
+\begin{scope}[yshift=7.55cm]
+  \node[anchor=west, font=\bfseries\normalsize] at (0, 5.75) {BEFORE \normalfont\footnotesize (Prior: Kadets 2005; Bezdek--Schneider 2010; Bezdek 2013, Prob.\ 7.3.5)};
+
+  \filldraw[open] (0.50, 0.2) rectangle (6.75, 4.1);
+  \foreach \y in {1.15, 2.15, 3.15} {
+    \draw[gray!28, densely dotted, line width=0.5pt] (0.50, \y) -- (6.75, \y);
+  }
+  \filldraw[open] (0.50, 4.5) rectangle (13.0, 5.3);
+
+  \filldraw[prior] (6.75, 0.2) rectangle (13.0, 4.1);
+  \foreach \y in {1.15, 2.15, 3.15} {
+    \draw[green!45!black!35, densely dotted, line width=0.5pt] (6.75, \y) -- (13.0, \y);
+  }
+  \filldraw[prior, line width=0.9pt] (0.0, 0.2) rectangle (0.50, 4.1);
+  \filldraw[prior, line width=0.9pt] (0.0, 4.5) rectangle (0.50, 5.3);
+
+  \draw[black!75, densely dashed, line width=0.9pt] (6.75, 0.0) -- (6.75, 5.45);
+  \filldraw[fill=white, draw=gray!70!black, line width=1.1pt] (6.75, 4.9) circle (3.4pt);
+
+  \node[anchor=east, font=\small\bfseries] at (-0.18, 0.675) {$\mathbb{S}^2$ ($d=2$)};
+  \node[anchor=east, font=\small\bfseries] at (-0.18, 1.65) {$\mathbb{S}^3$ ($d=3$)};
+  \node[anchor=east, font=\small\bfseries] at (-0.18, 2.65) {$\mathbb{S}^4$ ($d=4$)};
+  \node[anchor=east, font=\small\bfseries] at (-0.18, 3.625) {$\mathbb{S}^d$ ($d \ge 5$)};
+  \node[anchor=east, font=\small\bfseries] at (-0.18, 4.90) {$\mathbb{S}(\mathcal{H})$ ($\infty$)};
+  \node[font=\footnotesize, text=black!60] at (-0.85, 4.30) {$\vdots$};
+  \draw[gray!50, dotted, line width=0.8pt] (0.0, 4.30) -- (13.0, 4.30);
+
+  \node[font=\footnotesize\bfseries, scale=0.88, text=gray!75!black, align=center, fill=white, fill opacity=0.95, text opacity=1, inner sep=2pt, rounded corners=1.5pt]
+    at (3.625, 2.15)
+    {\textbf{?}\; Open for all $d \ge 2$, $0 < a < \pi/2$\\[2pt]
+     \normalfont\scriptsize (Bezdek 2013, Prob.\ 7.3.5; Bezdek--L\'angi 2024)};
+  \node[font=\footnotesize\bfseries, text=green!30!black, align=center, fill=green!28!teal!20, inner sep=3pt, rounded corners=1.5pt]
+    at (9.875, 2.15)
+    {Proved: $\sum r(K_i) \ge a$\\[2pt]
+     \normalfont\scriptsize (Bezdek--Schneider 2010, finite $d \ge 2$)};
+  \node[font=\footnotesize, text=gray!70!black] at (3.625, 4.90) {\textbf{?}\; Open ($a < \pi/2$)};
+  \node[font=\footnotesize, scale=0.84, text=gray!70!black] at (9.95, 4.90) {Not treated (no Lebesgue measure, $a \ge \pi/2$)};
+
+  \node[rotate=90, font=\tiny\bfseries, scale=0.82, text=green!30!black] at (0.25, 2.15) {Euclidean $a\!\to\!0^+$ (Kadets 2005)};
+
+  \draw[black!80, line width=0.7pt] (0.0, 0.05) -- (13.0, 0.05);
+  \foreach \x/\lbl in {0.0/{$0^+$}, 3.625/{$\pi/4$}, 6.75/{$\pi/2$ (hemisphere)}, 9.875/{$3\pi/4$}, 13.0/{$\pi$ (full sphere)}} {
+    \draw[black!80] (\x, 0.05) -- (\x, -0.08);
+    \node[anchor=north, font=\scriptsize] at (\x, -0.10) {\lbl};
+  }
+\end{scope}
+
+\draw[->, line width=1.6pt, green!40!black] (6.75, 6.82) -- (6.75, 6.16);
+\node[anchor=west, font=\footnotesize\bfseries, text=green!35!black] at (6.98, 6.49) {Expanded Edition (Parts I--III)};
+
+\begin{scope}[yshift=0.0cm]
+  \node[anchor=west, font=\bfseries\normalsize] at (0, 5.75) {AFTER \normalfont\footnotesize (Expanded: Sharp $\mathbb{S}^2,\mathbb{S}^3$ + Hilbert + All-$d$ Floor + $\mathbb{S}^4$ Polar Vol.)};
+
+  \filldraw[open] (0.50, 4.5) rectangle (6.75, 5.3);
+
+  \filldraw[newcond] (0.50, 2.20) rectangle (6.75, 3.12);
+  \filldraw[newcond] (0.50, 3.20) rectangle (6.75, 4.10);
+
+  \filldraw[prior] (6.75, 0.2) rectangle (13.0, 4.1);
+  \foreach \y in {1.15, 2.15, 3.15} {
+    \draw[green!45!black!35, densely dotted, line width=0.5pt] (6.75, \y) -- (13.0, \y);
+  }
+  \filldraw[prior, line width=0.9pt] (0.0, 0.2) rectangle (0.50, 4.1);
+  \filldraw[prior, line width=0.9pt] (0.0, 4.5) rectangle (0.50, 5.3);
+
+  \filldraw[newfull] (0.50, 0.20) rectangle (6.75, 1.12);
+  \filldraw[newfull] (0.50, 1.20) rectangle (6.75, 2.12);
+  \filldraw[newfull] (6.75, 4.50) rectangle (13.0, 5.30);
+
+  \draw[black!75, densely dashed, line width=0.9pt] (6.75, 0.0) -- (6.75, 5.45);
+  \filldraw[fill=teal!55!green!75, draw=green!25!black, line width=1.2pt] (6.75, 4.9) circle (4.2pt);
+
+  \node[anchor=east, font=\small\bfseries] at (-0.18, 0.66) {$\mathbb{S}^2$ ($d=2$)};
+  \node[anchor=east, font=\small\bfseries] at (-0.18, 1.66) {$\mathbb{S}^3$ ($d=3$)};
+  \node[anchor=east, font=\small\bfseries] at (-0.18, 2.66) {$\mathbb{S}^4$ ($d=4$)};
+  \node[anchor=east, font=\small\bfseries] at (-0.18, 3.65) {$\mathbb{S}^d$ ($d \ge 5$)};
+  \node[anchor=east, font=\small\bfseries] at (-0.18, 4.90) {$\mathbb{S}(\mathcal{H})$ ($\infty$)};
+  \node[font=\footnotesize, text=black!60] at (-0.85, 4.30) {$\vdots$};
+  \draw[gray!50, dotted, line width=0.8pt] (0.0, 4.30) -- (13.0, 4.30);
+
+  \node[font=\scriptsize\bfseries, scale=0.92, text=green!20!black, fill=white, fill opacity=0.93, text opacity=1, inner sep=1.8pt, rounded corners=1.5pt]
+    at (3.625, 0.66) {Part I: $\sum r_i \ge a$ (cylinder lift, Thm.~1.1)};
+  \node[font=\scriptsize\bfseries, scale=0.77, text=green!20!black, fill=white, fill opacity=0.93, text opacity=1, inner sep=1.8pt, rounded corners=1.5pt]
+    at (3.625, 1.66) {Part I: $\sum r_i \ge a$ \& inscribed ball (Thms.~1.1--1.2)};
+
+  \node[font=\scriptsize\bfseries, scale=0.78, text=blue!40!black, fill=white, fill opacity=0.94, text opacity=1, inner sep=1.8pt, rounded corners=1.5pt]
+    at (3.625, 2.66) {\textbf{?}\; Open; Parts II--III: $0.99/4$ floor, polar bounds};
+  \node[font=\scriptsize\bfseries, scale=0.78, text=blue!40!black, fill=white, fill opacity=0.94, text opacity=1, inner sep=1.8pt, rounded corners=1.5pt]
+    at (3.625, 3.65) {\textbf{?}\; Open; Part II: $0.99/d$ \& $0.70/(d-1)$ floors};
+
+  \node[font=\footnotesize\bfseries, text=green!30!black, align=center, fill=green!28!teal!20, inner sep=3pt, rounded corners=1.5pt]
+    at (9.875, 2.15)
+    {Proved: $\sum r(K_i) \ge a$\\[2pt]
+     \normalfont\scriptsize (Bezdek--Schneider 2010, finite $d \ge 2$)};
+
+  \node[font=\scriptsize\bfseries, scale=0.82, text=green!20!black, fill=white, fill opacity=0.94, text opacity=1, inner sep=1.8pt, rounded corners=1.5pt]
+    at (9.90, 4.90) {Part I: $\sum r(K_i) \ge a$ (cap-clipped at $\pi/2$)};
+  \node[font=\scriptsize, scale=0.92, text=gray!70!black] at (3.625, 4.90) {\textbf{?}\; Open (Part I lower bound, Thm.~1.3)};
+
+  \node[rotate=90, font=\tiny\bfseries, scale=0.82, text=green!30!black] at (0.25, 2.15) {Euclidean $a\!\to\!0^+$ (Kadets 2005)};
+
+  \draw[black!80, line width=0.7pt] (0.0, 0.05) -- (13.0, 0.05);
+  \foreach \x/\lbl in {0.0/{$0^+$}, 3.625/{$\pi/4$}, 6.75/{$\pi/2$ (hemisphere)}, 9.875/{$3\pi/4$}, 13.0/{$\pi$ (full sphere)}} {
+    \draw[black!80] (\x, 0.05) -- (\x, -0.08);
+    \node[anchor=north, font=\scriptsize] at (\x, -0.10) {\lbl};
+  }
+  \node[anchor=north, font=\small\bfseries] at (6.5, -0.60) {Spherical cap angular radius $a$};
+\end{scope}
+
+\begin{scope}[yshift=-1.82cm]
+  \filldraw[prior] (-0.35, 0.0) rectangle (0.15, 0.32);
+  \node[anchor=west, font=\scriptsize] at (0.27, 0.16) {Prior (sharp)};
+
+  \filldraw[newfull] (2.45, 0.0) rectangle (2.95, 0.32);
+  \node[anchor=west, font=\scriptsize\bfseries] at (3.07, 0.16) {NEW unconditional};
+
+  \filldraw[newcond] (6.80, 0.0) rectangle (7.30, 0.32);
+  \node[anchor=west, font=\scriptsize] at (7.42, 0.16) {NEW conditional / partial};
+
+  \filldraw[open] (11.75, 0.0) rectangle (12.25, 0.32);
+  \node[anchor=west, font=\scriptsize] at (12.37, 0.16) {Open (?)};
+\end{scope}
+
+\end{tikzpicture}}
+\caption{Before-and-after status of Bezdek's spherical cap covering problem across intrinsic sphere dimension $d$ ($\Sd \subset \R^{d+1}$, plus infinite-dimensional real Hilbert spheres $\mathbb{S}(\Hilb)$) and cap radius $a \in (0,\pi]$. Prior results (solid light green) covered only the Euclidean limit $a \to 0^+$ \cite{Kadets2005} (and \cite{ABezdek2007} for $d = 2$) and finite-dimensional caps with $a \ge \pi/2$ \cite{BezdekSchneider2010}. Part~I resolves the problem unconditionally on $\Sn{2}$ and $\Sn{3}$ for all $0 < a < \pi/2$ (hatched dark green) and extends the exact $a \ge \pi/2$ bound to every real Hilbert sphere (the filled dot at $a = \pi/2$ marks the cap-clipped hemisphere endpoint). Parts~II and~III establish analytic higher-dimensional results (dotted blue): all-$d$ contact-covariance covering theorems at floors $0.99/d$ (all $d \ge 4$) and $0.70/(d-1)$ ($d \ge 2500$, Section~7) and rank-four projected polar volume bounds targeting $\Sn{4}$ (Section~8).}
 \label{fig:before-after}
 \end{figure}
 
@@ -70,23 +202,23 @@ Parts~II and~III present two further completely analytic lines of higher-dimensi
 \section{Introduction and Main Results}
 
 \subsection{Background and the problem}
-Covering inequalities relating the size of a convex body to the sizes of convex pieces that cover it have a distinguished lineage going back to Tarski's plank problem (1932), solved by Bang \cite{Bang1950,Bang1951} and extended to symmetric Banach-space balls by Ball \cite{Ball1991} (see \cite{BrassMoserPach2005,Bezdek2010}). In Euclidean space, Kadets \cite{Kadets2005} proved a sharp strengthening replacing parallel planks by arbitrary convex bodies: if a ball $B$ of radius $R$ in any real Hilbert space $\Hilb$ (finite- or infinite-dimensional) is covered by finitely many closed convex bodies $C_1,\dots,C_m$, then the sum of their inradii satisfies
+Covering inequalities relating the size of a convex body to the sizes of convex pieces that cover it go back to Tarski's plank problem (1932), solved by Bang \cite{Bang1950,Bang1951} and extended to symmetric Banach-space balls by Ball \cite{Ball1991} (see \cite{BrassMoserPach2005,Bezdek2010}). In Euclidean space, Kadets \cite{Kadets2005} proved a sharp strengthening replacing parallel planks by arbitrary convex bodies: if a ball $B$ of radius $R$ in any real Hilbert space $\Hilb$ (finite- or infinite-dimensional) is covered by finitely many closed convex bodies $C_1,\dots,C_m$, then the sum of their inradii satisfies
 \[
 \sum_{i=1}^m r(C_i) \;\ge\; \sum_{i=1}^m r(C_i \cap B) \;\ge\; R.
 \]
 An independent proof in the Euclidean plane was given by A.~Bezdek \cite{ABezdek2007}.
 
-Passing from flat space to the unit $d$-sphere $\Sd \subset \R^{d+1}$ ($d \ge 2$) turns out to be remarkably subtle. Throughout this paper, $d$ denotes the \emph{intrinsic} dimension of $\Sd \subset \R^{d+1}$ (so $d = 2$ on $\Sn{2}$ and $d = 3$ on $\Sn{3}$; Bezdek and L\'angi \cite{BezdekLangi2024} instead index ambient dimension, writing $\Sn{d-1} \subset \R^d$ with $d > 2$). A \emph{closed spherically convex set} in a closed hemisphere of $\Sd$ (allowing empty interior, which generalizes a closed spherically convex body) is the intersection of $\Sd$ with a closed convex cone in $\R^{d+1}$ contained in the corresponding closed half-space; its \emph{spherical inradius} $r(K)$ is the supremum of angular radii of spherical balls $B_{\Sd}(q,r) = \{X \in \Sd : X \cdot q \ge \cos r\}$ contained in $K$, with $r(\emptyset) := 0$. For $o \in \Sd$ and $a \in (0,\pi]$, we write $B(o,a) = B_{\Sd}(o,a)$ for the closed spherical cap of angular radius $a$ centered at $o$.
+Passing from flat space to the unit $d$-sphere $\Sd \subset \R^{d+1}$ ($d \ge 2$) introduces genuine geometric obstructions. Throughout this paper, $d$ denotes the \emph{intrinsic} dimension of $\Sd \subset \R^{d+1}$ (so $d = 2$ on $\Sn{2}$ and $d = 3$ on $\Sn{3}$; Bezdek and L\'angi \cite{BezdekLangi2024} instead index ambient dimension, writing $\Sn{d-1} \subset \R^d$ with $d > 2$). A \emph{closed spherically convex set} in a closed hemisphere of $\Sd$ (allowing empty interior, which generalizes a closed spherically convex body) is the intersection of $\Sd$ with a closed convex cone in $\R^{d+1}$ contained in the corresponding closed half-space; its \emph{spherical inradius} $r(K)$ is the supremum of angular radii of spherical balls $B_{\Sd}(q,r) = \{X \in \Sd : X \cdot q \ge \cos r\}$ contained in $K$, with $r(\emptyset) := 0$. For $o \in \Sd$ and $a \in (0,\pi]$, we write $B(o,a) = B_{\Sd}(o,a)$ for the closed spherical cap of angular radius $a$ centered at $o$.
 
 For caps of radius $a \ge \pi/2$ in finite-dimensional spheres $\Sd$ ($d \ge 2$), K.~Bezdek and Schneider \cite{BezdekSchneider2010} proved that every finite covering of $B(o,a)$ by spherically convex bodies $K_1,\dots,K_m$ satisfies $\sum_{i=1}^m r(K_i) \ge a$, and for the hemisphere $a = \pi/2$ even $\sum_{i=1}^m r(K_i \cap B(o,\pi/2)) \ge \pi/2$. Their proof relies on the sharp spherical volume--inradius inequality $\Vol_d(K) \le (\Vol_d(\Sd)/\pi)\, r(K)$ (equality if and only if $K$ is a lune, i.e., an intersection of two closed hemispheres), which fails to carry over to smaller caps $a < \pi/2$ and cannot be formulated in infinite-dimensional Hilbert spheres where spherical Lebesgue measure does not exist. Meanwhile, L.~Fejes T\'oth's 1973 spherical zone conjecture \cite{FejesToth1973}---the spherical plank theorem for strips around great subspheres---was settled by Jiang and Polyanskii \cite{JiangPolyanskii2017} (with subsequent proofs in \cite{OrtegaMoreno2021,Zhao2022,GlazyrinKarasevPolyanskii2023}; see also \cite{Polyanskii2021} for non-separable caps).
 
-In his monograph \emph{Lectures on Sphere Arrangements} \cite[Problem~7.3.5]{Bezdek2013}, K.~Bezdek posed the open problem for strictly subhemispherical caps, recently highlighted again verbatim as Problem~3 in the survey of Bezdek and L\'angi \cite[p.~10]{BezdekLangi2024}:
+In his monograph \emph{Lectures on Sphere Arrangements} \cite[Problem~7.3.5]{Bezdek2013}, K.~Bezdek posed the open problem for strictly subhemispherical caps, recently highlighted again as Problem~3 in the survey of Bezdek and L\'angi \cite[p.~10]{BezdekLangi2024} (written below in our intrinsic-dimension notation):
 
 \begin{quote}
 \emph{Prove or disprove that if a spherical cap $B(o,a) \subset \Sd$ of angular radius $0 < a < \pi/2$ ($d \ge 2$) is covered by a finite family of closed spherically convex bodies $K_1,\dots,K_m$, then $\sum_{i=1}^m r(K_i) \ge a$.}
 \end{quote}
 
-Until now, this inequality remained open in \emph{every} dimension $d \ge 2$, including on the ordinary two-sphere $\Sn{2}$. Figure~\ref{fig:before-after} summarizes the landscape before and after all three parts of this expanded edition.
+Until now, this inequality remained open in \emph{every} dimension $d \ge 2$, including on the ordinary two-sphere $\Sn{2}$. Figure~\ref{fig:before-after} summarizes the status before and after all three parts of this expanded edition.
 
 \subsection{Main results of Part~I and roadmap of Parts~II--III}
 
@@ -153,25 +285,30 @@ Let $d \ge 3$, $0 < a < \pi/2$, and let $K \subseteq B(o,a) \subset \Sd$ be a cl
 \end{equation}
 \end{theorem}
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \footnotesize
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{6.8cm}@{}}
 \toprule
-\textbf{Part / Regime} & \textbf{Best Prior Result} & \textbf{This Expanded Edition (all proofs analytic)} \\
+\textbf{Part / Regime} & \textbf{Best Prior Result} & \textbf{This Expanded Edition} \\
 \midrule
 Part~I: $\Sn{2}, \Sn{3}$, $0 < a < \pi/2$ & Open (\cite[Prob.~7.3.5]{Bezdek2013}; \cite{BezdekLangi2024}) & \textbf{Proved sharp:} $B(q,M(K)) \subseteq K$ on $\Sn{3}$ and $\sum r_i \ge a$, clipped inradii (Thms.~\ref{thm:s2s3}, \ref{thm:s3-ball}) \\
+\addlinespace[4pt]
 Part~I: $\mathbb{S}(\Hilb)$, $\pi/2 \le a \le \pi$ & Not treated in \cite{BezdekSchneider2010} (no spherical Lebesgue measure) & Finite-section extension of \cite{BezdekSchneider2010}: $\sum r(K_i) \ge a$, clipped at $a = \pi/2$ (Thm.~\ref{thm:hilbert-steinhagen}(b)) \\
+\addlinespace[4pt]
 Part~I: All $d \ge 4$ \& $\mathbb{S}(\Hilb)$, $0 < a < \pi/2$ & $\max\{1/c_d, R_d(a)\}$ in finite $d$; no positive floor on $\mathbb{S}(\Hilb)$ & $\sum r_i \ge \frac{2}{2+\cot(a/2)}$; combined with $R_d(a)$ in $d=4,5$, $\sum r_i/a > 1/c_d + 1/100$ for all $d \ge 4$; projection inequality \eqref{eq:higher-d-proj} (Thms.~\ref{thm:hilbert-steinhagen}, \ref{thm:higher-d}) \\
+\addlinespace[4pt]
 Part~II (Sec.~\ref{sec:covariance-floor}): All finite $d \ge 4$, covariance floor & None for general convex bodies at $a < \pi/2$ & \textbf{Every finite $d \ge 4$:} $q_d = 0.99/d$ with $y \le 1/(10^6 d^{5/2})$ (upgraded to $\max\{\frac{1}{103d},\frac{1}{115(\sqrt{d}+dS)}\}$ for $d \ge 100$); $q_d = 0.70/(d-1)$ for $d \ge 2500$; near-hemisphere \& distributed bounds for $d \ge 12$ (Thms.~\ref{thm:all-d-99}--\ref{thm:near-hemi-dist}) \\
-Part~III (Sec.~\ref{sec:polar-volume}): Rank-4 polar volume on $\Sn{3} \subset T_c\Sn{4}$ & Special symmetric polytopes only & Sharp $(m+1)$-contact max in every rank $m$ ($\frac{15\sqrt{10}}{2}$ in rank $4$); complete all-$\eta$ 6-contact ($V \le \frac{27\sqrt{6}}{2} < 33.07$) and concentrated 6-group closures; longest-chord duality; $B_+B_- \le 1.83$; pooled-isotropy singular-slice stability transfer (Thms.~\ref{thm:simplex-max}--\ref{thm:signed-product} and~\ref{thm:singular-stability}) \\
+\addlinespace[4pt]
+Part~III (Sec.~\ref{sec:polar-volume}): Rank-4 polar volume on $\Sn{3} \subset T_c\Sn{4}$ & Special symmetric polytopes only & Sharp $(m+1)$-contact max in every rank $m$ ($\frac{15\sqrt{10}}{2}$ in rank $4$); uniform all-$\eta$ 6-contact ($V \le \frac{27\sqrt{6}}{2} < 33.07$) and concentrated 6-group bounds; longest-chord duality; $B_+B_- \le 1.83$; pooled-isotropy singular-slice stability transfer (Thms.~\ref{thm:simplex-max}--\ref{thm:signed-product} and~\ref{thm:singular-stability}) \\
 \bottomrule
 \end{tabular}
-\caption{Overview of all three parts of this expanded edition against prior literature. Every theorem in Parts~I--III is proved completely analytically and self-contained within this manuscript.}
+\caption{Overview of all three parts of this expanded edition against prior literature.}
 \label{tab:before-after}
 \end{table}
 
-Table~\ref{tab:before-after} summarizes the full three-part architecture. Part~I (Sections~1--6) matches the focused companion article \cite{Goel2026foc} (with Section~6 providing a brief transition to higher dimensions). Parts~II and~III (Sections~7 and~8) present our completely analytic higher-dimensional covering and projected-polar-volume theorems with full self-contained proofs.
+Table~\ref{tab:before-after} summarizes the full three-part architecture. Part~I (Sections~1--6) matches the focused companion article \cite{Goel2026foc} (with Section~6 providing a brief transition to higher dimensions). Parts~II and~III (Sections~7 and~8) present the higher-dimensional covering and projected-polar-volume theorems with full self-contained proofs.
+\clearpage
 
 \section{A Weighted Trace Inequality from Borell--Brascamp--Lieb}\label{sec:bbl}
 
@@ -262,8 +399,123 @@ We now specialize Proposition~\ref{prop:bbl-trace} to $\Sn{3} \subset \R^4$ ($d 
 
 \begin{figure}[t]
 \centering
-\resizebox{\textwidth}{!}{\input{figures/fig3_geometry_lift.tex}}
-\caption{Geometric mechanisms proving Theorems~\ref{thm:s2s3} and \ref{thm:s3-ball}. \textbf{(a)} On $\Sn{3}$, projecting the weighted centroid $q$ and the normal $w$ of any supporting hemisphere $H_w$ onto their common $2$-plane $E = \operatorname{span}(q,w)$ shows that the angular clearance $\alpha$ of $q$ from $\partial H_w$ is at least $M(K)$, placing $B(q, M(K))$ inside $K$. \textbf{(b)} On $\Sn{2}$, letting $C_i \subset \R^3$ be the closed convex cone generated by $K_i \cap B_{\Sn{2}}(o,a)$, the lifted cone-cylinders $\widetilde{K}_i = (C_i \times \R) \cap B_{\Sn{3}}(o,a)$ cover $B_{\Sn{3}}(o,a)$; projecting any inscribed ball center $p \in \widetilde{K}_i$ orthogonally to $\R^3$ and normalizing to $\Sn{2}$ increases every wall clearance, so $r(K_i) \ge r(\widetilde{K}_i)$.}
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[>=Latex, font=\small]
+
+\begin{scope}[xshift=0cm]
+  \node[anchor=south, font=\bfseries\small, align=center] at (0, 2.95)
+    {(a) Concentric weighted-centroid ball\strut\\$B(q, M(K)) \subseteq K$ on $\mathbb{S}^3$\strut};
+
+  \def\Rcap{2.60}
+  \fill[gray!8] (0,0) circle (\Rcap);
+  \draw[black!70, thick] (0,0) circle (\Rcap);
+
+  \begin{scope}
+    \clip (0,0) circle (\Rcap);
+    \fill[blue!10] (-0.55, -1.10) -- (-0.20, 2.90) -- (3.0, 2.90) -- (3.0, -1.25) -- cycle;
+    \draw[red!70!black, very thick] (-0.62, -2.7) -- (-0.22, 2.75);
+    \draw[blue!55!black, thick] (-0.50, -1.10) -- (2.8, -1.26);
+  \end{scope}
+
+  \draw[orange!85!black, line width=2.8pt] (-28.1:\Rcap) arc (-28.1:95.1:\Rcap);
+
+  \coordinate (Q) at (0.94, 0.45);
+  \fill[green!28!teal!25, draw=green!40!black, very thick] (Q) circle (1.12);
+
+  \coordinate (F) at (-0.38, 0.54);
+  \draw[green!35!black, thick, <->] (F) -- (Q);
+  \node[anchor=south, font=\scriptsize\bfseries, text=green!25!black]
+    at (0.76, 0.62) {$\alpha \ge M(K)$};
+
+  \draw[->, red!70!black, very thick] (-0.47, -0.78) -- (0.20, -0.83);
+  \node[anchor=west, font=\scriptsize\bfseries, text=red!70!black] at (0.22, -0.83) {$w$};
+
+  \fill[black] (-0.06, -0.02) circle (1.8pt);
+  \node[anchor=north east, font=\scriptsize\bfseries] at (-0.12, -0.06) {$o$};
+  \fill[green!30!black] (Q) circle (2.2pt);
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!25!black] at (1.02, 0.45) {$q$};
+
+  \node[font=\footnotesize\bfseries, text=blue!55!black] at (1.84, 1.48) {$K$};
+  \node[font=\scriptsize\bfseries, scale=0.88, text=green!25!black] at (0.90, -0.20) {$B(q, M(K))$};
+  \node[anchor=south west, font=\scriptsize\bfseries, text=orange!80!black] at (42:2.70) {$A = K \cap \partial B(o,a)$};
+  \node[anchor=east, font=\scriptsize\bfseries, text=red!70!black] at (-0.42, 2.00) {$\partial H_w$};
+  \node[anchor=north east, font=\scriptsize, text=black!75] at (-132:2.72) {$B(o,a)$};
+
+  \draw[black!65, dashed, ->] (-0.06, -0.02) -- (152:\Rcap);
+  \node[anchor=south, font=\scriptsize, text=black!75] at (152:1.42) {$a$};
+\end{scope}
+
+\begin{scope}[xshift=7.9cm]
+  \node[anchor=south, font=\bfseries\small, align=center] at (0, 2.95)
+    {(b) Cylinder lift $\smash{\widetilde{K}}_i = (C_i \times \mathbb{R}) \cap B_{\mathbb{S}^3}(o,a)$\strut\\($\mathbb{S}^2 \hookrightarrow \mathbb{S}^3$)\strut};
+
+  \def\cx{0}
+  \def\cy{-0.25}
+  \def\rx{2.50}
+  \def\ry{0.88}
+
+  \fill[gray!6] (\cx,\cy) circle (\rx);
+  \draw[black!65, thick] (\cx,\cy) circle (\rx);
+
+  \fill[blue!6] (\cx,\cy) ellipse (\rx cm and \ry cm);
+  \draw[blue!55!black, thick, densely dashed] (\cx-\rx,\cy) arc (180:0:\rx cm and \ry cm);
+  \draw[blue!55!black, thick] (\cx-\rx,\cy) arc (180:360:\rx cm and \ry cm);
+
+  \draw[black!55, ->] (0, \cy-2.35) -- (0, \cy+2.85);
+  \node[anchor=west, font=\scriptsize] at (0.06, \cy+2.75) {extra coord.\ $x_4$};
+
+  \coordinate (B1) at (0.28, -0.78);
+  \coordinate (B2) at (1.52, -0.72);
+  \coordinate (B3) at (1.80, -0.22);
+  \coordinate (B4) at (1.02,  0.14);
+  \coordinate (B5) at (0.24, -0.20);
+
+  \coordinate (T1) at (0.28, 1.46);
+  \coordinate (T2) at (1.52, 1.18);
+  \coordinate (T3) at (1.80, 0.85);
+  \coordinate (T4) at (1.02, 1.56);
+  \coordinate (T5) at (0.24, 1.66);
+
+  \draw[orange!70!black, dashed] (B5) -- (T5);
+  \draw[orange!70!black, dashed] (B4) -- (T4);
+  \draw[orange!70!black, dashed] (T5) .. controls (0.63, 1.68) .. (T4) .. controls (1.44, 1.28) .. (T3);
+  \draw[orange!70!black, dashed] (T5) -- (T1);
+
+  \fill[orange!22, draw=orange!80!black, very thick]
+    (B1) -- (B2) -- (B3) -- (B4) -- (B5) -- cycle;
+
+  \fill[orange!14, fill opacity=0.60] (B1) -- (T1) .. controls (0.92, 1.40) .. (T2) -- (B2) -- cycle;
+  \fill[orange!10, fill opacity=0.50] (B2) -- (T2) .. controls (1.68, 1.04) .. (T3) -- (B3) -- cycle;
+  \draw[orange!80!black, thick] (B1) -- (T1);
+  \draw[orange!80!black, thick] (B2) -- (T2);
+  \draw[orange!80!black, thick] (B3) -- (T3);
+
+  \draw[orange!85!black, very thick] (T1) .. controls (0.92, 1.40) .. (T2) .. controls (1.68, 1.04) .. (T3);
+  \draw[orange!70!black, thick] (T1) -- (T5) .. controls (0.63, 1.68) .. (T4) .. controls (1.44, 1.28) .. (T3);
+
+  \coordinate (P) at (1.02, 0.78);
+  \coordinate (Qbase) at (1.02, -0.36);
+  \fill[green!30!teal!30, draw=green!35!black, thick] (P) circle (0.40);
+  \fill[green!30!black] (P) circle (1.8pt);
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!25!black] at (1.08, 0.84) {$p$};
+
+  \fill[green!35!teal!35, draw=green!35!black, thick] (Qbase) ellipse (0.50 cm and 0.21 cm);
+  \fill[green!30!black] (Qbase) circle (1.8pt);
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!25!black] at (1.07, -0.36) {$q$};
+
+  \draw[->, very thick, green!30!black, densely dashed] (1.02, 0.70) -- (1.02, -0.28);
+
+  \fill[black] (0, \cy) circle (1.8pt);
+  \node[anchor=east, font=\scriptsize\bfseries] at (-0.08, \cy-0.05) {$o$};
+
+  \node[anchor=east, font=\scriptsize\bfseries, text=blue!55!black] at (-0.65, -0.45) {$B_{\mathbb{S}^2}(o,a)$};
+  \node[anchor=west, font=\scriptsize\bfseries, text=orange!75!black] at (1.86, 0.58) {$\widetilde{K}_i$};
+  \node[anchor=north west, font=\scriptsize\bfseries, text=orange!80!black] at (1.62, -1.04) {$K'_i$};
+  \draw[->, orange!75!black, thin] (1.64, -1.04) -- (1.42, -0.74);
+  \node[anchor=south east, font=\scriptsize, text=black!75] at (-1.75, 1.78) {$B_{\mathbb{S}^3}(o,a)$};
+\end{scope}
+
+\end{tikzpicture}}
+\caption{Geometric mechanisms proving Theorems~\ref{thm:s2s3} and \ref{thm:s3-ball}. \textbf{(a)} On $\Sn{3}$, projecting the weighted centroid $q$ and the normal $w$ of any supporting hemisphere $H_w$ onto their common $2$-plane $E = \operatorname{span}(q,w)$ shows that the angular clearance $\alpha$ of $q$ from $\partial H_w$ is at least $M(K)$, placing $B(q, M(K))$ inside $K$. \textbf{(b)} On $\Sn{2}$, letting $C_i \subset \R^3$ be the closed convex cone generated by the clipped piece $K'_i = K_i \cap B_{\Sn{2}}(o,a)$, the lifted cone-cylinders $\widetilde{K}_i = (C_i \times \R) \cap B_{\Sn{3}}(o,a)$ cover $B_{\Sn{3}}(o,a)$; projecting any inscribed ball center $p \in \widetilde{K}_i$ orthogonally to $\R^3$ and normalizing to $\Sn{2}$ increases every wall clearance, so $r(K'_i) \ge r(\widetilde{K}_i)$.}
 \label{fig:geometry-lift}
 \end{figure}
 
@@ -370,7 +622,65 @@ For (c), $B(a) := \frac{2}{2+\cot(a/2)}$ is strictly concave on $(0, \pi/2]$ wit
 
 \begin{figure}[t]
 \centering
-\resizebox{0.94\textwidth}{!}{\input{figures/fig2_lower_bounds.tex}}
+\resizebox{0.94\textwidth}{!}{\begin{tikzpicture}
+\begin{axis}[
+    width=13.0cm,
+    height=8.0cm,
+    xmin=0, xmax=1.64,
+    ymin=0.25, ymax=1.12,
+    xlabel={Cap angular radius $a$ (radians)},
+    ylabel={Guaranteed covering ratio $\sum r_i / a$},
+    xtick={0, 0.3927, 0.7854, 1.0996, 1.2566, 1.5708},
+    xticklabels={$0$, $\frac{\pi}{8}$, $\frac{\pi}{4}$, $\frac{7\pi}{20}$, $\frac{2\pi}{5}$, $\frac{\pi}{2}$},
+    ytick={0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 1.00},
+    grid=major,
+    grid style={gray!22, line width=0.4pt},
+    legend style={at={(0.46,0.985)}, anchor=north, font=\tiny, fill=white, fill opacity=0.96, draw=gray!60, cells={anchor=west}},
+    tick label style={font=\scriptsize},
+    label style={font=\small\bfseries},
+    clip=true
+]
+
+\addplot[ultra thick, blue!75!black, forget plot] coordinates {(0,1) (0.02, 0.98033)};
+\addplot[domain=0.02:1.5708, samples=160, ultra thick, blue!75!black]
+  {2*sin(deg(x/2)) / (x * (2*sin(deg(x/2)) + cos(deg(x/2))))};
+\addlegendentry{NEW bound $B(a)/a = \frac{2}{a(2+\cot(a/2))}$ (all $d$, Hilbert)}
+
+\addplot[domain=0.44:1.5708, samples=140, very thick, dashed, orange!85!black]
+  {(pi / x) * (2 - 3*cos(deg(x)) + (cos(deg(x)))^3) / 4};
+\addlegendentry{Bezdek--Schneider volume ratio $R_4(a)$ on $\mathbb{S}^4$}
+
+\addplot[domain=0.68:1.5708, samples=120, very thick, dashdotted, violet!80!black]
+  {(8 / (3 * x)) * (3*x/8 - sin(deg(2*x))/4 + sin(deg(4*x))/32)};
+\addlegendentry{Bezdek--Schneider volume ratio $R_5(a)$ on $\mathbb{S}^5$}
+
+\addplot[domain=0:1.5708, samples=2, red!75!black, dotted, line width=0.95pt] {0.489898};
+\addlegendentry{Steinhagen: $1/c_4$, $1/c_5$, and $1/\sqrt{6} \ge 1/c_d$ ($d \ge 6$)}
+\addplot[domain=0:1.5708, samples=2, red!75!black, dotted, line width=0.95pt, forget plot] {0.447214};
+\addplot[domain=0:1.5708, samples=2, red!75!black, dotted, line width=0.95pt, forget plot] {0.408248};
+
+\node[anchor=south west, font=\tiny\bfseries, scale=0.88, text=red!70!black] at (axis cs:0.02, 0.495) {$1/c_4 = \sqrt{6}/5 \approx 0.490$};
+\node[anchor=west, font=\tiny\bfseries, scale=0.82, text=red!70!black] at (axis cs:0.02, 0.469) {$1/c_5 = 1/\sqrt{5} \approx 0.447$};
+\node[anchor=north west, font=\tiny\bfseries, scale=0.88, text=red!70!black] at (axis cs:0.02, 0.402) {$1/\sqrt{6} \approx 0.408 \ge 1/c_d$ ($d \ge 6$)};
+
+\addplot[only marks, mark=*, mark size=2.9pt, draw=black, fill=orange!90!black, forget plot] coordinates {(1.09956, 0.50082)};
+\addplot[only marks, mark=square*, mark size=2.7pt, draw=black, fill=violet!85!black, forget plot] coordinates {(1.25664, 0.47138)};
+\addplot[only marks, mark=diamond*, mark size=3.1pt, draw=black, fill=blue!80!black, forget plot] coordinates {(1.5708, 0.42441)};
+
+\node[anchor=south west, font=\tiny, fill=white, fill opacity=0.96, text opacity=1, draw=orange!75!black, inner sep=1.8pt, rounded corners=1.2pt]
+  (c4) at (axis cs:0.03, 0.545) {$d=4$ ($a_0=\frac{7\pi}{20}$): $> \frac{1}{2} > \frac{1}{c_4}+0.01$};
+\draw[->, >=Latex, orange!75!black, line width=0.75pt] (c4.south east) to[out=-10, in=176] (axis cs:1.08, 0.502);
+
+\node[anchor=west, font=\tiny, fill=white, fill opacity=0.96, text opacity=1, draw=violet!75!black, inner sep=2pt, rounded corners=1.2pt]
+  (c5) at (axis cs:0.03, 0.305) {$d=5$ split $a_1=\frac{2\pi}{5}$: $\approx 0.471 > 0.46 > \frac{1}{c_5}+0.01$};
+\draw[->, >=Latex, violet!75!black, line width=0.75pt] (c5.east) -- (axis cs:1.242, 0.463);
+
+\node[anchor=east, font=\tiny, fill=white, fill opacity=0.96, text opacity=1, draw=blue!75!black, inner sep=1.8pt, rounded corners=1.2pt]
+  (c6) at (axis cs:1.60, 0.305) {$d \ge 6$: $\frac{4}{3\pi} \approx 0.424 > \frac{1}{\sqrt{6}}+0.01$};
+\draw[->, >=Latex, blue!75!black, line width=0.75pt] (c6.north east) -- (axis cs:1.570, 0.412);
+
+\end{axis}
+\end{tikzpicture}}
 \caption{Quantitative comparison of our dimension-free lower bound $B(a)/a = \frac{2}{a(2+\cot(a/2))}$ (Theorem~\ref{thm:hilbert-steinhagen}(a), solid blue) with the Bezdek--Schneider volume--inradius ratio $R_d(a)$ for $d=4$ (dashed orange) and $d=5$ (dash-dotted purple), and the Steinhagen lines $1/c_4$, $1/c_5$, and $1/\sqrt{6} \ge 1/c_d$ ($d \ge 6$) (dotted red).}
 \label{fig:lower-bounds}
 \end{figure}
@@ -379,7 +689,72 @@ For (c), $B(a) := \frac{2}{2+\cot(a/2)}$ is strictly concave on $(0, \pi/2]$ wit
 
 \begin{figure}[t]
 \centering
-\resizebox{\textwidth}{!}{\input{figures/fig4_two_weights_and_defect.tex}}
+\resizebox{\textwidth}{!}{\begin{tikzpicture}
+\begin{axis}[
+    name=ax1,
+    width=6.3cm,
+    height=6.0cm,
+    xmin=0, xmax=1,
+    ymin=0, ymax=1.34,
+    xlabel={$s = |\mathrm{proj}_E X|$},
+    ylabel={Weight value},
+    title={\textbf{(a) Two-weight decomposition on $\mathbb{S}^3$}},
+    title style={font=\small},
+    xtick={0, 0.25, 0.5, 0.75, 1.0},
+    ytick={0, 0.25, 0.5, 0.75, 1.0},
+    grid=major,
+    grid style={gray!22, line width=0.4pt},
+    legend style={at={(0.97,0.98)}, anchor=north east, font=\tiny, fill=white, fill opacity=0.96, draw=gray!55, cells={anchor=west}},
+    tick label style={font=\scriptsize},
+    label style={font=\small\bfseries}
+]
+\addplot[domain=0:1, samples=100, ultra thick, blue!75!black] {1/(1+x)};
+\addlegendentry{$m_0+m_1 = \frac{1}{1+s}$}
+
+\addplot[domain=0:1, samples=100, very thick, dashed, orange!85!black] {0.375};
+\addlegendentry{$m_0(s) = \frac{3}{8}$}
+
+\addplot[domain=0:1, samples=100, very thick, dashdotted, teal!75!black] {(5 - 3*x)/(8*(1+x))};
+\addlegendentry{$m_1(s) = \frac{5-3s}{8(1+s)}$}
+
+\node[anchor=south west, font=\scriptsize, text=teal!65!black] at (axis cs:0.04, 0.61) {$\frac{5}{8}$};
+\node[anchor=south east, font=\scriptsize, text=teal!65!black] at (axis cs:0.98, 0.14) {$\frac{1}{8}$};
+\node[anchor=south east, font=\scriptsize, text=orange!80!black] at (axis cs:0.78, 0.39) {$\frac{3}{8}$};
+\node[anchor=south east, font=\scriptsize, text=blue!75!black] at (axis cs:0.98, 0.52) {$\frac{1}{2}$};
+\end{axis}
+
+\begin{axis}[
+    at={(ax1.east)}, anchor=west, xshift=2.60cm,
+    width=5.4cm,
+    height=6.0cm,
+    xmin=0, xmax=1.0,
+    ymin=-3.2, ymax=0.42,
+    xlabel={$s = |\mathrm{proj}_E X|$},
+    ylabel={Extra term $-\frac{d-3}{1+s}$},
+    title={\textbf{(b) Cancellation at $d=3$ ($\mathbb{S}^3$)}},
+    title style={font=\small},
+    xtick={0, 0.25, 0.5, 0.75, 1.0},
+    ytick={-3, -2, -1, 0},
+    grid=major,
+    grid style={gray!22, line width=0.4pt},
+    tick label style={font=\scriptsize},
+    label style={font=\small\bfseries},
+    clip=false
+]
+\addplot[domain=0:1, samples=50, ultra thick, green!45!black] {0};
+\addplot[domain=0:1, samples=100, very thick, dashed, orange!85!black] {-1/(1+x)};
+\addplot[domain=0:1, samples=100, very thick, dashdotted, red!75!black] {-2/(1+x)};
+\addplot[domain=0:1, samples=100, very thick, dotted, red!45!black] {-3/(1+x)};
+
+\node[anchor=west, font=\scriptsize\bfseries, text=green!35!black] at (axis cs:1.03, 0.00) {$d=3$ ($\mathbb{S}^3$): $0$};
+\node[anchor=west, font=\scriptsize\bfseries, text=orange!80!black] at (axis cs:1.03, -0.50) {$d=4$: $-\frac{1}{1+s}$};
+\node[anchor=west, font=\scriptsize\bfseries, text=red!75!black] at (axis cs:1.03, -1.00) {$d=5$: $-\frac{2}{1+s}$};
+\node[anchor=west, font=\scriptsize\bfseries, text=red!45!black] at (axis cs:1.03, -1.50) {$d=6$: $-\frac{3}{1+s}$};
+
+\node[anchor=north, font=\scriptsize\bfseries, text=green!35!black, fill=green!10, draw=green!45!black, inner sep=2pt, rounded corners=1.2pt]
+  at (axis cs:0.50, -0.10) {$d=3$: zero defect};
+\end{axis}
+\end{tikzpicture}}
 \caption{Analytic mechanism behind the dimensional boundary between $\Sn{3}$ and $\Sn{4}$. \textbf{(a)} On $\Sn{3}$, $m_0(s) = \frac{3}{8}$ and $m_1(s) = \frac{5-3s}{8(1+s)}$ sum to $\frac{1}{1+s}$, matching the rim flux $1 - s$. \textbf{(b)} In general intrinsic dimension $d \ge 3$ (Theorem~\ref{thm:higher-d}), the solid integrand carries the extra defect $-\frac{d-3}{1+s}$, which vanishes identically at $d = 3$ and becomes strictly negative starting at $d = 4$.}
 \label{fig:weights-defect}
 \end{figure}
@@ -396,10 +771,10 @@ on $[0,1]$, yielding $\mathcal{Q}_{m_1}(\gamma) > 0$ and $\mathcal{Q}_m(x) \le 0
 
 Part~I resolves Bezdek's problem completely on $\Sn{2}$ and $\Sn{3}$ and extends the large-cap bound to every real Hilbert sphere, leaving $\Sn{4}$ ($d = 4$) as the first unrestricted open finite dimension. As Figure~\ref{fig:weights-defect}(b) illustrates, the negative defect $-\frac{d-3}{1+s}$ in Theorem~\ref{thm:higher-d} obstructs a direct single-body functional on $\Sd$ for $d \ge 4$.
 
-To push beyond this obstruction in dimensions $d \ge 4$, we analyze the balanced contact-tangent probability law $\mu_i$ guaranteed at an original maximal inball $B_{\Sd}(c_i, r_i) \subseteq K_i$ by Lemma~\ref{lem:kkt}, with covariance matrix $\Sigma_i := \E_{\mu_i}[u u^\top]$ on $T_{c_i}\Sd \cong \R^d$ ($\Sigma_i \succeq 0$, $\tr\Sigma_i = 1$). Parts~II and~III develop two complementary, completely analytic attacks:
+To push beyond this obstruction in dimensions $d \ge 4$, we analyze the balanced contact-tangent probability law $\mu_i$ guaranteed at an original maximal inball $B_{\Sd}(c_i, r_i) \subseteq K_i$ by Lemma~\ref{lem:kkt}, with covariance matrix $\Sigma_i := \E_{\mu_i}[u u^\top]$ on $T_{c_i}\Sd \cong \R^d$ ($\Sigma_i \succeq 0$, $\tr\Sigma_i = 1$). Parts~II and~III develop two complementary analytic approaches:
 \begin{itemize}
 \item \textbf{Part~II (Section~\ref{sec:covariance-floor}):} Covering theorems in \emph{every finite dimension $d \ge 4$} across all cap radii $0 < a \le \pi/2$ and all finite allocations whenever pieces supplying almost all of the inradius sum satisfy a fixed relative lower bound $\Sigma_i \succeq q_d I_d$ ($q_d = 0.99/d$ for every finite $d \ge 3$, and $q_d = 0.70/(d-1)$ for every $d \ge 2500$).
-\item \textbf{Part~III (Section~\ref{sec:polar-volume}):} Analytic projected polar volume bounds for balanced rank-four contact laws on the unit tangent sphere $\Sn{3} \subset T_c\Sn{4} \cong \R^4$ targeting the first open dimension $\Sn{4}$, establishing the sharp simplex maximum in every finite rank, complete closures for all six-contact laws and concentrated six-group supports, longest-chord duality, a critical signed-height product bound, and a pooled-isotropy stability transfer for singular slices.
+\item \textbf{Part~III (Section~\ref{sec:polar-volume}):} Analytic projected polar volume bounds for balanced rank-four contact laws on the unit tangent sphere $\Sn{3} \subset T_c\Sn{4} \cong \R^4$ targeting the first open dimension $\Sn{4}$, establishing the sharp simplex maximum in every finite rank, uniform bounds for all six-contact laws and concentrated six-group supports, longest-chord duality, a conditional signed-height product bound, and a pooled-isotropy stability transfer for singular slices.
 \end{itemize}
 
 \part*{Part II: All Finite Dimensions $d \ge 4$ Under a Relative Contact-Covariance Floor}
@@ -411,7 +786,7 @@ Throughout this section, let $K_1,\dots,K_m$ be a finite family of closed spheri
 
 \subsection{Main theorems of Part~II}
 
-Our main theorem in Part~II establishes the covering inequality $S \ge a$ across \emph{every remaining finite dimension $d \ge 4$} (and applies verbatim at $d = 3$, already unconditionally settled in Part~I) for all cap radii $0 < a \le \pi/2$ and all finite allocations under a fixed relative contact-covariance floor, by a completely analytic, self-contained proof.
+Our main theorem in Part~II establishes the covering inequality $S \ge a$ across \emph{every remaining finite dimension $d \ge 4$} (and applies verbatim at $d = 3$, already unconditionally settled in Part~I) for all cap radii $0 < a \le \pi/2$ and all finite allocations under a fixed relative contact-covariance floor.
 
 \begin{theorem}[Unified all-finite-dimensions covariance floor $q_d = 0.99/d$]\label{thm:all-d-99}
 Let $d \ge 3$ be any finite integer (in particular, any remaining open dimension $d \ge 4$), let $0 < a \le \pi/2$, and suppose finitely many closed spherically convex bodies $K_1,\dots,K_m$ cover $B(o,a) \subset \Sd$ with sum of original angular inradii $S$. Put $q_d := 0.99/d$, and let $y$ be the fraction of $S$ supplied by pieces not qualifying at covariance floor $q_d$. Then $S \ge a$ whenever:
@@ -444,7 +819,7 @@ Let $d \ge 12$, $0 < a \le \pi/2$, and $q_d := \bigl(1 - \frac{1}{5d}\bigr)/d$. 
 \end{enumerate}
 \end{theorem}
 
-\subsection{Standalone geometric and analytic tools}
+\subsection{Geometric and analytic tools}
 
 Throughout this section, write $\kappa_k := \pi^{k/2}/\Gamma(k/2+1)$ for the volume of the unit Euclidean $k$-ball,
 \[
@@ -596,7 +971,7 @@ Let $d \ge 3$, let $x, n \in \Sd$ be unit vectors, and choose a skew-symmetric m
 \end{lemma}
 
 \begin{proof}
-Since $\|A\|_{\mathrm{op}} \le \|A\|_F \le \varepsilon$, every orbit $t \mapsto \exp(tA)x$ ($t \in [0,1]$) has length $\le \varepsilon$. If a hit occurs, $|n \cdot x| \le w + \varepsilon < 0.02$. Putting $u := \proj_{x^\perp} n / |\proj_{x^\perp} n|$ and $B := (u x^\top - x u^\top)/\sqrt{2} \in \so(d+1)$ ($\|B\|_F = 1$), the directional derivative $\int_0^1 n^\top e^{(1-s)A} B e^{sA} x\, ds$ of $n \cdot \exp(A)x$ along $B$ differs from $n\cdot(Bx) \ge \sqrt{1-0.02^2}/\sqrt{2}$ by at most $\varepsilon$, staying strictly above $2/3$ throughout $\|A\|_F \le \varepsilon$. Hence every line parallel to $B$ meets the hit set in length $\le 3\sin w \le 3w$. Integrating over $B^\perp$ in dimension $D = d(d+1)/2$ gives $\mathbb{P}(\exp(A)x \in Z) \le \frac{3w}{\varepsilon}\frac{\kappa_{D-1}}{\kappa_D} \le \frac{3dw}{\varepsilon}$ (since $\frac{\kappa_{D-1}}{\kappa_D} \le \sqrt{\frac{D+1}{2\pi}} < d$ for $d \ge 3$).
+Since $\|A\|_{\mathrm{op}} \le \|A\|_F \le \varepsilon$, every orbit $t \mapsto \exp(tA)x$ ($t \in [0,1]$) has length $\le \varepsilon$. If a hit occurs, $|n \cdot x| \le w + \varepsilon < 0.02$. Putting $u := \proj_{x^\perp} n / |\proj_{x^\perp} n|$ and $B := (u x^\top - x u^\top)/\sqrt{2} \in \so(d+1)$ ($\|B\|_F = 1$, $\|B\|_{\mathrm{op}} = 1/\sqrt{2}$), the directional derivative $\int_0^1 n^\top e^{(1-s)A} B e^{sA} x\, ds$ of $n \cdot \exp(A)x$ along $B$ differs from $n\cdot(Bx) \ge \sqrt{1-0.02^2}/\sqrt{2}$ by at most $\varepsilon/\sqrt{2} < \varepsilon$, staying strictly above $2/3$ throughout $\|A\|_F \le \varepsilon$. Hence every line parallel to $B$ meets the hit set in length $\le 3\sin w \le 3w$. Integrating over $B^\perp$ in dimension $D = d(d+1)/2$ gives $\mathbb{P}(\exp(A)x \in Z) \le \frac{3w}{\varepsilon}\frac{\kappa_{D-1}}{\kappa_D} \le \frac{3dw}{\varepsilon}$ (since $\frac{\kappa_{D-1}}{\kappa_D} \le \sqrt{\frac{D+1}{2\pi}} < d$ for $d \ge 3$).
 \end{proof}
 
 \begin{lemma}[Angular sine-power comparison and log-convexity]\label{lem:angular-logconv}
@@ -670,9 +1045,9 @@ On any active wall, map the Euclidean unit $d$-ball $B^d \subset p_0^\perp$ onto
 \frac{\rho h_j}{b_j} \;\le\; D_{\mathrm{ell}}\bigl((c_j \cdot p)_+ + \dist(p, p_0) + B + 2\rho\bigr),
 \end{equation}
 where $p := (\cos r) c_1 + (\sin r) u$ is the wall tangency point of $K_1$.
-\item \emph{Qualifying companion bound (transverse trace coupling):} Put $J := \operatorname{span}(p_0, n)$, $s_j := |\proj_J c_j|$, $\ell := 1 - Q > 0$, and $r_0 := Q - \Lambda \ge 0$. Compressing $\proj_J$ onto $c_j^\perp$ produces eigenvalues $1$ and $1 - s_j^2$, so $\tr(\proj_J \Sigma_j) \le \lambda_1 + (1 - s_j^2)\lambda_2 \le (1-s_j^2)Q + s_j^2 \Lambda$ and hence $\tr(\proj_E \Sigma_j) \ge \ell + r_0 s_j^2$. Averaging the affine support inequalities $h_j|T_0 N| \le N \cdot w_0$ of the transformed $h_j$-ball along $N = (\sin b_j) c_j - (\cos b_j) U_j$ gives $h_j B \cos^2 b_j (\ell + r_0 s_j^2) \le h_j B \E|\proj_E N|^2 \le (\sin b_j)(c_j \cdot w_0)$. Bounding $c_j \cdot w_0 \le R_{\mathrm{ell}}$ yields $h_j \le \frac{R_{\mathrm{ell}}\, b_j}{\ell \cos^2 b_j\, B}$, while sharpening $c_j \cdot w_0 \le s_j\sqrt{1+4\rho^2} + B\sqrt{1-s_j^2}$ and using $(\ell + r_0 s_j^2)^2 \ge s_j^2 \ell(\ell + 2r_0) + (1-s_j^2)\ell^2$ yields by Cauchy--Schwarz
+\item \emph{Qualifying companion bound (transverse trace coupling):} Put $J := \operatorname{span}(p_0, n)$, $s_j := |\proj_J c_j|$, $\tau_E := 1 - Q > 0$, and $r_0 := Q - \Lambda \ge 0$. Compressing $\proj_J$ onto $c_j^\perp$ produces eigenvalues $1$ and $1 - s_j^2$, so $\tr(\proj_J \Sigma_j) \le \lambda_1 + (1 - s_j^2)\lambda_2 \le (1-s_j^2)Q + s_j^2 \Lambda$ and hence $\tr(\proj_E \Sigma_j) \ge \tau_E + r_0 s_j^2$. Averaging the affine support inequalities $h_j|T_0 N| \le N \cdot w_0$ of the transformed $h_j$-ball along $N = (\sin b_j) c_j - (\cos b_j) U_j$ gives $h_j B \cos^2 b_j (\tau_E + r_0 s_j^2) \le h_j B \E|\proj_E N|^2 \le (\sin b_j)(c_j \cdot w_0)$. Bounding $c_j \cdot w_0 \le R_{\mathrm{ell}}$ yields $h_j \le \frac{R_{\mathrm{ell}}\, b_j}{\tau_E \cos^2 b_j\, B}$, while sharpening $c_j \cdot w_0 \le s_j\sqrt{1+4\rho^2} + B\sqrt{1-s_j^2}$ and using $(\tau_E + r_0 s_j^2)^2 \ge s_j^2 \tau_E(\tau_E + 2r_0) + (1-s_j^2)\tau_E^2$ yields by Cauchy--Schwarz
 \begin{equation}\label{eq:coupled-trace}
-h_j \;\le\; \frac{b_j}{B\cos^2 b_j}\sqrt{\frac{1 + 4\rho^2}{\ell(\ell + 2r_0)} + \frac{B^2}{\ell^2}}.
+h_j \;\le\; \frac{b_j}{B\cos^2 b_j}\sqrt{\frac{1 + 4\rho^2}{\tau_E(\tau_E + 2r_0)} + \frac{B^2}{\tau_E^2}}.
 \end{equation}
 \item \emph{Eigenvector zone bound and companion-defect cap:} For any unit eigenvector $v_e$ of $\Sigma_j$ with eigenvalue $\lambda' > 0$, multiplying the support inequality $U_j \cdot w \le (\tan b_j)(c_j \cdot w)$ by the nonnegative weight $1 \pm (v_e \cdot U_j) \ge 0$ and taking expectations under $\mu_j$ (using $\E[U_j] = 0$ and $\Sigma_j v_e = \lambda' v_e$) yields $\pm \lambda'(v_e \cdot w) \le (\tan b_j)(c_j \cdot w)$, hence $|v_e \cdot w| \le \kappa (c_j \cdot w)$ throughout $K_j$ with $\kappa := \tan b_j / \lambda'$. On any wall where $K_j$ meets the ellipsoid at a point $w = p_0 + v_{\mathrm{ax}} n + \xi$ ($0 \le v_{\mathrm{ax}} \le 2\rho$, $\xi \in E$, $|\xi| \le B$, $|w| \le R_{\mathrm{ell}}$), this gives $h_j |T_0 v_e| \le \kappa R_{\mathrm{ell}}$ and the foot bound
 \[
@@ -682,26 +1057,8 @@ Setting $g_j := 1 - \lambda_1(\Sigma_j) > 0$ and $\sigma_0 := \sqrt{t/r} \le 0.0
 \end{itemize}
 
 \medskip
-\noindent\emph{Step 3: Direct verification of regimes (a)--(d).}
-\emph{Regime (a) ($\sigma_0 := \sqrt{t/r} < (2-\lambda_0-\bar\lambda)/100 \le 0.02$):}
-Average the full-depth ellipsoid ($2\rho = \tan((a' - d_{\mathrm{clr}})_+)$, $B^2 = r\rho$) over $\mu_1$, so $e_{\mathrm{avg}} \ge 1/2$, $\rho \le 1.02 t$, $D_{\mathrm{ell}} \le 1 + 2.6\sigma_0^2$, $R_{\mathrm{ell}} \le 1.001$, and every companion obeys the pointwise defect cap $\rho h_j/b_j \le 3\sigma_0/(1 - \lambda_j)$ from Step~2.
-\begin{itemize}
-\item \emph{Low angles ($r \le 1.1$):} Put $m_0 := \lambda_0/(1+\lambda_0)$. Companions with $\lambda_j < 2/3$ satisfy $\rho h_j/b_j < 9\sigma_0$. For $\lambda_j \ge 2/3$, let $v_1$ be the top eigenvector of $\Sigma_j$ oriented with $v_1 \cdot o \le 0$ ($\kappa \le 1.51 b_j$), and put $C := \cos r > 0.4$ and $G := |\proj_{n^\perp} v_1|/C$. Whenever $G \ge \sqrt{\sigma_0}$ and $K_j$ meets the ellipsoid, $|v_1 \cdot p_0| \le B + 2\rho + \kappa R_{\mathrm{ell}} < 0.2\sqrt{\sigma_0} \le C G/2$, so $|\proj_E v_1| \ge C G/2$ and $\rho h_j/(D_{\mathrm{ell}} b_j) \le \min(1, 7.7\sigma_0/G)$. On $G < 3/4$ with $n \cdot v_1 < 0$, $v_1 \cdot p_0 \le (n\cdot v_1)\tan d_{\mathrm{clr}} < -r/4$ contradicts $|v_1 \cdot p_0| < r/4$ (so $K_j$ misses); on $G < 3/4$ with $n \cdot v_1 > 0$, letting $e_1$ be the normalized projection of $v_1$ onto $c_1^\perp$ gives $X_1 := u \cdot e_1 \ge \sqrt{1 - G^2}$. Majorizing $\min(1, 7.7\sigma_0/G) - \frac{7.7\sigma_0}{3/4}$ by the nonnegative quadratic $(X_1 + j_0)^2/(x_0 + j_0)^2$ ($x_0 := \sqrt{1 - \sigma_0}$, $j_0 := \lambda_0/x_0$, expectation $\le \frac{\lambda_0}{\lambda_0 + 1 - \sigma_0}$) yields $\E[\rho h_j]/b_j \le m_0 + 12\sigma_0$. Combining with the defect cap via $\min(\beta, 3\sigma_0/g) \le \beta(1 - g) + 3\sigma_0$ gives $\E[\rho h_j]/b_j \le m_0 \lambda_j + 15\sigma_0$. Summing against $e_{\mathrm{avg}} \ge 1/2$ and using $2 - \lambda_0 - \bar\lambda \le 4(\frac{1}{2} - m_0\bar\lambda)$ forces $2 - \lambda_0 - \bar\lambda \le 60\sigma_0 < 100\sigma_0$.
-\item \emph{High angles ($r \ge 1.1$):} Here $C = \cos r \le \cos(1.1) < 0.454 < 1/2$, $t/C \le \frac{\pi}{2}\sigma_0^{3/2} < 0.0045$ when $C \ge \sqrt{\sigma_0}$, and $\sin^2\ell_1 \le 2.32 t C + 1.043 t^2$. Note first that for any companion center $c_j$, putting $A_1 := C|c_j \cdot c_1|$, $B_1 := (\sin r)\sqrt{1 - (c_j \cdot c_1)^2}$, and writing $c_j \cdot p = \pm A_1 + B_1 Y$ with $|Y| \le 1$, $\E[Y] = 0$, and $\Var(Y) \le \lambda_0$, replacing the sign of $A_1$ by $+A_1$ only increases $(c_j \cdot p)_+$. If $A_1 \ge B_1$, then $\E[(A_1 + B_1 Y)_+] = A_1 \le C < 1/2$; if $A_1 < B_1$, the chord of $(A_1 + B_1 y)_+$ connecting $(-1, 0)$ to $(1, A_1 + B_1)$ has mean $(A_1 + B_1)/2 \le \frac{1}{2}$ (as $A_1 + B_1 \le \sqrt{C^2 + \sin^2 r} = 1$) and pointwise excess over $(A_1 + B_1 y)_+$ at least $\frac{B_1 - A_1}{4}(1 - y^2)$ on $[-1, 1]$ (on the positive side the excess is $\frac{B_1 - A_1}{2}(1-y) \ge \frac{B_1 - A_1}{4}(1-y^2)$, and on the zero side it is $\frac{A_1 + B_1}{2}(1+y) \ge \frac{B_1 - A_1}{4}(1-y^2)$). Taking expectations and applying Cauchy--Schwarz yields $\E[(c_j \cdot p)_+] \le \max\bigl(C, \frac{(3-\lambda_0)A_1 + (1+\lambda_0)B_1}{4}\bigr) \le \max\bigl(C, \frac{1}{4}\sqrt{(1+\lambda_0)^2 + 8(1-\lambda_0)C^2}\bigr) \le \frac{1}{2} - 0.04(1-\lambda_0)$. When $C \ge \sqrt{\sigma_0}$, Step~1(ii)'s quadratic gain gives $e_{\mathrm{avg}} \ge \frac{1}{2} + 0.21 L_1^2/(t C)$ ($L_1 := \ell_1\sqrt{\E[1-v_u^2]}$), while $\sin\dist(p, p_0) = \sin\ell_1\sqrt{1-v_u^2}/\cos d_{\mathrm{clr}}$ bounds $\E[\dist(p, p_0)] \le 1.04 L_1/C$; inserting into \eqref{eq:clipped-incenter}, combining with $3\sigma_0/(1-\lambda_j)$, and completing the square in $L_1/C$ yields $(1 - \bar\lambda)/2 < 5.4\sigma_0$. When $C < \sqrt{\sigma_0}$, place the ellipsoid at the shifted tangency base point $p'$ obtained by moving $p$ toward $p_0$ along $\partial H$ by $\min(B, \dist(p, p_0))$ with $2\rho = \tan((a' - \dist(o, p))_+)$: if $p' = p_0$ then $2\rho \le \tan(a' - d_{\mathrm{clr}})$ and Step~1's full-aperture ellipsoid gives containment directly, whereas if $\dist(p, p_0) > B$ every wall point $y$ of the transverse disk about $p'$ obeys $\dist(y, p_0) \le \dist(p', p_0) + B = \dist(p, p_0)$, hence $\dist(o, y) \le \dist(o, p)$, so tilting outward by at most $\arctan(2\rho) = a' - \dist(o, p)$ keeps the ellipsoid inside $B(o, a')$. Expanding $\arccos(o \cdot p)$ about $\E[o \cdot p] = C\cos\ell_1$ (whose positive second derivative is $\le \sin\ell_1/\cos^3\ell_1$) gives $\E[\dist(o, p)] \le r + 1.3\sigma_0 t$, hence $e_{\mathrm{avg}} \ge (1 - 1.3\sigma_0)/2$, and \eqref{eq:clipped-incenter} combined with $3\sigma_0/(1-\lambda_j)$ yields $1 - \bar\lambda < 15\sigma_0$. Independently, applying \eqref{eq:clipped-incenter} without companion eigenvalues to the exterior balls of radius $\rho_p := (a' - \dist(o, p))_+/2$ (or foot balls when $C \ge t^{1/3}$) yields $\frac{1}{2} - 2.05 t^{2/3} \le \max_j \E[(c_j\cdot p)_+] \le \frac{1}{2} - 0.04(1-\lambda_0)$, so $1 - \lambda_0 \le 70\sigma_0^{4/3}$. Together, $2 - \lambda_0 - \bar\lambda < 35\sigma_0 < 100\sigma_0$, contradiction.
-\end{itemize}
-
-\emph{Regime (d) ($P \ge 0.855 \iff T \le 0.145$, $y \le 0.005$, $\Lambda \le 0.30$, $Q \le 0.44$, $\ell = 0.56$):}
-For $0.012 \le T \le 0.145$, choose a single deterministic wall with $2\rho = TS$ and $B^2 = \rho S(1 + x_S/3)$ where $x_S := S^2 \le 2.47$ (admissible since $\tan S \ge S(1 + S^2/3)$). On any subinterval $T \in [u_0, u_1]$, putting $c := \frac{u_1}{2}(1 + 2.47/3) + u_1^2$ gives $D_{\mathrm{ell}} \le 1 + c x_S$ and $\cos^2(TS) \ge 1 - u_1^2 x_S$, so Step~2 requires
-\begin{equation}\label{eq:det-ellipsoid}
-1 \;\le\; \frac{2(1 + c x_S)y}{T} + F_\ell(x_S)\frac{\sqrt{2T}(1 - y/T)}{\ell}, \qquad F_\ell(x_S) := \frac{\sqrt{(1+c x_S)/(1+x_S/3)}}{1 - u_1^2 x_S}.
-\end{equation}
-For fixed $T$, the right side is convex in $x_S$ (since $c < 1/3 \implies (\log F_\ell)'' > 0$); for fixed $x_S$, it increases in $y$ and has only a possible interior minimum in $T$ (as $2T^2\partial_T[A_0/T + C_0\sqrt{T}(1-y/T)] = -2A_0 + C_0(T+y)\sqrt{T}$ increases in $T$). Checking the four $(x_S, T)$ corners on $[0.012, 0.018]$ ($c = 0.017$, max $< 0.995$), $[0.018, 0.025]$ ($c = 0.024$, max $< 0.801$), $[0.025, 0.100]$ ($c = 0.102$, max $< 0.859$), and $[0.100, 0.145]$ ($c = 0.154$, max $< 0.998$) at $y = 0.005$ gives strict maxima $< 0.998 < 1$. For $T \le 0.012$, put $z_T := T/(1-T) = t/r \le 0.01215$ and average the full-depth foot ellipsoid ($2\rho = \tan((a'-d_{\mathrm{clr}})_+)$, $B^2 = \rho\tan r$) for $r \le 1.20$ ($t \le 1.20 z_T < 0.0146$, $D_{\mathrm{ell}} < 1.040$, $R_{\mathrm{ell}} < 1.020$, $B < 0.196$, $C \ge 0.362$, $\sqrt{t/(\tan r\, C^2)} < 0.209$): companions with $\lambda_j \le 0.75$ obey $\sqrt{p_0^\top \Sigma_j p_0} \le R_{\mathrm{ell}}\sqrt{\tan b_j} + \sqrt{0.75}\sqrt{4\rho^2 + B^2} < 0.296$ (using $\E[(U_j \cdot x)^2] \le \tan b_j$ at a meeting point $x$), leaving transverse trace $\ge \cos^2 b_j(1 - 0.75 - 0.296^2) > 0.162$ and $\E[\rho h_j]/b_j \le 1.020\sqrt{e_{\mathrm{avg}}\cdot 0.01215}/0.162 < e_{\mathrm{avg}}$; companions with $\lambda_j > 0.75$ ($\kappa \le 1.334 b_j$) use alignment cutoffs $h_0 := 0.43$ and $\eta_0 := 0.97$: on a meeting with $G = |\proj_{n^\perp} v_1|/C \ge h_0$, Step~2's sharper foot bound $|v_1 \cdot p_0| \le B|\proj_E v_1| + 2\rho + \kappa R_{\mathrm{ell}}$ gives $|v_1 \cdot p_0|/(GC) \le B + (2\rho + \kappa R_{\mathrm{ell}})/(h_0 C) < 0.515$ and hence $|\proj_E v_1| \ge 0.856\, G C$, while the reverse-sign cap $G < \eta_0$ misses ($|v_1 \cdot p_0| > 0.239 r > B + 2\rho + \kappa R_{\mathrm{ell}}$). Writing $\xi_0 := \rho/t$, $\beta := \frac{1.334\cdot 1.020\cdot 0.209}{0.856\,\eta_0}\sqrt{\xi_0} \le 0.343\sqrt{\xi_0}$, $x_0 := \sqrt{1 - h_0^2}$, $j_0 := 0.30/x_0$, and the clipped quadratic $Q_1 := \min\{1, (X_1 + j_0)^2/(x_0 + j_0)^2\}$ (with $\E[Q_1] \le q_0 := \frac{0.30}{0.30 + 1 - h_0^2} < 0.270$), the normalized charge $\rho h_j/(D_{\mathrm{ell}} b_j)$ is pointwise at most $\beta + (1-\beta)Q_1 = Q_1 + \beta(1 - Q_1)$ (bounded by $\beta$ on $G \ge \eta_0$, by $0$ on the reverse sign $G < \eta_0$, by the secant from $\beta$ to $1$ on $0 \le X_1 < x_0$ where $Q_1 \ge X_1^2/x_0^2$, and by $1$ on $X_1 \ge x_0$). Applying Cauchy--Schwarz to $\E[\sqrt{\xi_0}(1 - Q_1)] \le \sqrt{e_{\mathrm{avg}}(1 - \E[Q_1])}$ yields $\E[\rho h_j]/b_j \le 1.040[0.270 + 0.343\sqrt{0.730\, e_{\mathrm{avg}}}] < e_{\mathrm{avg}}$ for all $e_{\mathrm{avg}} \ge 1/2$. For $r \ge 1.20$ ($t < 0.0191$, $C \le 0.363$, $U_r := \cot r \le 0.390$, $A_r := 1.02 U_r + 0.521 t < 0.409$, $\kappa_r := 1 - A_r t > 0.992$), applying \eqref{eq:clipped-incenter} to the exterior tangency balls of radius $\rho_p = (a' - \dist(o,p))_+/2$ with mean depth loss $L_{\mathrm{dep}} := U_r A_r + \frac{\Lambda}{2}(2A_r)^{3/2}\sqrt{t}/\kappa_r^3 < 0.177$ gives $[\sinc(2.02 t) - 2t](1 - L_{\mathrm{dep}})/2 > 0.395$, whereas Cauchy--Schwarz on $c_j \cdot p$ (with $d_1 = |c_j \cdot c_1|$) gives $\E[(c_j \cdot p)_+] \le \frac{1}{2}[C d_1 + \sqrt{C^2 d_1^2 + \Lambda(1-d_1^2)}] \le \max\bigl(C, \frac{\Lambda}{2\sqrt{\Lambda - C^2}}\bigr) < 0.367 < 0.395$ at $\Lambda = 0.30$, ruling out $T \le 0.012$ for all arbitrary companions.
-
-\emph{Regime (b) ($T \le 0.22$, $y \le 0.010$, $\Lambda \le 0.225$, $Q \le 0.38$, $\ell = 0.62$, $r_0 = 0.155$):}
-The range $T \le 0.012$ is already covered above (as $\Lambda \le 0.225 < 0.30$). On $0.012 \le T \le 0.026$, put $z_T := T/(1-T)$ and $t_0 := 1.20 z_T$ (evaluated at each row's upper endpoint $T$). Applying the exact same averaged-ellipsoid split at $r \le 1.20$ with covariance cutoff $\lambda_c$ and alignment cutoffs $(h_0, \eta_0)$ equal to $(0.70, 0.50, 0.950)$, $(0.66, 0.62, 0.945)$, $(0.68, 0.70, 0.940)$, and $(0.65, 0.76, 0.930)$ across $[0.012, 0.016]$, $[0.016, 0.0195]$, $[0.0195, 0.023]$, and $[0.023, 0.026]$ yields arbitrary vs.\ qualifying per-unit-price pairs $\E[\rho h_j]/(e_{\mathrm{avg}} b_j) \le (A_{\mathrm{a}}, C_{\mathrm{q}}) = (1.110, 0.301)$, $(1.325, 0.335)$, $(1.500, 0.366)$, $(1.730, 0.391)$ (using $\E[\rho h_j]/(e_{\mathrm{avg}} b_j) \le R_{\mathrm{ell}}\sqrt{2 z_T}/(\ell\cos^2 t_0)$ for qualifying companions, since $e_{\mathrm{avg}} \ge 1/2$), giving weighted totals $C_{\mathrm{q}} + (A_{\mathrm{a}} - C_{\mathrm{q}})y/u_0 < 0.976 < 1$ on all four rows. For $r \ge 1.20$ ($t < 0.0409$, $A_r < 0.420$, $\kappa_r > 0.982$, $L_{\mathrm{dep}} < 0.184$), the direct tangency lower bound exceeds $0.373$, while replacing $C \le C_{\max} := 0.363$ in the nondecreasing upper bound $\frac{1}{2}[C d_1 + \sqrt{C^2 d_1^2 + \Lambda(1-d_1^2)}]$ at $\Lambda = 0.225$ gives $2 C_{\max}^2 > \Lambda$, hence $\E[(c_j\cdot p)_+] \le C_{\max} = 0.363 < 0.373$. On $[0.026, 0.030]$, $[0.030, 0.050]$, and $[0.050, 0.120]$, \eqref{eq:det-ellipsoid} with $\ell = 0.62$ and $c = 0.0283, 0.049, 0.124$ gives corner maxima $< 0.999, 0.981, 0.971 < 1$. Finally, on $0.12 \le T \le 0.22$, applying \eqref{eq:coupled-trace} with $2\rho = TS$ and $B^2 = K_0\rho S$ ($K_0 \le \tan S/S$) across six angle intervals $[0, 0.60]$ ($K_0=1, A_0=2.08, C_0=1.97$), $[0.60, 0.90]$ ($1.14, 2.19, 1.99$), $[0.90, 1.10]$ ($1.39, 2.31, 1.95$), $[1.10, 1.30]$ ($1.78, 2.49, 1.92$), $[1.30, 1.45]$ ($2.76, 2.79, 1.84$), and $[1.45, \pi/2]$ ($5.50, 3.44, 1.67$) gives endpoint values $A_0 y/T + C_0\sqrt{T}(1 - y/T) < 0.993 < 1$ at $T \in \{0.12, 0.22\}$.
-
-\emph{Regime (c) ($\Lambda \le 0.100$, $Q \le 0.190$, $\ell = 0.810$, $r_0 = 0.090$, $y \le 0.01036$):}
-Every subinterval of Regime~(b) sharpens with $\ell = 0.810$: on $T \le 0.012$ the unconditional bound holds; on $0.012 \le T \le 0.026$ the same four $(A_{\mathrm{a}}, C_{\mathrm{q}})$ pairs give $< 0.9995$ at $y = 0.01036$; on $[0.026, 0.030], [0.030, 0.050], [0.050, 0.120]$, \eqref{eq:det-ellipsoid} with $\ell = 0.810$ gives corner maxima $< 0.985, 0.934, 0.817$; on $0.12 \le T \le 0.22$, \eqref{eq:coupled-trace} with $\ell = 0.810, r_0 = 0.090$ reduces $C_0$ by a factor $< 0.85$ ($A_0 = 3.44, C_0 = 1.70$ uniformly across the six $K_0$-rows), giving endpoint values $< 0.93$; and on $S \ge 1.38$, $0.22 \le T \le 0.28$, using $K_0 = 3.60$ on $[1.38, 1.48]$ and $K_0 = 5.50$ on $[1.48, \pi/2]$ in \eqref{eq:coupled-trace} gives $A_0 = 3.97, C_0 = 1.625$ and endpoint values $< 0.98 < 1$.
+\noindent\emph{Step 3: Verification of regimes (a)--(d).}
+Substituting the Step~2 companion charge bounds into Kadets's demand $\sum_{j \ge 2} h_j \ge 1$ (either on a single deterministic wall or averaged over $\mu_1$ against $e_{\mathrm{avg}} = \E[\rho]/t \ge 1/2$ from Step~1) yields a contradiction in every subregime of (a)--(d). Because the verification consists of elementary case-by-case numerical subinterval checks using Steps~1--2, the full details and subinterval tables are collected in Appendix~\ref{app:dominant-num}.
 \end{proof}
 
 \subsection{Proofs of Theorems~\ref{thm:all-d-99}, \ref{thm:all-d-70}, and \ref{thm:near-hemi-dist}}
@@ -732,7 +1089,7 @@ Every qualifying body has $\lambda_1 \le 0.01 + 0.99/d \le 0.0199$ and $\lambda_
 Select all qualifying pieces with share $s > 0.35/\sqrt{d}$ in nonincreasing order; there are $m_{\mathrm{cut}} \le (20/7)\sqrt{d}$ such pieces, leaving $k = d - m_{\mathrm{cut}} \ge 5d/7$. With $L := (1+q)/q^2 < 1.04 d^2$, squared section multipliers are $\le 1.04$ for $j = d$ and $\le 1.04(7/5)^2 < 2.04$ for $k \le j < d$, giving pre-enlargement squared cut budget $\le 1.04 P^2 + 2.04\min\{P(1-P), (1-P)^2\} \le 0.77$. Enlarging each qualifying envelope by $v = hS$ via Lemma~\ref{lem:enlargement-cuts}(a) (arcsine argument $\le hS/q < 0.016$):
 \begin{itemize}
 \item For $h = 1/(100d)$: $s' \le 1.017 s + 0.0101/d$, enlarged budget square root $\le 1.017\sqrt{0.77} + \frac{0.0101}{d}\sqrt{2.04 m_{\mathrm{cut}}} < 0.895$.
-\item For $h = 1/[100(\sqrt{d}+dS)]$: $s' \le 1.011 s + 0.0101/\sqrt{d}$, enlarged budget square root $\le 1.011\sqrt{0.77} + 0.0101\sqrt{2.04\cdot(2/7)} < 0.895$.
+\item For $h = 1/[100(\sqrt{d}+dS)]$: $s' \le 1.011 s + 0.0101/\sqrt{d}$, enlarged budget square root $\le 1.011\sqrt{0.77} + 0.0101\sqrt{2.04\cdot(2/7)} < 0.895$ (since $m_{\mathrm{cut}}/d \le \frac{20}{7\sqrt{d}} \le \frac{2}{7}$ for $d \ge 100$).
 \end{itemize}
 In both cases $(1-h)^2 - 0.895^2 > 0.44^2$, so Lemma~\ref{lem:enlargement-cuts}(c) yields a great $k$-disk $D_k$ of radius $0.44 S$ inside $B(o, (1-h)S)$ whose points all have ambient $hS$-balls inside $B(o, S)$ avoiding the interiors of all $m_{\mathrm{cut}}$ selected pieces. Choosing $X \in D_k$ uniformly by intrinsic $k$-area and testing $B_{\Sd}(X, hS)$, each qualifying tail piece ($s \le 0.35/\sqrt{d}$) has $k$-section volume $\le V_k(\arctan(M_k\tan(s'S)))$ with $M_k = \alpha_k \beta C_k < 0.91\sqrt{d}$ ($k \ge 5d/7 > 12$). For $h = 1/(100d)$, hit angle $< 0.326 S < 0.44 S$, hit probability $< 0.81^k$, expected qualifying cost in $hS$-units $\le 100 d \cdot 0.81^{5d/7} < 0.01$, plus exceptions $\le 100/103$, totaling $< 0.981 < \sinc(2hS)$. For $h = 1/[100(\sqrt{d}+dS)]$, hit probability $< 0.83^k$, expected qualifying cost $\le 168 d\cdot 0.83^{5d/7} < 0.05$, plus exceptions $\le 100/115$, totaling $< 0.92 < \sinc(2hS)$. Both contradict Lemma~\ref{lem:local-demand}.
 
@@ -787,7 +1144,7 @@ be the contact polar and its horizontal projection, and define the \emph{normali
 \[
 V(\mu) := \eta^{3/2} \Vol_3(K_{\mathrm{proj}}).
 \]
-By Theorem~\ref{thm:simplex-max}, the regular $4$-simplex achieves projected polar volume $\frac{15\sqrt{10}}{2} \approx 23.7171$. Throughout this section, we focus on the concrete analytic benchmark threshold $V(\mu) < 34.17$, an explicit target ceiling arising in codimension-one great-section covering comparisons on $\Sn{4}$ (where the projected polar $3$-volume is compared against the unit-ball ratio $\kappa_3 = 4\pi/3$ scaled across $\Sn{4}$ cap sections). Every theorem below is proved completely analytically and self-contained.
+By Theorem~\ref{thm:simplex-max}, the regular $4$-simplex achieves projected polar volume $\frac{15\sqrt{10}}{2} \approx 23.7171$. Throughout this section, we target the explicit benchmark ceiling $V(\mu) < 34.17$: in codimension-one great-section covering comparisons on $\Sn{4}$, an inscribed-ball section of radius $r$ competes with the unit $3$-ball volume $\kappa_3 = 4\pi/3$ scaled across $\Sn{4}$ cap slices, and any uniform bound $V(\mu) < 34.17$ strictly beats the corresponding section-volume covering threshold.
 
 \subsection{Exact sharp \texorpdfstring{$(m+1)$}{(m+1)}-contact maximum in every rank \texorpdfstring{$m \ge 2$}{m >= 2}}
 
@@ -828,7 +1185,7 @@ Indeed, fixing all $s_j$ ($j \notin \{1,2\}$), their squared sum $R$, and the pa
 Since $\sum_{i=1}^N u_i^2 = 1 - \lambda\sum s_i^2$, inserting both bounds into \eqref{eq:simplex-vol-id} cancels $(N-\lambda)^{(N-1)/2}$ and yields \eqref{eq:simplex-sharp} (as $N = m + 1$). Equality at $\eta = (m-1)/m$ ($\lambda = 0$) is attained by a regular $m$-simplex oriented with its vertical axis along the sum of $\lfloor(m+1)/2\rfloor$ vertices.
 \end{proof}
 
-\subsection{Complete all-\texorpdfstring{$\eta$}{eta} six-contact closure and concentrated multi-group supports on \texorpdfstring{$\Sn{3} \subset \R^4$}{S3 in R4}}
+\subsection{Uniform all-\texorpdfstring{$\eta$}{eta} six-contact bounds and concentrated multi-group supports on \texorpdfstring{$\Sn{3} \subset \R^4$}{S3 in R4}}
 
 Now specialize to rank $4$ ($\Sn{3} \subset T_c\Sn{4} \cong \R^4$, $\eta \in [3/4, 1)$, $\lambda = 4 - 3/\eta \in [0, 1)$). For six unit contacts $n_i = (z_i, t_i)$ with positive weights $p_i$, whiten to $W_i := (\sqrt{3/\eta}\, z_i, X_i)$ where $X_i := t_i/\sqrt{1-\eta}$, and lift to $g_i := (1, -W_i) \in \R^5$. The $5 \times 6$ matrix with columns $\sqrt{p_i}\, g_i$ has orthonormal rows; its unique (up to sign) unit null vector has entries $\sqrt{p_i}\, h_i$, equivalently $\E[h] = 0$, $\E[h W] = 0$, $\E[h^2] = 1$. Putting $L_i := |g_i|^2 = 5 + \lambda(X_i^2 - 1)$, orthogonality of the completed $6 \times 6$ matrix gives $p_i L_i + p_i h_i^2 = 1$, i.e., $1/p_i = L_i + h_i^2$.
 
@@ -852,7 +1209,7 @@ When $|h_i| = 1$ for every $i$, $p_i = (1 - \lambda s_i)/(6 - \lambda)$ ($s_i = 
 
 Removing the $|h_i| = 1$ restriction completely yields a uniform analytic bound below $34.17$ for \emph{every} balanced six-contact rank-four law across the entire interval $\eta \in [3/4, 1)$.
 
-\begin{theorem}[Complete all-$\eta$ six-contact closure on $\Sn{3} \subset \R^4$]\label{thm:6contact-all-eta}
+\begin{theorem}[Uniform all-$\eta$ six-contact bound on $\Sn{3} \subset \R^4$]\label{thm:6contact-all-eta}
 Let six unit contacts $n_i = (z_i, t_i) \in \Sn{3} \subset \R^3 \times \R$ carry positive probabilities $p_i$ satisfying \eqref{eq:rank4-cov} for any $\eta \in [3/4, 1)$ (with arbitrary heights, signed centroids, and masses). Then
 \begin{equation}\label{eq:6contact-bound}
 V(\mu) = \eta^{3/2}\Vol_3(K_{\mathrm{proj}}) \;\le\; \frac{27\sqrt{6}}{2} \;\approx\; 33.0681 \;<\; 33.07 \;<\; 34.17.
@@ -898,7 +1255,7 @@ For any feasible $(x, y) \in P_{\mathrm{pol}}$, the weights $\mu_i := p_i(1 - z_
 on $c \in [0, 3/4]$. By Cauchy--Binet and AM--GM, $|\Delta|^2 = \det(Z Z^\top) \le (A/3)^3 \le (2\eta)^3$, so Cauchy--Schwarz yields $V(\mu) \le \frac{27}{6}\sqrt{\frac{27}{4}}\bigl(\frac{A}{3\eta}\bigr)^{3/2} \le \frac{27\sqrt{6}}{2}$.
 \end{proof}
 
-Perturbing both branches of Theorem~\ref{thm:6contact-all-eta} extends the $< 34.17$ closure from exact isotropic six-contact laws to mixed/anisotropic six-contact witnesses and to \emph{arbitrary} contact supports concentrated in at most six groups.
+Perturbing both branches of Theorem~\ref{thm:6contact-all-eta} extends the $< 34.17$ bound from exact isotropic six-contact laws to mixed/anisotropic six-contact witnesses and to \emph{arbitrary} contact supports concentrated in at most six groups.
 
 \begin{theorem}[Mixed six-contact witnesses and arbitrary six-group supports]\label{thm:6group-closure}
 Let $\mu$ be any balanced rank-four probability measure on $\Sn{3} \subset \R^4$ satisfying \eqref{eq:rank4-cov} with $\eta \in [3/4, 1)$ and $v = 1 - \eta$. Then $V(\mu) = \eta^{3/2}\Vol_3(K_{\mathrm{proj}}) < 34.17$ whenever either:
@@ -942,7 +1299,7 @@ In particular, whenever $|X| \le 2$ and $m^* \le 1.23$ on $\operatorname{supp}(\
 A vertical segment of half-length $h$ centered at $y$ lies in $P_W$ iff $W \cdot y + h|X| \le 1$ on $\operatorname{supp}(\mu)$, so any balanced $\nu$ gives $h \le 1/\E_\nu|X|$. Conversely, because $0 \in \operatorname{int}\conv\{W\}$, the upper concave envelope of $(W, |X|)$ over $W = 0$ has height $m^*$ and admits a supporting affine majorant $m^* + b \cdot W \ge |X|$ on $\operatorname{supp}(\mu)$; taking $y = -b/m^*$ realizes the vertical chord of length $2/m^*$. By concavity of vertical fiber length on $\proj_{\R^3}(P_W)$, integrating homothetic cross-sections from the longest chord gives $\Vol_4(P_W) \ge \frac{1}{4}(2/m^*)\Vol_3(\proj_{\R^3} P_W)$. Applying the $5$-dimensional lifted-cone Brascamp--Lieb inequality \cite{Ball1991rev} $24\Vol_4(P_W) \le \exp(\frac{1}{2}\E_\mu[\varphi(L)])$ ($L = 1 + |W|^2 = 5 + \lambda(X^2-1)$) and scaling by $3^{3/2}$ yields \eqref{eq:chord-entropy}. When $|X| \le 2$, convexity of $\varphi$ bounds $\E_\mu[\varphi(5+\lambda(X^2-1))] \le \E_\mu[\varphi(4 + X^2)] \le \frac{3}{4}\varphi(4) + \frac{1}{4}\varphi(8) = 12\log 2$, whence $\frac{1}{2}\E_\mu[\varphi(5+\lambda(X^2-1))] \le 6\log 2$ and $\exp(6\log 2) = 64$, giving $V(\mu) \le \frac{\sqrt{3}}{4} m^* \cdot 64 = 16\sqrt{3}\, m^* < 34.17$ for $m^* \le 1.23$.
 \end{proof}
 
-\begin{theorem}[Critical if-then signed-height product bound]\label{thm:signed-product}
+\begin{theorem}[Conditional signed-height product bound]\label{thm:signed-product}
 Let $\tau_* \in (1.830, 1.835)$ be the unique root greater than $1$ of
 \[
 \Phi(\tau) := 4\sqrt{3\tau(4+\tau)}\,\Bigl(1 + \frac{\tau}{4}\Bigr)^{2/\tau} = 34.17.
@@ -951,7 +1308,7 @@ For any balanced rank-four law $\mu$ on $\Sn{3} \subset \R^4$ satisfying \eqref{
 \end{theorem}
 
 \begin{remark}[Scope of Theorem~\ref{thm:signed-product}]
-Theorem~\ref{thm:signed-product} is strictly an \emph{if-then sufficiency threshold} of the scalar entropy-and-harmonic-spindle bound: $\Phi(\tau)$ is attained in the limit $\eta \uparrow 1$ by the scalar estimate itself at symmetric extremes $\pm\sqrt{\tau}$, so exceeding $\tau_*$ marks the limit of this scalar route rather than any geometric counterexample.
+Theorem~\ref{thm:signed-product} provides a \emph{sufficient condition} for the scalar entropy-and-harmonic-spindle bound: $\Phi(\tau)$ is attained in the limit $\eta \uparrow 1$ by the scalar estimate itself at symmetric extremes $\pm\sqrt{\tau}$, so exceeding $\tau_*$ marks the limit of this scalar route rather than any geometric counterexample.
 \end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:signed-product}]
@@ -1018,9 +1375,11 @@ We construct $\mu_{\mathrm{ref}}$ in three explicit steps without assuming nonde
 
 \smallskip
 \noindent\emph{Step 1: Slice recentering.}
-On each non-polar signed slice $(j, \pm)$ under its horizontal-energy-weighted law $\nu_{j\pm}$ (which has centroid $c = \E_{\nu_{j\pm}}[U]$ with $|c| \le \varepsilon \le 0.001$ and second moment $M_{j\pm} = \E_{\nu_{j\pm}}[U U^\top]$, so $\E_\mu[z z^\top \mathbf{1}_{(j,\pm)}] = w_j R_j^2 e_{j\pm} M_{j\pm}$ identically with $e_{j+} = e_j$, $e_{j-} = 1 - e_j$), replace $U$ by the recentered unit direction $\widetilde{U} := (U - c)/|U - c|$ reweighted by density $|U - c|/\E_{\nu_{j\pm}}|U - c|$. Then $\E[\widetilde{U}] = 0$, $|\widetilde{U} - U| \le 2\varepsilon$, and the recentered second-moment matrix $M'_{j\pm} := \E[\widetilde{U}\widetilde{U}^\top]$ satisfies
+On each non-polar signed slice $(j, \pm)$ under its horizontal-energy-weighted law $\nu_{j\pm}$ (which has centroid $c = \E_{\nu_{j\pm}}[U]$ with $|c| \le \varepsilon \le 0.001$ and second moment $M_{j\pm} = \E_{\nu_{j\pm}}[U U^\top]$, so $\E_\mu[z z^\top \mathbf{1}_{(j,\pm)}] = w_j R_j^2 e_{j\pm} M_{j\pm}$ identically with $e_{j+} = e_j$, $e_{j-} = 1 - e_j$), replace $U$ by the recentered unit direction $\widetilde{U} := (U - c)/|U - c|$ reweighted by density $|U - c|/\E_{\nu_{j\pm}}|U - c|$. Then $\E[\widetilde{U}] = 0$, $|\widetilde{U} - U| \le 2\varepsilon$, and writing $Z := \E_{\nu_{j\pm}}|U - c| \in [1-\varepsilon, 1]$ with $u := |U - c| \in [1-\varepsilon, 1+\varepsilon]$, the endpoint bound $|u(Z^{-1} - u)| \le 2\varepsilon - \varepsilon^2$ together with $\|(U-c)(U-c)^\top\|_F = u^2$ and $\|-c c^\top\|_F \le \varepsilon^2$ gives
 \[
-\|M'_{j\pm} - M_{j\pm}\|_F \;\le\; (1 - \varepsilon)^{-2} - 1 + \varepsilon^2 \;\le\; 2.02\varepsilon.
+\|M'_{j\pm} - M_{j\pm}\|_F
+= \Bigl\|\E_{\nu_{j\pm}}\!\Bigl[\Bigl(\frac{1}{Z u} - 1\Bigr)(U - c)(U - c)^\top\Bigr] - c c^\top\Bigr\|_F
+\;\le\; (2\varepsilon - \varepsilon^2) + \varepsilon^2 \;=\; 2\varepsilon \;<\; 2.02\varepsilon.
 \]
 Assigning equal opposite reference mass $w_j/2$ at radius $R_j$ (energy weight $w_j R_j^2/(2\eta)$ on each sign, zero at any pole) yields the trace-one pooled moment matrix $M_0 := \sum_j \frac{w_j R_j^2}{2\eta}(M'_{j+} + M'_{j-})$. Because the original horizontal-energy-weighted average $\sum_j \frac{w_j R_j^2}{\eta}(e_j M_{j+} + (1 - e_j)M_{j-})$ equals $\frac{1}{3}I_3$ identically and replacing $e_j$ by $\frac{1}{2}$ shifts each group's directional moment by $(e_j - \frac{1}{2})(M_{j+} - M_{j-})$ of Frobenius norm $\le \sqrt{2}\,|e_j - \frac{1}{2}| \le \sqrt{2}\,\varepsilon$, we obtain $M_0 = \frac{1}{3}I_3 + D$ with $\|D\|_F \le (2.02 + \sqrt{2})\varepsilon < 3.5\varepsilon$, completely independent of $\delta$.
 
@@ -1044,28 +1403,105 @@ Hence $T$ is uniformly invertible on the $5$-dimensional traceless symmetric spa
 In whitened coordinates $W = (\sqrt{3/\eta}\,z, t/\sqrt{1-\eta})$ (which have mean $0$, covariance $I_4$, and Euclidean norm $\le R_0$), for every unit vector $e \in \Sn{3}$ the random variable $W \cdot e$ has mean $0$, variance $1$, and $|W \cdot e| \le R_0$, so $\sup_{\operatorname{supp}(\mu)} (W \cdot e) \ge 1/R_0$. Thus the convex hull of the original whitened contacts contains the centered ball of radius $1/R_0$. Combining the slice recentering ($2\varepsilon$), tangential isotropy restoration ($5\sqrt{\varepsilon}$), and height/radius alignment ($\delta$) in whitened coordinates (where horizontal scaling is $\sqrt{3/\eta} \le 2$), every reference whitened contact lies within distance $\rho_{\mathrm{pert}} = (1+\sqrt{3})\delta + 4\varepsilon + 10\sqrt{\varepsilon}$ of an original whitened contact. Consequently the reference contact hull lies inside $(1 + R_0 \rho_{\mathrm{pert}})$ times the original contact hull, so by polarity and horizontal projection $V(\mu) \le (1 + R_0 \rho_{\mathrm{pert}})^3 V(\mu_{\mathrm{ref}})$.
 \end{proof}
 
-\section{Discussion and Open Problems}\label{sec:discussion}
+\section{Discussion}\label{sec:discussion}
 
 Part~I resolves Bezdek's (2013) spherical cap covering problem unconditionally on $\Sn{2}$ and $\Sn{3}$, extends the exact large-cap bound to every real Hilbert sphere, and clears the Steinhagen inradius-to-half-width ratio by more than $1/100$ in every dimension $d \ge 4$. Parts~II and~III carry the analytic theory into every higher finite dimension: proving covering across all finite $d \ge 4$ under a fixed relative contact-covariance floor, and proving projected polar volume bounds for balanced rank-four contact laws on $\Sn{3} \subset T_c\Sn{4}$ across five- and six-contact laws, concentrated six-group supports, longest-chord and signed-height-product regimes, and singular-slice perturbations.
 
-What remains open is the unrestricted strictly subhemispherical covering problem in dimensions $d \ge 4$ and in infinite-dimensional Hilbert spheres, together with the sharp extremal constants highlighted by Parts~I--III. Our results point naturally to the following conjectures and open problem.
-
-\medskip
-\noindent\textbf{Conjecture 9.1 (Higher-dimensional and Hilbert-sphere cap covering).}
-\emph{For every finite dimension $d \ge 4$ and every real Hilbert space $\Hilb$, if finitely many closed spherically convex sets $K_1,\dots,K_m$ cover a spherical cap $B(o,a)$ of angular radius $0 < a < \pi/2$, then the cap-clipped inradii satisfy $\sum_{i=1}^m r(K_i \cap B(o,a)) \ge a$ (without any contact-covariance lower bound).}
-
-\medskip
-\noindent\textbf{Conjecture 9.2 (Sharp rank-four projected polar volume maximum on $\Sn{3} \subset \R^4$).}
-\emph{For every balanced rank-four probability measure $\mu$ on $\Sn{3} \subset \R^4$ with mean zero and covariance $\operatorname{diag}\bigl(\frac{\eta}{3}I_3, 1-\eta\bigr)$ ($\eta \in [3/4, 1)$), the normalized projected polar volume satisfies
+Three natural questions remain open. First, Bezdek's (2013) unrestricted strictly subhemispherical covering inequality $\sum_{i=1}^m r(K_i \cap B(o,a)) \ge a$ ($0 < a < \pi/2$, without any contact-covariance lower bound) remains open in every finite dimension $d \ge 4$ and in infinite-dimensional real Hilbert spheres $\mathbb{S}(\Hilb)$. Second, on $\Sn{2}$ and $\Sn{3}$ with $0 < a < \pi/2$, it remains to characterize all finite coverings achieving equality $\sum_{i=1}^m r(K_i \cap B(o,a)) = a$, and in particular which proper subbodies $K \subset B(o,a) \subset \Sn{3}$ attain equality $r(K) = M(K)$ in Theorem~\ref{thm:s3-ball}. Third, in connection with Part~III, our five- and six-contact theorems point naturally to the following sharp extremal conjecture on $\Sn{3} \subset \R^4$: for every balanced rank-four probability measure $\mu$ on $\Sn{3} \subset \R^4$ with mean zero and covariance $\operatorname{diag}\bigl(\frac{\eta}{3}I_3, 1-\eta\bigr)$ ($\eta \in [3/4, 1)$),
 \[
 \eta^{3/2}\Vol_3(K_{\mathrm{proj}}) \;\le\; \frac{15\sqrt{10}}{2} \;\approx\; 23.7171,
 \]
-with equality if and only if $\mu$ is uniform on the five vertices of a regular $4$-simplex at $\eta = 3/4$ with vertical axis along the sum of two vertices.}
+with equality if and only if $\mu$ is uniform on the five vertices of a regular $4$-simplex at $\eta = 3/4$ with vertical axis along the sum of two vertices.
+
+\appendix
+\section{Numerical Verification of Proposition~\ref{prop:dominant-share}}\label{app:dominant-num}
+
+We record here the case-by-case verification of Step~3 in Proposition~\ref{prop:dominant-share}, keeping all notation from Steps~1--2 (in particular $\tau_E := 1 - Q > 0$, $r_0 := Q - \Lambda \ge 0$, $r = (1-T)S$, $t = TS$, and $e_{\mathrm{avg}} = \E[\rho]/t \ge 1/2$).
 
 \medskip
-\noindent\textbf{Open Problem 9.3 (Equality cases on $\Sn{2}$ and $\Sn{3}$).}
-\emph{On $\Sn{2}$ and $\Sn{3}$ with $0 < a < \pi/2$, characterize all finite coverings $K_1,\dots,K_m$ of $B(o,a)$ achieving equality $\sum_{i=1}^m r(K_i \cap B(o,a)) = a$. In particular, on $\Sn{3}$, which proper subbodies $K \subset B(o,a)$ attain equality $r(K) = M(K)$ in Theorem~\ref{thm:s3-ball}?}
+\noindent\textbf{Regime~(a) ($\sigma_0 := \sqrt{t/r} < (2-\lambda_0-\bar\lambda)/100 \le 0.02$).}
+Average the full-depth ellipsoid ($2\rho = \tan((a' - d_{\mathrm{clr}})_+)$, $B^2 = r\rho$) over $\mu_1$, so $e_{\mathrm{avg}} \ge 1/2$, $\rho \le 1.02 t$, $D_{\mathrm{ell}} \le 1 + 2.6\sigma_0^2$, $R_{\mathrm{ell}} \le 1.001$, and every companion obeys the pointwise defect cap $\rho h_j/b_j \le 3\sigma_0/(1 - \lambda_j)$ from Step~2.
+\begin{itemize}
+\item \emph{Low angles ($r \le 1.1$):} Put $m_0 := \lambda_0/(1+\lambda_0)$. Companions with $\lambda_j < 2/3$ satisfy $\rho h_j/b_j < 9\sigma_0$. For $\lambda_j \ge 2/3$, let $v_1$ be the top eigenvector of $\Sigma_j$ oriented with $v_1 \cdot o \le 0$ ($\kappa \le 1.51 b_j$), and put $C := \cos r > 0.4$ and $G := |\proj_{n^\perp} v_1|/C$. Whenever $G \ge \sqrt{\sigma_0}$ and $K_j$ meets the ellipsoid, $|v_1 \cdot p_0| \le B + 2\rho + \kappa R_{\mathrm{ell}} < 0.2\sqrt{\sigma_0} \le C G/2$, so $|\proj_E v_1| \ge C G/2$ and $\rho h_j/(D_{\mathrm{ell}} b_j) \le \min(1, 7.7\sigma_0/G)$. On $G < 3/4$ with $n \cdot v_1 < 0$, $v_1 \cdot p_0 \le (n\cdot v_1)\tan d_{\mathrm{clr}} < -r/4$ contradicts $|v_1 \cdot p_0| < r/4$ (so $K_j$ misses); on $G < 3/4$ with $n \cdot v_1 > 0$, letting $e_1$ be the normalized projection of $v_1$ onto $c_1^\perp$ gives $X_1 := u \cdot e_1 \ge \sqrt{1 - G^2}$. Majorizing $\min(1, 7.7\sigma_0/G) - \frac{7.7\sigma_0}{3/4}$ by the nonnegative quadratic $(X_1 + j_0)^2/(x_0 + j_0)^2$ ($x_0 := \sqrt{1 - \sigma_0}$, $j_0 := \lambda_0/x_0$, expectation $\le \frac{\lambda_0}{\lambda_0 + 1 - \sigma_0}$) yields $\E[\rho h_j]/b_j \le m_0 + 12\sigma_0$. Combining with the defect cap via $\min(\beta, 3\sigma_0/g) \le \beta(1 - g) + 3\sigma_0$ gives $\E[\rho h_j]/b_j \le m_0 \lambda_j + 15\sigma_0$. Summing against $e_{\mathrm{avg}} \ge 1/2$ and using $2 - \lambda_0 - \bar\lambda \le 4(\frac{1}{2} - m_0\bar\lambda)$ forces $2 - \lambda_0 - \bar\lambda \le 60\sigma_0 < 100\sigma_0$.
+\item \emph{High angles ($r \ge 1.1$):} Here $C = \cos r \le \cos(1.1) < 0.454 < 1/2$, $t/C \le \frac{\pi}{2}\sigma_0^{3/2} < 0.0045$ when $C \ge \sqrt{\sigma_0}$, and $\sin^2\ell_1 \le 2.32 t C + 1.043 t^2$. For any companion center $c_j$, putting $A_1 := C|c_j \cdot c_1|$, $B_1 := (\sin r)\sqrt{1 - (c_j \cdot c_1)^2}$, and writing $c_j \cdot p = \pm A_1 + B_1 Y$ with $|Y| \le 1$, $\E[Y] = 0$, and $\Var(Y) \le \lambda_0$, replacing the sign of $A_1$ by $+A_1$ only increases $(c_j \cdot p)_+$. If $A_1 \ge B_1$, then $\E[(A_1 + B_1 Y)_+] = A_1 \le C < 1/2$; if $A_1 < B_1$, the chord of $(A_1 + B_1 y)_+$ connecting $(-1, 0)$ to $(1, A_1 + B_1)$ has mean $(A_1 + B_1)/2 \le \frac{1}{2}$ (as $A_1 + B_1 \le \sqrt{C^2 + \sin^2 r} = 1$) and pointwise excess over $(A_1 + B_1 y)_+$ at least $\frac{B_1 - A_1}{4}(1 - y^2)$ on $[-1, 1]$. Taking expectations and applying Cauchy--Schwarz yields $\E[(c_j \cdot p)_+] \le \max\bigl(C, \frac{(3-\lambda_0)A_1 + (1+\lambda_0)B_1}{4}\bigr) \le \max\bigl(C, \frac{1}{4}\sqrt{(1+\lambda_0)^2 + 8(1-\lambda_0)C^2}\bigr) \le \frac{1}{2} - 0.04(1-\lambda_0)$. When $C \ge \sqrt{\sigma_0}$, Step~1(ii)'s quadratic gain gives $e_{\mathrm{avg}} \ge \frac{1}{2} + 0.21 L_1^2/(t C)$ ($L_1 := \ell_1\sqrt{\E[1-v_u^2]}$), while $\sin\dist(p, p_0) = \sin\ell_1\sqrt{1-v_u^2}/\cos d_{\mathrm{clr}}$ bounds $\E[\dist(p, p_0)] \le 1.04 L_1/C$; inserting into \eqref{eq:clipped-incenter}, combining with $3\sigma_0/(1-\lambda_j)$, and completing the square in $L_1/C$ yields $(1 - \bar\lambda)/2 < 5.4\sigma_0$. When $C < \sqrt{\sigma_0}$, place the ellipsoid at the shifted tangency base point $p'$ obtained by moving $p$ toward $p_0$ along $\partial H$ by $\min(B, \dist(p, p_0))$ with $2\rho = \tan((a' - \dist(o, p))_+)$: if $p' = p_0$ then $2\rho \le \tan(a' - d_{\mathrm{clr}})$ and Step~1's full-aperture ellipsoid gives containment directly, whereas if $\dist(p, p_0) > B$ every wall point $y$ of the transverse disk about $p'$ obeys $\dist(y, p_0) \le \dist(p', p_0) + B = \dist(p, p_0)$, hence $\dist(o, y) \le \dist(o, p)$, so tilting outward by at most $\arctan(2\rho) = a' - \dist(o, p)$ keeps the ellipsoid inside $B(o, a')$. Expanding $\arccos(o \cdot p)$ about $\E[o \cdot p] = C\cos\ell_1$ (whose positive second derivative is $\le \sin\ell_1/\cos^3\ell_1$) gives $\E[\dist(o, p)] \le r + 1.3\sigma_0 t$, hence $e_{\mathrm{avg}} \ge (1 - 1.3\sigma_0)/2$, and \eqref{eq:clipped-incenter} combined with $3\sigma_0/(1-\lambda_j)$ yields $1 - \bar\lambda < 15\sigma_0$. Independently, applying \eqref{eq:clipped-incenter} without companion eigenvalues to the exterior balls of radius $\rho_p := (a' - \dist(o, p))_+/2$ (or foot balls when $C \ge t^{1/3}$) yields $\frac{1}{2} - 2.05 t^{2/3} \le \max_j \E[(c_j\cdot p)_+] \le \frac{1}{2} - 0.04(1-\lambda_0)$, so $1 - \lambda_0 \le 70\sigma_0^{4/3}$. Together, $2 - \lambda_0 - \bar\lambda < 35\sigma_0 < 100\sigma_0$, contradiction.
+\end{itemize}
 
+\medskip
+\noindent\textbf{Deterministic-wall envelope.}
+On any subinterval $T \in [u_0, u_1]$ with $2\rho = TS$, $x_S := S^2 \le 2.47$, $B^2 = \rho S(1 + x_S/3)$, and $c := \frac{u_1}{2}(1 + 2.47/3) + u_1^2 < 1/3$, we have $D_{\mathrm{ell}} \le 1 + c x_S$ and $\cos^2(TS) \ge 1 - u_1^2 x_S$, so Step~2 requires
+\begin{equation}\label{eq:det-ellipsoid}
+1 \;\le\; \frac{2(1 + c x_S)y}{T} + F_{\tau_E}(x_S)\frac{\sqrt{2T}(1 - y/T)}{\tau_E}, \qquad F_{\tau_E}(x_S) := \frac{\sqrt{(1+c x_S)/(1+x_S/3)}}{1 - u_1^2 x_S}.
+\end{equation}
+For fixed $T$, the right-hand side is convex in $x_S$ (as $(\log F_{\tau_E})'' > 0$ for $c < 1/3$); for fixed $x_S$, it increases in $y$ and has at most a single interior minimum in $T$ (since $2T^2\partial_T[A_0/T + C_0\sqrt{T}(1-y/T)] = -2A_0 + C_0(T+y)\sqrt{T}$ increases in $T$). Hence its maximum over $[0, 2.47] \times [u_0, u_1]$ is attained at one of the four $(x_S, T)$ corners.
+
+\medskip
+\noindent\textbf{Regime~(d) ($T \le 0.145$, $y \le 0.005$, $\Lambda \le 0.30$, $Q \le 0.44$, $\tau_E = 0.56$).}
+On $0.012 \le T \le 0.145$, checking the four corners of \eqref{eq:det-ellipsoid} across the four subintervals in Table~\ref{tab:det-subintervals} gives strict maxima $< 0.998 < 1$. For $T \le 0.012$, put $z_T := T/(1-T) = t/r \le 0.01215$ and average the full-depth foot ellipsoid ($2\rho = \tan((a'-d_{\mathrm{clr}})_+)$, $B^2 = \rho\tan r$) for $r \le 1.20$ ($t \le 1.20 z_T < 0.0146$, $D_{\mathrm{ell}} < 1.040$, $R_{\mathrm{ell}} < 1.020$, $B < 0.196$, $C \ge 0.362$, $\sqrt{t/(\tan r\, C^2)} < 0.209$): companions with $\lambda_j \le 0.75$ obey $\sqrt{p_0^\top \Sigma_j p_0} \le R_{\mathrm{ell}}\sqrt{\tan b_j} + \sqrt{0.75}\sqrt{4\rho^2 + B^2} < 0.296$ (using $\E[(U_j \cdot x)^2] \le \tan b_j$ at a meeting point $x$), leaving transverse trace $\ge \cos^2 b_j(1 - 0.75 - 0.296^2) > 0.162$ and $\E[\rho h_j]/b_j \le 1.020\sqrt{e_{\mathrm{avg}}\cdot 0.01215}/0.162 < e_{\mathrm{avg}}$; companions with $\lambda_j > 0.75$ ($\kappa \le 1.334 b_j$) use alignment cutoffs $h_0 := 0.43$ and $\eta_0 := 0.97$: on a meeting with $G = |\proj_{n^\perp} v_1|/C \ge h_0$, Step~2's sharper foot bound $|v_1 \cdot p_0| \le B|\proj_E v_1| + 2\rho + \kappa R_{\mathrm{ell}}$ gives $|v_1 \cdot p_0|/(GC) \le B + (2\rho + \kappa R_{\mathrm{ell}})/(h_0 C) < 0.515$ and hence $|\proj_E v_1| \ge 0.856\, G C$, while the reverse-sign cap $G < \eta_0$ misses ($|v_1 \cdot p_0| > 0.239 r > B + 2\rho + \kappa R_{\mathrm{ell}}$). Writing $\xi_0 := \rho/t$, $\beta := \frac{1.334\cdot 1.020\cdot 0.209}{0.856\,\eta_0}\sqrt{\xi_0} \le 0.343\sqrt{\xi_0}$, $x_0 := \sqrt{1 - h_0^2}$, $j_0 := 0.30/x_0$, and $Q_1 := \min\{1, (X_1 + j_0)^2/(x_0 + j_0)^2\}$ ($\E[Q_1] \le q_0 := \frac{0.30}{0.30 + 1 - h_0^2} < 0.270$), the normalized charge $\rho h_j/(D_{\mathrm{ell}} b_j)$ is pointwise at most $Q_1 + \beta(1 - Q_1)$. Applying Cauchy--Schwarz to $\E[\sqrt{\xi_0}(1 - Q_1)] \le \sqrt{e_{\mathrm{avg}}(1 - \E[Q_1])}$ yields $\E[\rho h_j]/b_j \le 1.040[0.270 + 0.343\sqrt{0.730\, e_{\mathrm{avg}}}] < e_{\mathrm{avg}}$ for all $e_{\mathrm{avg}} \ge 1/2$. For $r \ge 1.20$ ($t < 0.0191$, $C \le 0.363$, $U_r := \cot r \le 0.390$, $A_r := 1.02 U_r + 0.521 t < 0.409$, $\kappa_r := 1 - A_r t > 0.992$), applying \eqref{eq:clipped-incenter} to exterior tangency balls of radius $\rho_p = (a' - \dist(o,p))_+/2$ with mean depth loss $L_{\mathrm{dep}} := U_r A_r + \frac{\Lambda}{2}(2A_r)^{3/2}\sqrt{t}/\kappa_r^3 < 0.177$ gives $[\sinc(2.02 t) - 2t](1 - L_{\mathrm{dep}})/2 > 0.395$, whereas Cauchy--Schwarz on $c_j \cdot p$ ($d_1 = |c_j \cdot c_1|$) gives $\E[(c_j \cdot p)_+] \le \frac{1}{2}[C d_1 + \sqrt{C^2 d_1^2 + \Lambda(1-d_1^2)}] \le \max\bigl(C, \frac{\Lambda}{2\sqrt{\Lambda - C^2}}\bigr) < 0.367 < 0.395$ at $\Lambda = 0.30$, ruling out $T \le 0.012$ for all arbitrary companions.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Regime \& Parameters} & \textbf{$T$-subinterval $[u_0, u_1]$} & \textbf{$c$} & \textbf{Bound Type} & \textbf{Max ($< 1$)} \\
+\midrule
+(d) $\tau_E = 0.56$, $y \le 0.005$ & $[0.012, 0.018]$ & $0.017$ & \eqref{eq:det-ellipsoid} corners & $< 0.995$ \\
+ & $[0.018, 0.025]$ & $0.024$ & \eqref{eq:det-ellipsoid} corners & $< 0.801$ \\
+ & $[0.025, 0.100]$ & $0.102$ & \eqref{eq:det-ellipsoid} corners & $< 0.859$ \\
+ & $[0.100, 0.145]$ & $0.154$ & \eqref{eq:det-ellipsoid} corners & $< 0.998$ \\
+\addlinespace[4pt]
+(b) $\tau_E = 0.62$, $y \le 0.010$ & $[0.026, 0.030]$ & $0.0283$ & \eqref{eq:det-ellipsoid} corners & $< 0.999$ \\
+ & $[0.030, 0.050]$ & $0.049$ & \eqref{eq:det-ellipsoid} corners & $< 0.981$ \\
+ & $[0.050, 0.120]$ & $0.124$ & \eqref{eq:det-ellipsoid} corners & $< 0.971$ \\
+\addlinespace[4pt]
+(c) $\tau_E = 0.810$, $y \le 0.01036$ & $[0.026, 0.030]$ & $0.0283$ & \eqref{eq:det-ellipsoid} corners & $< 0.985$ \\
+ & $[0.030, 0.050]$ & $0.049$ & \eqref{eq:det-ellipsoid} corners & $< 0.934$ \\
+ & $[0.050, 0.120]$ & $0.124$ & \eqref{eq:det-ellipsoid} corners & $< 0.817$ \\
+\bottomrule
+\end{tabular}
+\caption{Corner maxima of the deterministic-wall inequality \eqref{eq:det-ellipsoid} across Regimes~(d), (b), and~(c).}
+\label{tab:det-subintervals}
+\end{table}
+
+\medskip
+\noindent\textbf{Regime~(b) ($T \le 0.22$, $y \le 0.010$, $\Lambda \le 0.225$, $Q \le 0.38$, $\tau_E = 0.62$, $r_0 = 0.155$).}
+The range $T \le 0.012$ is already covered by Regime~(d) (as $\Lambda \le 0.225 < 0.30$). On $0.012 \le T \le 0.026$, put $z_T := T/(1-T)$ and $t_0 := 1.20 z_T$ (at each row's upper endpoint $T$). Applying the same averaged-ellipsoid split at $r \le 1.20$ with covariance cutoff $\lambda_c$ and alignment cutoffs $(h_0, \eta_0)$ in Table~\ref{tab:reg-bc-tables}(a) yields arbitrary vs.\ qualifying per-unit-price pairs $\E[\rho h_j]/(e_{\mathrm{avg}} b_j) \le (A_{\mathrm{a}}, C_{\mathrm{q}})$ (using $\E[\rho h_j]/(e_{\mathrm{avg}} b_j) \le R_{\mathrm{ell}}\sqrt{2 z_T}/(\tau_E\cos^2 t_0)$ for qualifying companions, since $e_{\mathrm{avg}} \ge 1/2$), giving weighted totals $C_{\mathrm{q}} + (A_{\mathrm{a}} - C_{\mathrm{q}})y/u_0 < 0.976 < 1$ on all four rows. For $r \ge 1.20$ ($t < 0.0409$, $A_r < 0.420$, $\kappa_r > 0.982$, $L_{\mathrm{dep}} < 0.184$), the direct tangency lower bound exceeds $0.373$, while replacing $C \le C_{\max} := 0.363$ at $\Lambda = 0.225$ gives $2 C_{\max}^2 > \Lambda$, hence $\E[(c_j\cdot p)_+] \le C_{\max} = 0.363 < 0.373$. On $[0.026, 0.120]$, Table~\ref{tab:det-subintervals} gives corner maxima $< 0.999$. Finally, on $0.12 \le T \le 0.22$, applying \eqref{eq:coupled-trace} with $2\rho = TS$ and $B^2 = K_0\rho S$ ($K_0 \le \tan S/S$) across the six angle intervals in Table~\ref{tab:reg-bc-tables}(b) gives endpoint values $A_0 y/T + C_0\sqrt{T}(1 - y/T) < 0.993 < 1$ at $T \in \{0.12, 0.22\}$.
+
+\medskip
+\noindent\textbf{Regime~(c) ($\Lambda \le 0.100$, $Q \le 0.190$, $\tau_E = 0.810$, $r_0 = 0.090$, $y \le 0.01036$).}
+Every subinterval of Regime~(b) sharpens with $\tau_E = 0.810$: on $T \le 0.012$ the unconditional bound holds; on $0.012 \le T \le 0.026$ the same four $(A_{\mathrm{a}}, C_{\mathrm{q}})$ rows in Table~\ref{tab:reg-bc-tables}(a) give $< 0.9995$ at $y = 0.01036$; on $[0.026, 0.120]$ Table~\ref{tab:det-subintervals} gives maxima $< 0.985$; on $0.12 \le T \le 0.22$, \eqref{eq:coupled-trace} with $\tau_E = 0.810, r_0 = 0.090$ reduces $C_0$ by a factor $< 0.85$ ($A_0 = 3.44, C_0 = 1.70$ uniformly across the six $K_0$-rows), giving endpoint values $< 0.93$; and on $S \ge 1.38$, $0.22 \le T \le 0.28$, using $K_0 = 3.60$ on $[1.38, 1.48]$ and $K_0 = 5.50$ on $[1.48, \pi/2]$ in \eqref{eq:coupled-trace} gives $A_0 = 3.97, C_0 = 1.625$ and endpoint values $< 0.98 < 1$.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\multicolumn{4}{c}{\textbf{(a) Averaged-ellipsoid rows ($0.012 \le T \le 0.026$, $r \le 1.20$)}} \\
+\midrule
+$[u_0, u_1]$ & $(\lambda_c, h_0, \eta_0)$ & $(A_{\mathrm{a}}, C_{\mathrm{q}})$ & Max (Reg.\ b / c) \\
+\midrule
+$[0.012, 0.016]$ & $(0.70, 0.50, 0.950)$ & $(1.110, 0.301)$ & $< 0.976$ / $< 0.9995$ \\
+$[0.016, 0.0195]$ & $(0.66, 0.62, 0.945)$ & $(1.325, 0.335)$ & $< 0.976$ / $< 0.9995$ \\
+$[0.0195, 0.023]$ & $(0.68, 0.70, 0.940)$ & $(1.500, 0.366)$ & $< 0.976$ / $< 0.9995$ \\
+$[0.023, 0.026]$ & $(0.65, 0.76, 0.930)$ & $(1.730, 0.391)$ & $< 0.976$ / $< 0.9995$ \\
+\midrule
+\multicolumn{4}{c}{\textbf{(b) Coupled-trace angle bands ($0.12 \le T \le 0.22$, Regime b)}} \\
+\midrule
+$S$-interval & $K_0$ & $(A_0, C_0)$ & Endpoint max \\
+\midrule
+$[0, 0.60]$ & $1.00$ & $(2.08, 1.97)$ & $< 0.993$ \\
+$[0.60, 0.90]$ & $1.14$ & $(2.19, 1.99)$ & $< 0.993$ \\
+$[0.90, 1.10]$ & $1.39$ & $(2.31, 1.95)$ & $< 0.993$ \\
+$[1.10, 1.30]$ & $1.78$ & $(2.49, 1.92)$ & $< 0.993$ \\
+$[1.30, 1.45]$ & $2.76$ & $(2.79, 1.84)$ & $< 0.993$ \\
+$[1.45, \pi/2]$ & $5.50$ & $(3.44, 1.67)$ & $< 0.993$ \\
+\bottomrule
+\end{tabular}
+\caption{Subinterval parameters for Regimes~(b) and~(c) in Proposition~\ref{prop:dominant-share}.}
+\label{tab:reg-bc-tables}
+\end{table}
+
+\clearpage
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
 
@@ -1074,7 +1510,7 @@ This work was done overwhelmingly by AI models, steered by the author in a conti
 \setlength{\itemsep}{2pt plus 1pt}
 
 \bibitem{Goel2026foc}
-D.~Goel, \emph{Bezdek's (2013) Spherical Cap Covering Inequality Holds on the 2- and 3-Sphere}, preprint, 2026, \url{https://hexagonmath.org/2612.00530} and Zenodo \url{https://doi.org/10.5281/zenodo.24866581}
+D.~Goel, \emph{Bezdek's (2013) Spherical Cap Covering Inequality Holds on the 2- and 3-Sphere}, preprint, 2026, \mbox{\url{https://hexagonmath.org/2612.00530}} (Zenodo mirror \mbox{\url{https://doi.org/10.5281/zenodo.24866581}} and Palomar record \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000044&version=1} for Lean verification)
 
 \bibitem{Ball1991}
 K.~Ball, \emph{The plank problem for symmetric bodies}, Invent.\ Math.\ \textbf{104} (1991), 535--543.

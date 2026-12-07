@@ -2,16 +2,16 @@
 
 Author: Dave Goel
 
-## Papers (Version 2 — Formally Verified in Lean 4 & Registered on Palomar)
+## Papers (Version 2.01 — Formally Verified in Lean 4 & Registered on Palomar)
 
-- **Focused article (20 pages):** `bezdek_cap_covering_focused_v2.00_cc6aa2f2.pdf`
+- **Focused article (19 pages):** `bezdek_cap_covering_focused_v2.01_3cdb9067.pdf`
   - Hexagon Math: https://hexagonmath.org/2612.00530
   - Zenodo (all versions): https://doi.org/10.5281/zenodo.24866581
-  - Clean LaTeX source: `tex/short/`
-- **Expanded edition (37 pages):** `bezdek_cap_covering_expanded_v2.00_0c17ad90.pdf`
+  - Clean self-contained LaTeX source: `tex/short/bezdek_cap_covering_focused_v2.01.tex`
+- **Expanded edition (39 pages):** `bezdek_cap_covering_expanded_v2.01_be3d934f.pdf`
   - Hexagon Math: https://hexagonmath.org/2612.00531
   - Zenodo (all versions): https://doi.org/10.5281/zenodo.24866573
-  - Clean LaTeX source: `tex/expanded/`
+  - Clean self-contained LaTeX source: `tex/expanded/bezdek_cap_covering_expanded_v2.01.tex`
 
 ## Summary
 
@@ -25,7 +25,7 @@ Following Bezdek and Schneider's (2010) theorem for hemispheres and larger spher
 ## Lean 4 Formalization & Palomar Registration
 
 - **Palomar Registry Entry (`PALOMAR-2026-12-06-000044`, v1, trust level `high`):** https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000044&version=1
-- **[lean/](lean/)** — Lean 4.35.0 formalization (library `BezdekCap`, Mathlib `v4.35.0`) proving all 28 mapped declarations covering Theorems 1.1--1.4, Proposition 2.1, Lemmas 3.1 and 4.1, Remark 3.2, Proposition 4.2, and self-contained Lean proofs of the two cited classical inequalities unconditionally from Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) alone, with zero custom axioms, zero external hypotheses, and zero proof holes, checked with `lake comparator` using `nanoda 0.4.32`. Start with [lean/README.md](lean/README.md) and [lean/WHAT_TO_READ.md](lean/WHAT_TO_READ.md).
+- **[lean/](lean/)** (tagged snapshot: [`v2.00/lean`](https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/tree/v2.00/lean)) — Lean 4.35.0 formalization (library `BezdekCap`, Mathlib `v4.35.0`) proving all 28 mapped declarations covering Theorems 1.1--1.4, Proposition 2.1, Lemmas 3.1 and 4.1, Remark 3.2, Proposition 4.2, and self-contained Lean proofs of the two cited classical inequalities unconditionally from Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) alone, with zero custom axioms, zero external hypotheses, and zero proof holes, checked with `lake comparator` using `nanoda 0.4.32`. Start with [lean/README.md](lean/README.md) and [lean/WHAT_TO_READ.md](lean/WHAT_TO_READ.md).
 - **[comparator/](comparator/)** — 28-target standalone `lake comparator` challenge ([comparator/Challenge.lean](comparator/Challenge.lean)) and configuration ([comparator/comparator.json](comparator/comparator.json)). See [comparator/README.md](comparator/README.md).
 
 ## License

@@ -2,7 +2,7 @@
 
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=0.90in]{geometry}
+\usepackage[margin=0.87in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,array}
 \usepackage{microtype}
@@ -33,13 +33,13 @@
 
 \title{\textbf{Bezdek's (2013) Spherical Cap Covering Inequality Holds on the 2- and 3-Sphere}}
 \author{Dave Goel}
-\date{First version: December 5, 2026. This version: December 6, 2026.}
+\date{First version: December 5, 2026. This version: December 7, 2026.}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Let $B(o,a) \subset \Sd$ ($d \ge 2$) be a spherical cap of angular radius $0 < a < \pi/2$. Following Bezdek and Schneider's (2010) theorem for hemispheres and larger caps, K\'aroly Bezdek asked in 2013 whether every finite covering of $B(o,a)$ by closed spherically convex bodies $K_1,\dots,K_m$ has spherical inradius sum---the sum of angular radii of the largest spherical balls inscribed in each piece---at least $a$. We resolve this problem in the affirmative on both the two-sphere $\Sn{2}$ and the three-sphere $\Sn{3}$, including for the cap-clipped pieces $K_i \cap B(o,a)$. On $\Sn{3}$, every cap-clipped convex body contains an explicit spherical ball, centered at a weighted centroid, whose radius is a linear combination of its $3$-volume and cap-boundary area that evaluates to $a$ on the full cap; a cone-cylinder lift transfers the covering bound to $\Sn{2}$. In addition, we extend Bezdek and Schneider's large-cap bound to every real Hilbert sphere and prove a dimension-free lower bound for all caps $0 < a \le \pi/2$; combined with the Bezdek--Schneider volume bound in dimensions $4$ and $5$, this ensures that the normalized inradius sum exceeds Steinhagen's inradius-to-half-width ratio by more than $1/100$ in every dimension $d \ge 4$. Finally, while the sharp bound remains open for $d \ge 4$, we derive a higher-dimensional projection inequality whose extra negative term vanishes precisely at $d = 3$, pinpointing why $\Sn{4}$ is the first open dimension.\footnote{Expanded version, with further higher-dimensional analytic results \cite{Goel2026exp}: \url{https://hexagonmath.org/2612.00531}} The main results are verified in Lean.\footnote{Theorems 1.1--1.4, Proposition 2.1, Lemmas 3.1 and 4.1, and Proposition 4.2 are proved in Lean 4 from Lean's three standard axioms alone, checked with lake comparator using nanoda 0.4.32, and registered on Palomar (\url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000044&version=1}); Lean source: \url{https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/tree/v2.00/lean}}
+Following Bezdek and Schneider's (2010) theorem for hemispheres and larger caps, K\'aroly Bezdek asked in 2013 whether every finite covering of a strictly subhemispherical spherical cap $B(o,a) \subset \Sd$ ($0 < a < \pi/2$, $d \ge 2$) by closed spherically convex bodies has spherical inradius sum at least $a$. We resolve this problem in the affirmative on both the two-sphere $\Sn{2}$ and the three-sphere $\Sn{3}$, including for the cap-clipped pieces. On $\Sn{3}$, every cap-clipped convex body contains an explicit spherical ball centered at a weighted centroid whose radius combines its $3$-volume and cap-boundary area and evaluates to $a$ on the full cap; a cone-cylinder lift transfers the bound to $\Sn{2}$. We also extend Bezdek and Schneider's large-cap theorem to every real Hilbert sphere and prove a dimension-free lower bound that clears Steinhagen's inradius-to-half-width ratio by more than $1/100$ in every dimension $d \ge 4$. Finally, a higher-dimensional projection inequality isolates an extra negative term vanishing precisely at $d = 3$, showing why $\Sn{4}$ is the first open dimension.\footnote{Expanded version, with further higher-dimensional analytic results \cite{Goel2026exp}: \url{https://hexagonmath.org/2612.00531}} The main results are verified in Lean.\footnote{Theorems 1.1--1.4, Proposition 2.1, Lemmas 3.1 and 4.1, and Proposition 4.2 are proved in Lean 4 from Lean's three standard axioms alone, checked with lake comparator using nanoda 0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000044&version=1} with Lean source: \url{https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/tree/v2.00/lean}}
 \end{abstract}
 
 \noindent\textbf{MSC 2020:} 52A55, 52C17, 52A40.\\
@@ -49,29 +49,157 @@ Let $B(o,a) \subset \Sd$ ($d \ge 2$) be a spherical cap of angular radius $0 < a
 
 \begin{figure}[p]
 \centering
-\resizebox{\textwidth}{!}{\input{figures/fig1_before_after.tex}}
-\caption{Before-and-after status of Bezdek's spherical cap covering problem across sphere dimension $d$ (intrinsic dimension of $\Sd \subset \R^{d+1}$, plus infinite-dimensional real Hilbert spheres $\mathbb{S}(\Hilb)$) and cap radius $a \in (0,\pi]$. Prior results (solid light green) covered only the Euclidean limit $a \to 0^+$ \cite{Kadets2005} (and \cite{ABezdek2007} for $d = 2$) and finite-dimensional caps with $a \ge \pi/2$ \cite{BezdekSchneider2010}. Theorems~\ref{thm:s2s3}--\ref{thm:hilbert-steinhagen} resolve the problem on $\Sn{2}$ and $\Sn{3}$ for all $0 < a < \pi/2$ (hatched dark green), extend the exact $a \ge \pi/2$ bound to every real Hilbert sphere by finite sections, and push the first open finite dimension to $\Sn{4}$ while clearing Steinhagen's ratio $1/c_d$ by more than $0.01$ in every higher dimension.}
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    prior/.style={fill=green!28!teal!20, draw=green!45!black, line width=0.8pt},
+    newres/.style={fill=teal!42!green!52, draw=green!25!black, line width=1.15pt, postaction={pattern=north east lines, pattern color=green!20!black!40}},
+    open/.style={fill=white, draw=gray!65, dashed, line width=0.7pt}
+]
+
+\begin{scope}[yshift=7.55cm]
+  \node[anchor=west, font=\bfseries\normalsize] at (0, 5.75) {BEFORE \normalfont\footnotesize (Prior: Kadets 2005; Bezdek--Schneider 2010; Bezdek 2013, Prob.\ 7.3.5)};
+
+  \filldraw[open] (0.50, 0.2) rectangle (6.75, 4.1);
+  \foreach \y in {1.15, 2.15, 3.15} {
+    \draw[gray!28, densely dotted, line width=0.5pt] (0.50, \y) -- (6.75, \y);
+  }
+  \filldraw[open] (0.50, 4.5) rectangle (13.0, 5.3);
+
+  \filldraw[prior] (6.75, 0.2) rectangle (13.0, 4.1);
+  \foreach \y in {1.15, 2.15, 3.15} {
+    \draw[green!45!black!35, densely dotted, line width=0.5pt] (6.75, \y) -- (13.0, \y);
+  }
+
+  \filldraw[prior, line width=0.9pt] (0.0, 0.2) rectangle (0.50, 4.1);
+  \filldraw[prior, line width=0.9pt] (0.0, 4.5) rectangle (0.50, 5.3);
+
+  \draw[black!75, densely dashed, line width=0.9pt] (6.75, 0.0) -- (6.75, 5.45);
+  \filldraw[fill=white, draw=gray!70!black, line width=1.1pt] (6.75, 4.9) circle (3.4pt);
+
+  \node[anchor=east, font=\small\bfseries] at (-0.18, 0.675) {$\mathbb{S}^2$ ($d=2$)};
+  \node[anchor=east, font=\small\bfseries] at (-0.18, 1.65) {$\mathbb{S}^3$ ($d=3$)};
+  \node[anchor=east, font=\small\bfseries] at (-0.18, 2.65) {$\mathbb{S}^4$ ($d=4$)};
+  \node[anchor=east, font=\small\bfseries] at (-0.18, 3.625) {$\mathbb{S}^d$ ($d \ge 5$)};
+  \node[anchor=east, font=\small\bfseries] at (-0.18, 4.90) {$\mathbb{S}(\mathcal{H})$ ($\infty$)};
+  \node[font=\footnotesize, text=black!60] at (-0.85, 4.30) {$\vdots$};
+  \draw[gray!50, dotted, line width=0.8pt] (0.0, 4.30) -- (13.0, 4.30);
+
+  \node[font=\footnotesize\bfseries, scale=0.88, text=gray!75!black, align=center, fill=white, fill opacity=0.95, text opacity=1, inner sep=2pt, rounded corners=1.5pt]
+    at (3.625, 2.15)
+    {\textbf{?}\; Open for all $d \ge 2$, $0 < a < \pi/2$\\[2pt]
+     \normalfont\scriptsize (Bezdek 2013, Prob.\ 7.3.5; Bezdek--L\'angi 2024)};
+  \node[font=\footnotesize\bfseries, text=green!30!black, align=center, fill=green!28!teal!20, inner sep=3pt, rounded corners=1.5pt]
+    at (9.875, 2.15)
+    {Proved: $\sum r(K_i) \ge a$\\[2pt]
+     \normalfont\scriptsize (Bezdek--Schneider 2010, finite $d \ge 2$)};
+  \node[font=\footnotesize, text=gray!70!black] at (3.625, 4.90) {\textbf{?}\; Open ($a < \pi/2$)};
+  \node[font=\footnotesize, scale=0.84, text=gray!70!black] at (9.95, 4.90) {Not treated (no Lebesgue measure, $a \ge \pi/2$)};
+
+  \node[rotate=90, font=\tiny\bfseries, scale=0.82, text=green!30!black] at (0.25, 2.15) {Euclidean $a\!\to\!0^+$ (Kadets 2005)};
+
+  \draw[black!80, line width=0.7pt] (0.0, 0.05) -- (13.0, 0.05);
+  \foreach \x/\lbl in {0.0/{$0^+$}, 3.625/{$\pi/4$}, 6.75/{$\pi/2$ (hemisphere)}, 9.875/{$3\pi/4$}, 13.0/{$\pi$ (full sphere)}} {
+    \draw[black!80] (\x, 0.05) -- (\x, -0.08);
+    \node[anchor=north, font=\scriptsize] at (\x, -0.10) {\lbl};
+  }
+\end{scope}
+
+\draw[->, line width=1.6pt, green!40!black] (6.75, 6.82) -- (6.75, 6.16);
+\node[anchor=west, font=\footnotesize\bfseries, text=green!35!black] at (6.98, 6.49) {This Paper (Theorems 1.1--1.4)};
+
+\begin{scope}[yshift=0.0cm]
+  \node[anchor=west, font=\bfseries\normalsize] at (0, 5.75) {AFTER \normalfont\footnotesize (This Paper: Sharp $\mathbb{S}^2,\mathbb{S}^3$ + Hilbert Extension + Dimension-Free Bound)};
+
+  \filldraw[open] (0.50, 2.2) rectangle (6.75, 4.1);
+  \draw[gray!28, densely dotted, line width=0.5pt] (0.50, 3.15) -- (6.75, 3.15);
+  \filldraw[open] (0.50, 4.5) rectangle (6.75, 5.3);
+
+  \filldraw[prior] (6.75, 0.2) rectangle (13.0, 4.1);
+  \foreach \y in {1.15, 2.15, 3.15} {
+    \draw[green!45!black!35, densely dotted, line width=0.5pt] (6.75, \y) -- (13.0, \y);
+  }
+  \filldraw[prior, line width=0.9pt] (0.0, 0.2) rectangle (0.50, 4.1);
+  \filldraw[prior, line width=0.9pt] (0.0, 4.5) rectangle (0.50, 5.3);
+
+  \filldraw[newres] (0.50, 0.20) rectangle (6.75, 1.12);
+  \filldraw[newres] (0.50, 1.20) rectangle (6.75, 2.12);
+  \filldraw[newres] (6.75, 4.50) rectangle (13.0, 5.30);
+
+  \draw[black!75, densely dashed, line width=0.9pt] (6.75, 0.0) -- (6.75, 5.45);
+  \filldraw[fill=teal!55!green!75, draw=green!25!black, line width=1.2pt] (6.75, 4.9) circle (4.2pt);
+
+  \node[anchor=east, font=\small\bfseries] at (-0.18, 0.66) {$\mathbb{S}^2$ ($d=2$)};
+  \node[anchor=east, font=\small\bfseries] at (-0.18, 1.66) {$\mathbb{S}^3$ ($d=3$)};
+  \node[anchor=east, font=\small\bfseries] at (-0.18, 2.65) {$\mathbb{S}^4$ ($d=4$)};
+  \node[anchor=east, font=\small\bfseries] at (-0.18, 3.625) {$\mathbb{S}^d$ ($d \ge 5$)};
+  \node[anchor=east, font=\small\bfseries] at (-0.18, 4.90) {$\mathbb{S}(\mathcal{H})$ ($\infty$)};
+  \node[font=\footnotesize, text=black!60] at (-0.85, 4.30) {$\vdots$};
+  \draw[gray!50, dotted, line width=0.8pt] (0.0, 4.30) -- (13.0, 4.30);
+
+  \node[font=\scriptsize\bfseries, scale=0.92, text=green!20!black, fill=white, fill opacity=0.93, text opacity=1, inner sep=1.8pt, rounded corners=1.5pt]
+    at (3.625, 0.66) {NEW: $\sum r_i \ge a$ (cylinder lift, Thm.~1.1)};
+  \node[font=\scriptsize\bfseries, scale=0.77, text=green!20!black, fill=white, fill opacity=0.93, text opacity=1, inner sep=1.8pt, rounded corners=1.5pt]
+    at (3.625, 1.66) {NEW: $\sum r_i \ge a$ \& inscribed ball (Thms.~1.1--1.2)};
+
+  \node[font=\footnotesize\bfseries, scale=0.92, text=gray!75!black, align=center, fill=white, fill opacity=0.95, text opacity=1, inner sep=2.2pt, rounded corners=1.5pt]
+    at (3.625, 3.15)
+    {\textbf{?}\; Open (first open dim.\ $\mathbb{S}^4$)\\[2pt]
+     \normalfont\scriptsize NEW ratio $> 1/c_d + 0.01$ (Thm.~1.3(c))};
+
+  \node[font=\footnotesize\bfseries, text=green!30!black, align=center, fill=green!28!teal!20, inner sep=3pt, rounded corners=1.5pt]
+    at (9.875, 2.15)
+    {Proved: $\sum r(K_i) \ge a$\\[2pt]
+     \normalfont\scriptsize (Bezdek--Schneider 2010, finite $d \ge 2$)};
+
+  \node[font=\scriptsize\bfseries, scale=0.82, text=green!20!black, fill=white, fill opacity=0.94, text opacity=1, inner sep=1.8pt, rounded corners=1.5pt]
+    at (9.90, 4.90) {NEW: $\sum r(K_i) \ge a$ (cap-clipped at $\pi/2$)};
+  \node[font=\scriptsize, scale=0.92, text=gray!70!black] at (3.625, 4.90) {\textbf{?}\; Open (NEW lower bound, Thm.~1.3)};
+
+  \node[rotate=90, font=\tiny\bfseries, scale=0.82, text=green!30!black] at (0.25, 2.15) {Euclidean $a\!\to\!0^+$ (Kadets 2005)};
+
+  \draw[black!80, line width=0.7pt] (0.0, 0.05) -- (13.0, 0.05);
+  \foreach \x/\lbl in {0.0/{$0^+$}, 3.625/{$\pi/4$}, 6.75/{$\pi/2$ (hemisphere)}, 9.875/{$3\pi/4$}, 13.0/{$\pi$ (full sphere)}} {
+    \draw[black!80] (\x, 0.05) -- (\x, -0.08);
+    \node[anchor=north, font=\scriptsize] at (\x, -0.10) {\lbl};
+  }
+  \node[anchor=north, font=\small\bfseries] at (6.5, -0.60) {Spherical cap angular radius $a$};
+\end{scope}
+
+\begin{scope}[yshift=-1.82cm]
+  \filldraw[prior] (0.0, 0.0) rectangle (0.58, 0.34);
+  \node[anchor=west, font=\scriptsize] at (0.72, 0.17) {Previously proved (sharp)};
+
+  \filldraw[newres] (4.85, 0.0) rectangle (5.43, 0.34);
+  \node[anchor=west, font=\scriptsize\bfseries] at (5.57, 0.17) {NEW in this paper (sharp)};
+
+  \filldraw[open] (10.35, 0.0) rectangle (10.93, 0.34);
+  \node[anchor=west, font=\scriptsize] at (11.07, 0.17) {Open (?)};
+\end{scope}
+
+\end{tikzpicture}}
+\caption{Before-and-after status of Bezdek's spherical cap covering problem across sphere dimension $d$ (intrinsic dimension of $\Sd \subset \R^{d+1}$, plus infinite-dimensional real Hilbert spheres $\mathbb{S}(\Hilb)$) and cap radius $a \in (0,\pi]$. Prior results (solid light green) covered only the Euclidean limit $a \to 0^+$ \cite{Kadets2005} (and \cite{ABezdek2007} for $d = 2$) and finite-dimensional caps with $a \ge \pi/2$ \cite{BezdekSchneider2010}. Theorems~\ref{thm:s2s3}--\ref{thm:higher-d} resolve the problem on $\Sn{2}$ and $\Sn{3}$ for all $0 < a < \pi/2$ (hatched dark green), extend the exact $a \ge \pi/2$ bound to every real Hilbert sphere by finite sections (the filled dot at $a = \pi/2$ marks the cap-clipped hemisphere endpoint), and push the first open finite dimension to $\Sn{4}$ while clearing Steinhagen's ratio $1/c_d$ by more than $0.01$ in every higher dimension.}
 \label{fig:before-after}
 \end{figure}
 
 \subsection{Background and the problem}
-Covering inequalities relating the size of a convex body to the sizes of convex pieces that cover it have a distinguished lineage going back to Tarski's plank problem (1932), solved by Bang \cite{Bang1950,Bang1951} and extended to symmetric Banach-space balls by Ball \cite{Ball1991} (see \cite{BrassMoserPach2005,Bezdek2010}). In Euclidean space, Kadets \cite{Kadets2005} proved a sharp strengthening replacing parallel planks by arbitrary convex bodies: if a ball $B$ of radius $R$ in any real Hilbert space $\Hilb$ (finite- or infinite-dimensional) is covered by finitely many closed convex bodies $C_1,\dots,C_m$, then the sum of their inradii satisfies
+Covering inequalities relating the size of a convex body to the sizes of convex pieces that cover it go back to Tarski's plank problem (1932), solved by Bang \cite{Bang1950,Bang1951} and extended to symmetric Banach-space balls by Ball \cite{Ball1991} (see \cite{BrassMoserPach2005,Bezdek2010}). In Euclidean space, Kadets \cite{Kadets2005} proved a sharp strengthening replacing parallel planks by arbitrary convex bodies: if a ball $B$ of radius $R$ in any real Hilbert space $\Hilb$ (finite- or infinite-dimensional) is covered by finitely many closed convex bodies $C_1,\dots,C_m$, then the sum of their inradii satisfies
 \[
 \sum_{i=1}^m r(C_i) \;\ge\; \sum_{i=1}^m r(C_i \cap B) \;\ge\; R.
 \]
 An independent proof in the Euclidean plane was given by A.~Bezdek \cite{ABezdek2007}.
 
-Passing from flat space to the unit $d$-sphere $\Sd \subset \R^{d+1}$ ($d \ge 2$) turns out to be remarkably subtle. Throughout, $d$ denotes the \emph{intrinsic} dimension of $\Sd \subset \R^{d+1}$ (so $d = 2$ on $\Sn{2}$ and $d = 3$ on $\Sn{3}$; Bezdek and L\'angi \cite{BezdekLangi2024} instead index ambient dimension, writing $\Sn{d-1} \subset \R^d$ with $d > 2$). A \emph{closed spherically convex set} in a closed hemisphere of $\Sd$ (allowing empty interior, which generalizes a closed spherically convex body) is the intersection of $\Sd$ with a closed convex cone in $\R^{d+1}$ contained in the corresponding closed half-space; its \emph{spherical inradius} $r(K)$ is the supremum of angular radii of spherical balls $B_{\Sd}(q,r) = \{X \in \Sd : X \cdot q \ge \cos r\}$ contained in $K$, with $r(\emptyset) := 0$. For $o \in \Sd$ and $a \in (0,\pi]$, we write $B(o,a) = B_{\Sd}(o,a)$ for the closed spherical cap of angular radius $a$ centered at $o$.
+Passing from flat space to the unit $d$-sphere $\Sd \subset \R^{d+1}$ ($d \ge 2$) introduces genuine geometric obstructions. Throughout, $d$ denotes the \emph{intrinsic} dimension of $\Sd \subset \R^{d+1}$ (so $d = 2$ on $\Sn{2}$ and $d = 3$ on $\Sn{3}$; Bezdek and L\'angi \cite{BezdekLangi2024} instead index ambient dimension, writing $\Sn{d-1} \subset \R^d$ with $d > 2$). A \emph{closed spherically convex set} in a closed hemisphere of $\Sd$ (allowing empty interior, which generalizes a closed spherically convex body) is the intersection of $\Sd$ with a closed convex cone in $\R^{d+1}$ contained in the corresponding closed half-space; its \emph{spherical inradius} $r(K)$ is the supremum of angular radii of spherical balls $B_{\Sd}(q,r) = \{X \in \Sd : X \cdot q \ge \cos r\}$ contained in $K$, with $r(\emptyset) := 0$. For $o \in \Sd$ and $a \in (0,\pi]$, we write $B(o,a) = B_{\Sd}(o,a)$ for the closed spherical cap of angular radius $a$ centered at $o$.
 
 For caps of radius $a \ge \pi/2$ in finite-dimensional spheres $\Sd$ ($d \ge 2$), K.~Bezdek and Schneider \cite{BezdekSchneider2010} proved that every finite covering of $B(o,a)$ by spherically convex bodies $K_1,\dots,K_m$ satisfies $\sum_{i=1}^m r(K_i) \ge a$, and for the hemisphere $a = \pi/2$ even $\sum_{i=1}^m r(K_i \cap B(o,\pi/2)) \ge \pi/2$. Their proof relies on the sharp spherical volume--inradius inequality $\Vol_d(K) \le (\Vol_d(\Sd)/\pi)\, r(K)$ (equality if and only if $K$ is a lune, i.e., an intersection of two closed hemispheres), which fails to carry over to smaller caps $a < \pi/2$ and cannot be formulated in infinite-dimensional Hilbert spheres where spherical Lebesgue measure does not exist. Meanwhile, L.~Fejes T\'oth's 1973 spherical zone conjecture \cite{FejesToth1973}---the spherical plank theorem for strips around great subspheres---was settled by Jiang and Polyanskii \cite{JiangPolyanskii2017} (with subsequent proofs in \cite{OrtegaMoreno2021,Zhao2022,GlazyrinKarasevPolyanskii2023}; see also \cite{Polyanskii2021} for non-separable caps).
 
-In his monograph \emph{Lectures on Sphere Arrangements} \cite[Problem~7.3.5]{Bezdek2013}, K.~Bezdek posed the open problem for strictly subhemispherical caps, recently highlighted again verbatim as Problem~3 in the survey of Bezdek and L\'angi \cite[p.~10]{BezdekLangi2024}:
+In his monograph \emph{Lectures on Sphere Arrangements} \cite[Problem~7.3.5]{Bezdek2013}, K.~Bezdek posed the open problem for strictly subhemispherical caps, recently highlighted again as Problem~3 in the survey of Bezdek and L\'angi \cite[p.~10]{BezdekLangi2024} (written below in our intrinsic-dimension notation):
 
 \begin{quote}
 \emph{Prove or disprove that if a spherical cap $B(o,a) \subset \Sd$ of angular radius $0 < a < \pi/2$ ($d \ge 2$) is covered by a finite family of closed spherically convex bodies $K_1,\dots,K_m$, then $\sum_{i=1}^m r(K_i) \ge a$.}
 \end{quote}
 
-Until now, this inequality remained open in \emph{every} dimension $d \ge 2$, including on the ordinary two-sphere $\Sn{2}$. The Euclidean limit $a \to 0^+$ is Kadets's theorem \cite{Kadets2005}, while $a \ge \pi/2$ in finite dimensions is Bezdek--Schneider \cite{BezdekSchneider2010}. Figure~\ref{fig:before-after} summarizes the landscape before and after our results.
+Until now, this inequality remained open in \emph{every} dimension $d \ge 2$, including on the ordinary two-sphere $\Sn{2}$. The Euclidean limit $a \to 0^+$ is Kadets's theorem \cite{Kadets2005}, while $a \ge \pi/2$ in finite dimensions is Bezdek--Schneider \cite{BezdekSchneider2010}. Figure~\ref{fig:before-after} summarizes the status before and after our results.
 
 \subsection{Main results}
 
@@ -154,10 +282,14 @@ When $d = 3$ ($\Sn{3}$), the term $-\frac{d-3}{1+s}$ vanishes identically, leavi
 \textbf{Regime ($\Sd \subset \R^{d+1}$)} & \textbf{Best Prior Result} & \textbf{This Paper} \\
 \midrule
 $\Sn{2}$ ($d=2$), $0 < a < \pi/2$ & Open (\cite[Prob.~7.3.5]{Bezdek2013}; \cite{BezdekLangi2024}) & \textbf{Proved sharp:} $\sum r_i \ge a$, clipped inradii (Thm.~\ref{thm:s2s3}) \\
+\addlinespace[4pt]
 $\Sn{3}$ ($d=3$), $0 < a < \pi/2$ & Open (\cite[Prob.~7.3.5]{Bezdek2013}; \cite{BezdekLangi2024}) & \textbf{Proved sharp:} $B(q,M(K)) \subseteq K$ and $\sum r_i \ge a$ (Thms.~\ref{thm:s2s3}, \ref{thm:s3-ball}) \\
+\addlinespace[4pt]
 $\mathbb{S}(\Hilb)$ (Hilbert), $\pi/2 \le a \le \pi$ & Not treated in \cite{BezdekSchneider2010} (no spherical Lebesgue measure) & Finite-section extension of \cite{BezdekSchneider2010}: $\sum r(K_i) \ge a$, clipped at $a = \pi/2$ (Thm.~\ref{thm:hilbert-steinhagen}(b)) \\
+\addlinespace[4pt]
 All $d \ge 4$ \& $\mathbb{S}(\Hilb)$, $0 < a < \pi/2$ & $\max\{1/c_d, R_d(a)\}$ in finite $d$ (uniform floor $1/c_d$; $R_d(a) \to 1$ as $a \to \pi/2^-$); no positive floor on $\mathbb{S}(\Hilb)$ & $\sum r_i \ge \frac{2}{2+\cot(a/2)}$; combined with $R_d(a)$ in $d=4,5$, $\sum r_i/a > 1/c_d + 1/100$ for all $d \ge 4$ (Thm.~\ref{thm:hilbert-steinhagen}(a,c)) \\
-Structural inequality ($d \ge 3$, $0 < a < \pi/2$) & --- (method-internal) & Exact projection inequality \eqref{eq:higher-d-proj} isolating $d=3$ cancellation (Thm.~\ref{thm:higher-d}) \\
+\addlinespace[4pt]
+Structural inequality ($d \ge 3$, $0 < a < \pi/2$) & --- (new analytic obstruction) & Exact projection inequality \eqref{eq:higher-d-proj} isolating $d=3$ cancellation (Thm.~\ref{thm:higher-d}) \\
 \bottomrule
 \end{tabular}
 \caption{Comparison of best prior results on Bezdek's spherical cap covering problem with the theorems proved in this paper. For $0 < a \le \pi/2$, $r_i := r(K_i \cap B(o,a))$ denotes the cap-clipped inradius; $R_d(a)$ is the Bezdek--Schneider volume ratio \cite[Theorem~2]{BezdekSchneider2010}.}
@@ -165,7 +297,7 @@ Structural inequality ($d \ge 3$, $0 < a < \pi/2$) & --- (method-internal) & Exa
 \end{table}
 
 \begin{remark}[Further higher-dimensional results in the expanded version]
-The present focused version is self-contained. In the companion expanded version \cite{Goel2026exp}, we additionally establish completely analytic covering theorems in every finite dimension $d \ge 4$ under a lower bound on the contact-tangent covariance at maximal inballs (Part~II, Section~7) and analytic projected polar volume bounds for balanced rank-four contact laws on the unit tangent sphere $\Sn{3} \subset T_c\Sn{4} \cong \R^4$ targeting the first open dimension $\Sn{4}$ (Part~III, Section~8).
+The present focused version is self-contained. In the companion expanded version \cite{Goel2026exp}, we additionally establish analytic covering theorems in every finite dimension $d \ge 4$ under a lower bound on the contact-tangent covariance at maximal inballs (Part~II, Section~7) and analytic projected polar volume bounds for balanced rank-four contact laws on the unit tangent sphere $\Sn{3} \subset T_c\Sn{4} \cong \R^4$ targeting the first open dimension $\Sn{4}$ (Part~III, Section~8).
 \end{remark}
 
 \section{A Weighted Trace Inequality from Borell--Brascamp--Lieb}\label{sec:bbl}
@@ -267,8 +399,123 @@ We now specialize Proposition~\ref{prop:bbl-trace} to $\Sn{3} \subset \R^4$ ($d 
 
 \begin{figure}[t]
 \centering
-\resizebox{\textwidth}{!}{\input{figures/fig3_geometry_lift.tex}}
-\caption{Geometric mechanisms proving Theorems~\ref{thm:s2s3} and \ref{thm:s3-ball}. \textbf{(a)} On $\Sn{3}$, projecting the weighted centroid $q$ and the normal $w$ of any supporting hemisphere $H_w$ onto their common $2$-plane $E = \operatorname{span}(q,w)$ shows that the angular clearance $\alpha$ of $q$ from $\partial H_w$ is at least $M(K)$, placing $B(q, M(K))$ inside $K$. \textbf{(b)} On $\Sn{2}$, letting $C_i \subset \R^3$ be the closed convex cone generated by $K_i \cap B_{\Sn{2}}(o,a)$, the lifted cone-cylinders $\widetilde{K}_i = (C_i \times \R) \cap B_{\Sn{3}}(o,a)$ cover $B_{\Sn{3}}(o,a)$; projecting any inscribed ball center $p \in \widetilde{K}_i$ orthogonally to $\R^3$ and normalizing to $\Sn{2}$ increases every wall clearance, so $r(K_i) \ge r(\widetilde{K}_i)$.}
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[>=Latex, font=\small]
+
+\begin{scope}[xshift=0cm]
+  \node[anchor=south, font=\bfseries\small, align=center] at (0, 2.95)
+    {(a) Concentric weighted-centroid ball\strut\\$B(q, M(K)) \subseteq K$ on $\mathbb{S}^3$\strut};
+
+  \def\Rcap{2.60}
+  \fill[gray!8] (0,0) circle (\Rcap);
+  \draw[black!70, thick] (0,0) circle (\Rcap);
+
+  \begin{scope}
+    \clip (0,0) circle (\Rcap);
+    \fill[blue!10] (-0.55, -1.10) -- (-0.20, 2.90) -- (3.0, 2.90) -- (3.0, -1.25) -- cycle;
+    \draw[red!70!black, very thick] (-0.62, -2.7) -- (-0.22, 2.75);
+    \draw[blue!55!black, thick] (-0.50, -1.10) -- (2.8, -1.26);
+  \end{scope}
+
+  \draw[orange!85!black, line width=2.8pt] (-28.1:\Rcap) arc (-28.1:95.1:\Rcap);
+
+  \coordinate (Q) at (0.94, 0.45);
+  \fill[green!28!teal!25, draw=green!40!black, very thick] (Q) circle (1.12);
+
+  \coordinate (F) at (-0.38, 0.54);
+  \draw[green!35!black, thick, <->] (F) -- (Q);
+  \node[anchor=south, font=\scriptsize\bfseries, text=green!25!black]
+    at (0.76, 0.62) {$\alpha \ge M(K)$};
+
+  \draw[->, red!70!black, very thick] (-0.47, -0.78) -- (0.20, -0.83);
+  \node[anchor=west, font=\scriptsize\bfseries, text=red!70!black] at (0.22, -0.83) {$w$};
+
+  \fill[black] (-0.06, -0.02) circle (1.8pt);
+  \node[anchor=north east, font=\scriptsize\bfseries] at (-0.12, -0.06) {$o$};
+  \fill[green!30!black] (Q) circle (2.2pt);
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!25!black] at (1.02, 0.45) {$q$};
+
+  \node[font=\footnotesize\bfseries, text=blue!55!black] at (1.84, 1.48) {$K$};
+  \node[font=\scriptsize\bfseries, scale=0.88, text=green!25!black] at (0.90, -0.20) {$B(q, M(K))$};
+  \node[anchor=south west, font=\scriptsize\bfseries, text=orange!80!black] at (42:2.70) {$A = K \cap \partial B(o,a)$};
+  \node[anchor=east, font=\scriptsize\bfseries, text=red!70!black] at (-0.42, 2.00) {$\partial H_w$};
+  \node[anchor=north east, font=\scriptsize, text=black!75] at (-132:2.72) {$B(o,a)$};
+
+  \draw[black!65, dashed, ->] (-0.06, -0.02) -- (152:\Rcap);
+  \node[anchor=south, font=\scriptsize, text=black!75] at (152:1.42) {$a$};
+\end{scope}
+
+\begin{scope}[xshift=7.9cm]
+  \node[anchor=south, font=\bfseries\small, align=center] at (0, 2.95)
+    {(b) Cylinder lift $\smash{\widetilde{K}}_i = (C_i \times \mathbb{R}) \cap B_{\mathbb{S}^3}(o,a)$\strut\\($\mathbb{S}^2 \hookrightarrow \mathbb{S}^3$)\strut};
+
+  \def\cx{0}
+  \def\cy{-0.25}
+  \def\rx{2.50}
+  \def\ry{0.88}
+
+  \fill[gray!6] (\cx,\cy) circle (\rx);
+  \draw[black!65, thick] (\cx,\cy) circle (\rx);
+
+  \fill[blue!6] (\cx,\cy) ellipse (\rx cm and \ry cm);
+  \draw[blue!55!black, thick, densely dashed] (\cx-\rx,\cy) arc (180:0:\rx cm and \ry cm);
+  \draw[blue!55!black, thick] (\cx-\rx,\cy) arc (180:360:\rx cm and \ry cm);
+
+  \draw[black!55, ->] (0, \cy-2.35) -- (0, \cy+2.85);
+  \node[anchor=west, font=\scriptsize] at (0.06, \cy+2.75) {extra coord.\ $x_4$};
+
+  \coordinate (B1) at (0.28, -0.78);
+  \coordinate (B2) at (1.52, -0.72);
+  \coordinate (B3) at (1.80, -0.22);
+  \coordinate (B4) at (1.02,  0.14);
+  \coordinate (B5) at (0.24, -0.20);
+
+  \coordinate (T1) at (0.28, 1.46);
+  \coordinate (T2) at (1.52, 1.18);
+  \coordinate (T3) at (1.80, 0.85);
+  \coordinate (T4) at (1.02, 1.56);
+  \coordinate (T5) at (0.24, 1.66);
+
+  \draw[orange!70!black, dashed] (B5) -- (T5);
+  \draw[orange!70!black, dashed] (B4) -- (T4);
+  \draw[orange!70!black, dashed] (T5) .. controls (0.63, 1.68) .. (T4) .. controls (1.44, 1.28) .. (T3);
+  \draw[orange!70!black, dashed] (T5) -- (T1);
+
+  \fill[orange!22, draw=orange!80!black, very thick]
+    (B1) -- (B2) -- (B3) -- (B4) -- (B5) -- cycle;
+
+  \fill[orange!14, fill opacity=0.60] (B1) -- (T1) .. controls (0.92, 1.40) .. (T2) -- (B2) -- cycle;
+  \fill[orange!10, fill opacity=0.50] (B2) -- (T2) .. controls (1.68, 1.04) .. (T3) -- (B3) -- cycle;
+  \draw[orange!80!black, thick] (B1) -- (T1);
+  \draw[orange!80!black, thick] (B2) -- (T2);
+  \draw[orange!80!black, thick] (B3) -- (T3);
+
+  \draw[orange!85!black, very thick] (T1) .. controls (0.92, 1.40) .. (T2) .. controls (1.68, 1.04) .. (T3);
+  \draw[orange!70!black, thick] (T1) -- (T5) .. controls (0.63, 1.68) .. (T4) .. controls (1.44, 1.28) .. (T3);
+
+  \coordinate (P) at (1.02, 0.78);
+  \coordinate (Qbase) at (1.02, -0.36);
+  \fill[green!30!teal!30, draw=green!35!black, thick] (P) circle (0.40);
+  \fill[green!30!black] (P) circle (1.8pt);
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!25!black] at (1.08, 0.84) {$p$};
+
+  \fill[green!35!teal!35, draw=green!35!black, thick] (Qbase) ellipse (0.50 cm and 0.21 cm);
+  \fill[green!30!black] (Qbase) circle (1.8pt);
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!25!black] at (1.07, -0.36) {$q$};
+
+  \draw[->, very thick, green!30!black, densely dashed] (1.02, 0.70) -- (1.02, -0.28);
+
+  \fill[black] (0, \cy) circle (1.8pt);
+  \node[anchor=east, font=\scriptsize\bfseries] at (-0.08, \cy-0.05) {$o$};
+
+  \node[anchor=east, font=\scriptsize\bfseries, text=blue!55!black] at (-0.65, -0.45) {$B_{\mathbb{S}^2}(o,a)$};
+  \node[anchor=west, font=\scriptsize\bfseries, text=orange!75!black] at (1.86, 0.58) {$\widetilde{K}_i$};
+  \node[anchor=north west, font=\scriptsize\bfseries, text=orange!80!black] at (1.62, -1.04) {$K'_i$};
+  \draw[->, orange!75!black, thin] (1.64, -1.04) -- (1.42, -0.74);
+  \node[anchor=south east, font=\scriptsize, text=black!75] at (-1.75, 1.78) {$B_{\mathbb{S}^3}(o,a)$};
+\end{scope}
+
+\end{tikzpicture}}
+\caption{Geometric mechanisms proving Theorems~\ref{thm:s2s3} and \ref{thm:s3-ball}. \textbf{(a)} On $\Sn{3}$, projecting the weighted centroid $q$ and the normal $w$ of any supporting hemisphere $H_w$ onto their common $2$-plane $E = \operatorname{span}(q,w)$ shows that the angular clearance $\alpha$ of $q$ from $\partial H_w$ is at least $M(K)$, placing $B(q, M(K))$ inside $K$. \textbf{(b)} On $\Sn{2}$, letting $C_i \subset \R^3$ be the closed convex cone generated by the clipped piece $K'_i = K_i \cap B_{\Sn{2}}(o,a)$, the lifted cone-cylinders $\widetilde{K}_i = (C_i \times \R) \cap B_{\Sn{3}}(o,a)$ cover $B_{\Sn{3}}(o,a)$; projecting any inscribed ball center $p \in \widetilde{K}_i$ orthogonally to $\R^3$ and normalizing to $\Sn{2}$ increases every wall clearance, so $r(K'_i) \ge r(\widetilde{K}_i)$.}
 \label{fig:geometry-lift}
 \end{figure}
 
@@ -565,7 +812,65 @@ The derivative of $\frac{1+t^2}{(1+2t)^2}$ in $t$ is $\frac{2(t-2)}{(1+2t)^3} < 
 
 \begin{figure}[t]
 \centering
-\resizebox{0.94\textwidth}{!}{\input{figures/fig2_lower_bounds.tex}}
+\resizebox{0.94\textwidth}{!}{\begin{tikzpicture}
+\begin{axis}[
+    width=13.0cm,
+    height=8.0cm,
+    xmin=0, xmax=1.64,
+    ymin=0.25, ymax=1.12,
+    xlabel={Cap angular radius $a$ (radians)},
+    ylabel={Guaranteed covering ratio $\sum r_i / a$},
+    xtick={0, 0.3927, 0.7854, 1.0996, 1.2566, 1.5708},
+    xticklabels={$0$, $\frac{\pi}{8}$, $\frac{\pi}{4}$, $\frac{7\pi}{20}$, $\frac{2\pi}{5}$, $\frac{\pi}{2}$},
+    ytick={0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 1.00},
+    grid=major,
+    grid style={gray!22, line width=0.4pt},
+    legend style={at={(0.46,0.985)}, anchor=north, font=\tiny, fill=white, fill opacity=0.96, draw=gray!60, cells={anchor=west}},
+    tick label style={font=\scriptsize},
+    label style={font=\small\bfseries},
+    clip=true
+]
+
+\addplot[ultra thick, blue!75!black, forget plot] coordinates {(0,1) (0.02, 0.98033)};
+\addplot[domain=0.02:1.5708, samples=160, ultra thick, blue!75!black]
+  {2*sin(deg(x/2)) / (x * (2*sin(deg(x/2)) + cos(deg(x/2))))};
+\addlegendentry{NEW bound $B(a)/a = \frac{2}{a(2+\cot(a/2))}$ (all $d$, Hilbert)}
+
+\addplot[domain=0.44:1.5708, samples=140, very thick, dashed, orange!85!black]
+  {(pi / x) * (2 - 3*cos(deg(x)) + (cos(deg(x)))^3) / 4};
+\addlegendentry{Bezdek--Schneider volume ratio $R_4(a)$ on $\mathbb{S}^4$}
+
+\addplot[domain=0.68:1.5708, samples=120, very thick, dashdotted, violet!80!black]
+  {(8 / (3 * x)) * (3*x/8 - sin(deg(2*x))/4 + sin(deg(4*x))/32)};
+\addlegendentry{Bezdek--Schneider volume ratio $R_5(a)$ on $\mathbb{S}^5$}
+
+\addplot[domain=0:1.5708, samples=2, red!75!black, dotted, line width=0.95pt] {0.489898};
+\addlegendentry{Steinhagen: $1/c_4$, $1/c_5$, and $1/\sqrt{6} \ge 1/c_d$ ($d \ge 6$)}
+\addplot[domain=0:1.5708, samples=2, red!75!black, dotted, line width=0.95pt, forget plot] {0.447214};
+\addplot[domain=0:1.5708, samples=2, red!75!black, dotted, line width=0.95pt, forget plot] {0.408248};
+
+\node[anchor=south west, font=\tiny\bfseries, scale=0.88, text=red!70!black] at (axis cs:0.02, 0.495) {$1/c_4 = \sqrt{6}/5 \approx 0.490$};
+\node[anchor=west, font=\tiny\bfseries, scale=0.82, text=red!70!black] at (axis cs:0.02, 0.469) {$1/c_5 = 1/\sqrt{5} \approx 0.447$};
+\node[anchor=north west, font=\tiny\bfseries, scale=0.88, text=red!70!black] at (axis cs:0.02, 0.402) {$1/\sqrt{6} \approx 0.408 \ge 1/c_d$ ($d \ge 6$)};
+
+\addplot[only marks, mark=*, mark size=2.9pt, draw=black, fill=orange!90!black, forget plot] coordinates {(1.09956, 0.50082)};
+\addplot[only marks, mark=square*, mark size=2.7pt, draw=black, fill=violet!85!black, forget plot] coordinates {(1.25664, 0.47138)};
+\addplot[only marks, mark=diamond*, mark size=3.1pt, draw=black, fill=blue!80!black, forget plot] coordinates {(1.5708, 0.42441)};
+
+\node[anchor=south west, font=\tiny, fill=white, fill opacity=0.96, text opacity=1, draw=orange!75!black, inner sep=1.8pt, rounded corners=1.2pt]
+  (c4) at (axis cs:0.03, 0.545) {$d=4$ ($a_0=\frac{7\pi}{20}$): $> \frac{1}{2} > \frac{1}{c_4}+0.01$};
+\draw[->, >=Latex, orange!75!black, line width=0.75pt] (c4.south east) to[out=-10, in=176] (axis cs:1.08, 0.502);
+
+\node[anchor=west, font=\tiny, fill=white, fill opacity=0.96, text opacity=1, draw=violet!75!black, inner sep=2pt, rounded corners=1.2pt]
+  (c5) at (axis cs:0.03, 0.305) {$d=5$ split $a_1=\frac{2\pi}{5}$: $\approx 0.471 > 0.46 > \frac{1}{c_5}+0.01$};
+\draw[->, >=Latex, violet!75!black, line width=0.75pt] (c5.east) -- (axis cs:1.242, 0.463);
+
+\node[anchor=east, font=\tiny, fill=white, fill opacity=0.96, text opacity=1, draw=blue!75!black, inner sep=1.8pt, rounded corners=1.2pt]
+  (c6) at (axis cs:1.60, 0.305) {$d \ge 6$: $\frac{4}{3\pi} \approx 0.424 > \frac{1}{\sqrt{6}}+0.01$};
+\draw[->, >=Latex, blue!75!black, line width=0.75pt] (c6.north east) -- (axis cs:1.570, 0.412);
+
+\end{axis}
+\end{tikzpicture}}
 \caption{Quantitative comparison of our dimension-free lower bound $B(a)/a = \frac{2}{a(2+\cot(a/2))}$ (Theorem~\ref{thm:hilbert-steinhagen}(a), solid blue) with the Bezdek--Schneider volume--inradius ratio $R_d(a)$ for $d=4$ (dashed orange) and $d=5$ (dash-dotted purple), and the Steinhagen lines $1/c_4$, $1/c_5$, and $1/\sqrt{6} \ge 1/c_d$ ($d \ge 6$) (dotted red). Combining $B(a)/a$ for small $a$ with $R_d(a)$ for large $a$ clears $1/c_d + 0.01$ everywhere in $d = 4, 5$, while $B(a)/a \ge 4/(3\pi)$ alone clears $1/c_d + 0.01$ for every $d \ge 6$.}
 \label{fig:lower-bounds}
 \end{figure}
@@ -592,7 +897,72 @@ We now prove Theorem~\ref{thm:higher-d} in intrinsic dimension $d \ge 3$ (ambien
 
 \begin{figure}[t]
 \centering
-\resizebox{\textwidth}{!}{\input{figures/fig4_two_weights_and_defect.tex}}
+\resizebox{\textwidth}{!}{\begin{tikzpicture}
+\begin{axis}[
+    name=ax1,
+    width=6.3cm,
+    height=6.0cm,
+    xmin=0, xmax=1,
+    ymin=0, ymax=1.34,
+    xlabel={$s = |\mathrm{proj}_E X|$},
+    ylabel={Weight value},
+    title={\textbf{(a) Two-weight decomposition on $\mathbb{S}^3$}},
+    title style={font=\small},
+    xtick={0, 0.25, 0.5, 0.75, 1.0},
+    ytick={0, 0.25, 0.5, 0.75, 1.0},
+    grid=major,
+    grid style={gray!22, line width=0.4pt},
+    legend style={at={(0.97,0.98)}, anchor=north east, font=\tiny, fill=white, fill opacity=0.96, draw=gray!55, cells={anchor=west}},
+    tick label style={font=\scriptsize},
+    label style={font=\small\bfseries}
+]
+\addplot[domain=0:1, samples=100, ultra thick, blue!75!black] {1/(1+x)};
+\addlegendentry{$m_0+m_1 = \frac{1}{1+s}$}
+
+\addplot[domain=0:1, samples=100, very thick, dashed, orange!85!black] {0.375};
+\addlegendentry{$m_0(s) = \frac{3}{8}$}
+
+\addplot[domain=0:1, samples=100, very thick, dashdotted, teal!75!black] {(5 - 3*x)/(8*(1+x))};
+\addlegendentry{$m_1(s) = \frac{5-3s}{8(1+s)}$}
+
+\node[anchor=south west, font=\scriptsize, text=teal!65!black] at (axis cs:0.04, 0.61) {$\frac{5}{8}$};
+\node[anchor=south east, font=\scriptsize, text=teal!65!black] at (axis cs:0.98, 0.14) {$\frac{1}{8}$};
+\node[anchor=south east, font=\scriptsize, text=orange!80!black] at (axis cs:0.78, 0.39) {$\frac{3}{8}$};
+\node[anchor=south east, font=\scriptsize, text=blue!75!black] at (axis cs:0.98, 0.52) {$\frac{1}{2}$};
+\end{axis}
+
+\begin{axis}[
+    at={(ax1.east)}, anchor=west, xshift=2.60cm,
+    width=5.4cm,
+    height=6.0cm,
+    xmin=0, xmax=1.0,
+    ymin=-3.2, ymax=0.42,
+    xlabel={$s = |\mathrm{proj}_E X|$},
+    ylabel={Extra term $-\frac{d-3}{1+s}$},
+    title={\textbf{(b) Cancellation at $d=3$ ($\mathbb{S}^3$)}},
+    title style={font=\small},
+    xtick={0, 0.25, 0.5, 0.75, 1.0},
+    ytick={-3, -2, -1, 0},
+    grid=major,
+    grid style={gray!22, line width=0.4pt},
+    tick label style={font=\scriptsize},
+    label style={font=\small\bfseries},
+    clip=false
+]
+\addplot[domain=0:1, samples=50, ultra thick, green!45!black] {0};
+\addplot[domain=0:1, samples=100, very thick, dashed, orange!85!black] {-1/(1+x)};
+\addplot[domain=0:1, samples=100, very thick, dashdotted, red!75!black] {-2/(1+x)};
+\addplot[domain=0:1, samples=100, very thick, dotted, red!45!black] {-3/(1+x)};
+
+\node[anchor=west, font=\scriptsize\bfseries, text=green!35!black] at (axis cs:1.03, 0.00) {$d=3$ ($\mathbb{S}^3$): $0$};
+\node[anchor=west, font=\scriptsize\bfseries, text=orange!80!black] at (axis cs:1.03, -0.50) {$d=4$: $-\frac{1}{1+s}$};
+\node[anchor=west, font=\scriptsize\bfseries, text=red!75!black] at (axis cs:1.03, -1.00) {$d=5$: $-\frac{2}{1+s}$};
+\node[anchor=west, font=\scriptsize\bfseries, text=red!45!black] at (axis cs:1.03, -1.50) {$d=6$: $-\frac{3}{1+s}$};
+
+\node[anchor=north, font=\scriptsize\bfseries, text=green!35!black, fill=green!10, draw=green!45!black, inner sep=2pt, rounded corners=1.2pt]
+  at (axis cs:0.50, -0.10) {$d=3$: zero defect};
+\end{axis}
+\end{tikzpicture}}
 \caption{Analytic mechanism behind the dimensional boundary between $\Sn{3}$ and $\Sn{4}$. \textbf{(a)} On $\Sn{3}$, the constant weight $m_0(s) = \frac{3}{8}$ and the $(-1/4)$-concave weight $m_1(s) = \frac{5-3s}{8(1+s)}$ sum to $\frac{1}{1+s}$, matching the exact rim flux $1 - s$. \textbf{(b)} In general intrinsic dimension $d \ge 3$ (Theorem~\ref{thm:higher-d}), the solid integrand carries the extra term $-\frac{d-3}{1+s}$, which vanishes identically at $d = 3$ and becomes strictly negative starting at $d = 4$.}
 \label{fig:weights-defect}
 \end{figure}
@@ -646,32 +1016,21 @@ Consequently $\mathcal{Q}_m(x) \le 0$ for each $m \in \{m_0, m_1\}$ and every un
 and the rim integrand is $(1-s^2) m_{\mathrm{sum}}(s) = 1 - s$, yielding \eqref{eq:higher-d-proj}.
 \end{proof}
 
-\section{Discussion and Open Problems}\label{sec:discussion}
+\section{Discussion}\label{sec:discussion}
 
-Theorem~\ref{thm:s2s3} resolves Bezdek's (2013) spherical cap covering problem on $\Sn{2}$ and $\Sn{3}$, moving the first open dimension from $\Sn{2}$ up to $\Sn{4}$, while Theorem~\ref{thm:hilbert-steinhagen} extends the exact large-cap bound to every real Hilbert sphere and improves on the Steinhagen ratio across all higher finite dimensions.
+Theorem~\ref{thm:s2s3} resolves Bezdek's (2013) spherical cap covering problem on $\Sn{2}$ and $\Sn{3}$, moving the first open dimension from $\Sn{2}$ up to $\Sn{4}$, while Theorem~\ref{thm:hilbert-steinhagen} extends the exact large-cap bound to every real Hilbert sphere and improves on the Steinhagen ratio across all higher finite dimensions. What makes $\Sn{3}$ special in our approach is the exact vanishing of the extra term $-\frac{d-3}{1+s}$ in Theorem~\ref{thm:higher-d}, which yields an $E$-independent functional $M(K)$ and an explicit inscribed ball centered at the weighted centroid $q$. Beyond $d = 3$, this two-weight Borell--Brascamp--Lieb cancellation no longer eliminates the plane-dependent defect.
 
-What makes $\Sn{3}$ special in our approach is the exact vanishing of the extra term $-\frac{d-3}{1+s}$ in Theorem~\ref{thm:higher-d}, which produces an $E$-independent functional $M(K)$ and an explicit inscribed ball centered at the weighted centroid $q$. Beyond $d = 3$, this single two-weight BBL cancellation no longer eliminates the plane-dependent defect, pointing naturally to the following questions.
-
-\medskip
-\noindent\textbf{Conjecture 6.1 (Higher-dimensional and Hilbert-sphere cap covering).}
-\emph{For every finite dimension $d \ge 4$ and every real Hilbert space $\Hilb$, if finitely many closed spherically convex sets $K_1,\dots,K_m$ cover a spherical cap $B(o,a)$ of angular radius $0 < a < \pi/2$, then the cap-clipped inradii satisfy $\sum_{i=1}^m r(K_i \cap B(o,a)) \ge a$.}
-
-\medskip
-\noindent\textbf{Open Problem 6.2 (Equality cases for strictly subhemispherical caps).}
-\emph{On $\Sn{2}$ and $\Sn{3}$ with $0 < a < \pi/2$, characterize all finite coverings $K_1,\dots,K_m$ of $B(o,a)$ achieving equality $\sum_{i=1}^m r(K_i \cap B(o,a)) = a$. In particular, on $\Sn{3}$, which proper subbodies $K \subset B(o,a)$ attain equality $r(K) = M(K)$ in Theorem~\ref{thm:s3-ball}?}
-
-\medskip
-We also note that the normalized dimension-free ratio $B(a)/a$ from \eqref{eq:dim-free} reaches $4/(3\pi) \approx 0.4244$ at $a = \pi/2$, whereas Theorem~\ref{thm:hilbert-steinhagen}(b) establishes the sharp constant $1$ for all $a \in [\pi/2, \pi]$ in every real Hilbert sphere; finding a continuous dimension-free lower bound that approaches $1$ at both $a \to 0^+$ and $a \to \pi/2^-$ remains an inviting analytic challenge.
+Three natural questions remain open. First, Bezdek's (2013) cap-covering inequality $\sum_{i=1}^m r(K_i \cap B(o,a)) \ge a$ for $0 < a < \pi/2$ remains open in every finite dimension $d \ge 4$ and in infinite-dimensional real Hilbert spheres $\mathbb{S}(\Hilb)$; by the dimensional-descent remark in Section~\ref{sec:s2s3}, settling it in infinitely many finite dimensions would settle every finite dimension. Second, for strictly subhemispherical caps $0 < a < \pi/2$ on $\Sn{2}$ and $\Sn{3}$, it remains to characterize all finite coverings achieving equality $\sum_{i=1}^m r(K_i \cap B(o,a)) = a$, and in particular which proper subbodies $K \subset B(o,a) \subset \Sn{3}$ attain $r(K) = M(K)$ in Theorem~\ref{thm:s3-ball}. Third, the normalized dimension-free ratio $B(a)/a$ from \eqref{eq:dim-free} reaches $4/(3\pi) \approx 0.4244$ at $a = \pi/2$, whereas Theorem~\ref{thm:hilbert-steinhagen}(b) gives the sharp constant $1$ on $[\pi/2, \pi]$ in every real Hilbert sphere; finding a continuous dimension-free lower bound approaching $1$ at both $a \to 0^+$ and $a \to \pi/2^-$ remains open.
 
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
 
 {\small
 \begin{thebibliography}{99}
-\setlength{\itemsep}{1pt plus 0.5pt}
+\setlength{\itemsep}{0.5pt plus 0.5pt}
 
 \bibitem{Goel2026exp}
-D.~Goel, \emph{Expanded Version of ``Bezdek's (2013) Spherical Cap Covering Inequality Holds on the 2- and 3-Sphere''}, preprint, 2026, \url{https://hexagonmath.org/2612.00531} and Zenodo \url{https://doi.org/10.5281/zenodo.24866573}
+D.~Goel, \emph{Expanded Version of ``Bezdek's (2013) Spherical Cap Covering Inequality Holds on the 2- and 3-Sphere''}, preprint, 2026, \mbox{\url{https://hexagonmath.org/2612.00531}} (Zenodo mirror \mbox{\url{https://doi.org/10.5281/zenodo.24866573}} and Palomar record \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000044&version=1} for Part~I)
 
 \bibitem{Ball1991}
 K.~Ball, \emph{The plank problem for symmetric bodies}, Invent.\ Math.\ \textbf{104} (1991), 535--543.
