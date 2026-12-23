@@ -33,16 +33,26 @@
 
 \title{\textbf{Bezdek's (2013) Spherical Cap Covering Inequality Holds on the 2- and 3-Sphere}}
 \author{Dave Goel}
-\date{First version: December 5, 2026. This version: December 20, 2026.}
+\date{\href{https://doi.org/10.5281/zenodo.24866582}{December 5, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/SPAKV.BXXWI}{mathpreprints.org/SPAKV.BXXWI}}
 
 \begin{document}
 \maketitle
+\enlargethispage{28pt}
+\vspace{-10pt}
 
 \begin{abstract}
-Following Bezdek and Schneider's (2010) theorem for hemispheres and larger caps, K\'aroly Bezdek asked in 2013 whether every finite covering of a strictly subhemispherical spherical cap $B(o,a) \subset \Sd$ ($0 < a < \pi/2$, $d \ge 2$) by closed spherically convex bodies has spherical inradius sum at least $a$. We resolve this problem in the affirmative on both the two-sphere $\Sn{2}$ and the three-sphere $\Sn{3}$, including for the cap-clipped pieces. On $\Sn{3}$, every cap-clipped convex body contains an explicit spherical ball centered at a weighted centroid whose radius combines its $3$-volume and cap-boundary area and evaluates to $a$ on the full cap; a cone-cylinder lift transfers the bound to $\Sn{2}$. We also extend Bezdek and Schneider's large-cap theorem to every real Hilbert sphere and prove a dimension-free lower bound that clears Steinhagen's inradius-to-half-width ratio by more than $1/100$ in every dimension $d \ge 4$. Finally, a higher-dimensional projection inequality isolates an extra negative term vanishing precisely at $d = 3$, showing why $\Sn{4}$ is the first open dimension.\footnotemark[1] These results are verified in Lean.\footnotemark[2]
+Following Bezdek and Schneider's (2010) theorem for hemispheres and larger caps, K\'aroly Bezdek asked in 2013 whether every finite covering of a strictly subhemispherical spherical cap $B(o,a) \subset \Sd$ ($0 < a < \pi/2$, $d \ge 2$) by closed spherically convex bodies has spherical inradius sum at least $a$. We resolve this problem in the affirmative on both the two-sphere $\Sn{2}$ and the three-sphere $\Sn{3}$, including for the cap-clipped pieces. On $\Sn{3}$, every cap-clipped convex body contains an explicit spherical ball centered at a weighted centroid whose radius combines its $3$-volume and cap-boundary area and evaluates to $a$ on the full cap; a cone-cylinder lift transfers the bound to $\Sn{2}$. We also extend Bezdek and Schneider's large-cap theorem to every real Hilbert sphere and prove a dimension-free lower bound that clears Steinhagen's inradius-to-half-width ratio by more than $1/100$ in every dimension $d \ge 4$. Finally, a higher-dimensional projection inequality isolates an extra negative term vanishing precisely at $d = 3$, showing why $\Sn{4}$ is the first open dimension.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Expanded version, with further higher-dimensional analytic results~\cite{Goel2026exp}: \url{https://hexagonmath.org/2612.00531}}
-\footnotetext[2]{These results are verified in Lean~4 using only Lean's three standard axioms, checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000044&version=1} --- Lean source: \url{https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/tree/v2.00/lean} --- Details: Theorems~1.1--1.4, Proposition~2.1, Lemmas~3.1 and~4.1, and Proposition~4.2 (28 mapped declarations, zero custom axioms) are proved unconditionally from Lean's three standard axioms alone; expanded-version results lie outside this formalization.}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}\raggedright
+\item \textbf{2026-12-05, 16:34 UTC} --- v1.01: \href{https://doi.org/10.5281/zenodo.24866582}{doi:10.5281/zenodo.24866582} (latest \href{https://doi.org/10.5281/zenodo.24866581}{24866581}) $\cdot$ \href{https://hexagonmath.org/2612.00530}{Hexagon 2612.00530}
+\item \textbf{2026-12-06, 13:58 UTC} --- v2.00: \href{https://doi.org/10.5281/zenodo.24891160}{doi:10.5281/zenodo.24891160} $\cdot$ \href{https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/tree/v2.00}{GitHub v2.00}
+\item \textbf{2026-12-07, 20:07 UTC} --- v2.01: \href{https://doi.org/10.5281/zenodo.24951069}{doi:10.5281/zenodo.24951069} $\cdot$ \href{https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/tree/v2.01}{GitHub v2.01}
+\item \textbf{2026-12-20, 15:48 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25455354}{doi:10.5281/zenodo.25455354} $\cdot$ \href{https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/tree/v3}{GitHub v3}
+\item \textbf{2026-12-23, 03:37 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25550738}{doi:10.5281/zenodo.25550738} $\cdot$ \href{https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/tree/v4}{GitHub v4}
+\end{itemize}
+Expanded version, with further higher-dimensional analytic results~\cite{Goel2026exp}: \url{https://hexagonmath.org/2612.00531}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/tree/v2.00/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000044&version=1} ). All 28 checked statements (Theorems~1.1--1.4, Proposition~2.1, Lemmas~3.1 and~4.1, Remark~3.2, Proposition~4.2, the in-text spherical cap, contact-weight, and Hilbert-space identities, and the cited Borell--Brascamp--Lieb and Bezdek--Schneider inequalities used here) are proved unconditionally using only Lean's three standard axioms (countable subadditivity is formalized for families with summable $M$-values, and the companion expanded paper~\cite{Goel2026exp} and open Conjecture~6.1 and Open Problem~6.2 lie outside this formalization).}
 \setcounter{footnote}{2}
 
 \noindent\textbf{MSC 2020:} 52A55, 52C17, 52A40.\\
@@ -1026,7 +1036,7 @@ Theorem~\ref{thm:s2s3} resolves Bezdek's (2013) spherical cap covering problem o
 Three natural questions remain open. First, Bezdek's (2013) cap-covering inequality $\sum_{i=1}^m r(K_i \cap B(o,a)) \ge a$ for $0 < a < \pi/2$ remains open in every finite dimension $d \ge 4$ and in infinite-dimensional real Hilbert spheres $\mathbb{S}(\Hilb)$; by the dimensional-descent remark in Section~\ref{sec:s2s3}, settling it in infinitely many finite dimensions would settle every finite dimension. Second, for strictly subhemispherical caps $0 < a < \pi/2$ on $\Sn{2}$ and $\Sn{3}$, it remains to characterize all finite coverings achieving equality $\sum_{i=1}^m r(K_i \cap B(o,a)) = a$, and in particular which proper subbodies $K \subset B(o,a) \subset \Sn{3}$ attain $r(K) = M(K)$ in Theorem~\ref{thm:s3-ball}. Third, the normalized dimension-free ratio $B(a)/a$ from \eqref{eq:dim-free} reaches $4/(3\pi) \approx 0.4244$ at $a = \pi/2$, whereas Theorem~\ref{thm:hilbert-steinhagen}(b) gives the sharp constant $1$ on $[\pi/2, \pi]$ in every real Hilbert sphere; finding a continuous dimension-free lower bound approaching $1$ at both $a \to 0^+$ and $a \to \pi/2^-$ remains open.
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 {\small
 \begin{thebibliography}{99}
