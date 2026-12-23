@@ -9,10 +9,11 @@
   - Hexagon Math: https://hexagonmath.org/2612.00530
   - Zenodo (v4): https://doi.org/10.5281/zenodo.25550738 · Zenodo (all versions): https://doi.org/10.5281/zenodo.24866581
   - Public LaTeX source: `tex/short/bezdek_cap_covering_focused_v4.tex`
-- **Expanded edition (`v2.01`, 39 pages, outside the Lean formalization):** `bezdek_cap_covering_expanded_v2.01_be3d934f.pdf`
+- **Expanded edition (`v3`, 39 pages):** `bezdek_cap_covering_expanded_v3.pdf`
+  - Permanent record: https://mathpreprints.org/GFMCP.HVNTZ
   - Hexagon Math: https://hexagonmath.org/2612.00531
-  - Zenodo (all versions): https://doi.org/10.5281/zenodo.24866573
-  - Clean self-contained LaTeX source: `tex/expanded/bezdek_cap_covering_expanded_v2.01.tex`
+  - Zenodo (v3): https://doi.org/10.5281/zenodo.25570487 · Zenodo (all versions): https://doi.org/10.5281/zenodo.24866573
+  - Clean self-contained LaTeX source: `tex/expanded/bezdek_cap_covering_expanded_v3.tex`
 
 ## Summary
 
@@ -25,7 +26,7 @@ Following Bezdek and Schneider's (2010) theorem for hemispheres and larger spher
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/tree/v2.00/lean (checked with `lake comparator` using `nanoda` 0.4.32; registered on Palomar at https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000044&version=1 ). All 28 checked statements (Theorems 1.1–1.4, Proposition 2.1, Lemmas 3.1 and 4.1, Remark 3.2, Proposition 4.2, the in-text spherical cap, contact-weight, and Hilbert-space identities, and the cited Borell–Brascamp–Lieb and Bezdek–Schneider inequalities used here) are proved unconditionally using only Lean's three standard axioms (countable subadditivity is formalized for families with summable M-values, and the companion expanded paper and open Conjecture 6.1 and Open Problem 6.2 lie outside this formalization).
+Lean 4 source: https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/tree/v2.00/lean (checked with `lake comparator` using `nanoda` 0.4.32; registered on Palomar at https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000044&version=1 ). All 28 checked statements (Part I results comprising Theorems 1.1–1.4, Proposition 2.1, Lemmas 3.1 and 4.1, Remark 3.2, Proposition 4.2, the in-text spherical cap, contact-weight, and Hilbert-space identities, and the cited Borell–Brascamp–Lieb and Bezdek–Schneider inequalities used in Part I, with countable subadditivity formalized for families with summable M-values) are proved unconditionally using only Lean's three standard axioms. All results of Parts II and III (higher-dimensional covariance covering theorems and rank-four projected polar volume bounds beyond Part I) and open Conjecture 6.1 and Open Problem 6.2 are not formalized as stated.
 
 ## License
 
