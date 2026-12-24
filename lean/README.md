@@ -1,3 +1,18 @@
+<!-- LIVE-LINKS-START -->
+**Checked by three separate proof checkers: Lean 4, nanoda and con-ron. Statements compared with Comparator. Registered on Palomar: [PALOMAR-2026-12-06-000044](https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000044&version=1).**
+
+All main theorems of the paper are proved using only Lean's three standard axioms, with no external results assumed.
+
+| Check | What it tells the reader | Result |
+|---|---|---|
+| Lean 4 | every step of the proofs is correct | passed |
+| nanoda and con-ron | two other proof checkers, written independently, agree with Lean | passed |
+| Comparator | the theorems that are proved are exactly the ones we state | passed |
+| Palomar | a public registry of Lean proofs, which ran these checks again | registered December 6, 2026 |
+
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_bezdek-2013-spherical-cap-covering/
+<!-- LIVE-LINKS-END -->
+
 # Bezdek's (2013) Spherical Cap Covering Inequality Holds on the 2- and 3-Sphere
 
 The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering). Registered on the Palomar Registry at [PALOMAR-2026-12-06-000044 (v1)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000044&version=1).
