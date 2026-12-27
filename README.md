@@ -2,13 +2,13 @@
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
 
-## Paper (v4)
+## Paper (v5)
 
-- **Focused article (v4, 19 pages):** `bezdek_cap_covering_focused_v4.pdf`
+- **Focused article (v5, 16 pages):** `bezdek_cap_covering_focused_v5.pdf`
   - Permanent record: https://mathpreprints.org/SPAKV.BXXWI
   - Hexagon Math: https://hexagonmath.org/2612.00530
-  - Zenodo (v4): https://doi.org/10.5281/zenodo.25550738 · Zenodo (all versions): https://doi.org/10.5281/zenodo.24866581
-  - Public LaTeX source: `tex/short/bezdek_cap_covering_focused_v4.tex`
+  - Zenodo (v5): https://doi.org/10.5281/zenodo.25678764 · Zenodo (all versions): https://doi.org/10.5281/zenodo.24866581
+  - Public LaTeX source: `tex/short/bezdek_cap_covering_focused_v5.tex`
 - **Expanded edition (`v3`, 39 pages):** `bezdek_cap_covering_expanded_v3.pdf`
   - Permanent record: https://mathpreprints.org/GFMCP.HVNTZ
   - Hexagon Math: https://hexagonmath.org/2612.00531
@@ -38,9 +38,9 @@ Lean 4 source: https://github.com/david44hello/paper_bezdek-2013-spherical-cap-c
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v3`** — [`timestamps/v3/TIMESTAMP_PROOF.md`](timestamps/v3/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v3/SHA256SUMS.txt`](timestamps/v3/SHA256SUMS.txt) (51 files: PDF, source archive, lean/, comparator/) | RFC 3161 (DigiCert): `2026-12-20 15:48:26 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #980949** (`2026-12-20 16:01:03 UTC`)
-- **`v4`** — [`timestamps/v4/TIMESTAMP_PROOF.md`](timestamps/v4/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v4/SHA256SUMS.txt`](timestamps/v4/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-23 03:42:33 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981270** (`2026-12-23 03:56:44 UTC`)
-- **`expanded-v3`** — [`timestamps/expanded-v3/TIMESTAMP_PROOF.md`](timestamps/expanded-v3/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/expanded-v3/SHA256SUMS.txt`](timestamps/expanded-v3/SHA256SUMS.txt) (2 files: PDF, source archive) | RFC 3161 (DigiCert): `2026-12-23 15:04:59 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981319** (`2026-12-23 15:19:56 UTC`)
+- **`v3`** — [`timestamps/v3/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/blob/main/timestamps/v3/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v3/SHA256SUMS.txt`](https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/blob/main/timestamps/v3/SHA256SUMS.txt) (51 files: PDF, source archive, lean/, comparator/) | RFC 3161 (DigiCert): `2026-12-20 15:48:26 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #980949** (`2026-12-20 16:01:03 UTC`)
+- **`v4`** — [`timestamps/v4/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/blob/main/timestamps/v4/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v4/SHA256SUMS.txt`](https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/blob/main/timestamps/v4/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-23 03:42:33 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981270** (`2026-12-23 03:56:44 UTC`)
+- **`expanded-v3`** — [`timestamps/expanded-v3/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/blob/main/timestamps/expanded-v3/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/expanded-v3/SHA256SUMS.txt`](https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/blob/main/timestamps/expanded-v3/SHA256SUMS.txt) (2 files: PDF, source archive) | RFC 3161 (DigiCert): `2026-12-23 15:04:59 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981319** (`2026-12-23 15:19:56 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 

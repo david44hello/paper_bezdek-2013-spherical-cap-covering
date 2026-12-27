@@ -1,0 +1,1108 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+% Figure colors
+\definecolor{houseGreenProved}{HTML}{15803D}
+\definecolor{houseGreenProvedFill}{HTML}{86EFAC}
+\definecolor{houseGreenPrior}{HTML}{059669}
+\definecolor{houseGreenPriorFill}{HTML}{D1FAE5}
+\definecolor{houseGrayOpen}{HTML}{CBD5E1}
+\definecolor{houseGrayEdge}{HTML}{64748B}
+\definecolor{houseBlueAccent}{HTML}{1D4ED8}
+\definecolor{houseBlueFill}{HTML}{BFDBFE}
+\definecolor{houseAmberAccent}{HTML}{D97706}
+\definecolor{houseAmberFill}{HTML}{FDE68A}
+\definecolor{houseRedExcluded}{HTML}{DC2626}
+\definecolor{houseInk}{HTML}{111827}
+\definecolor{houseInkMuted}{HTML}{4B5563}
+
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
+
+% Float placement so Figure 1 sits on Page 2 and Figure 2 tops Page 3 right above Theorem 1.1
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.65}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+\hypersetup{
+  pdftitle={Bezdek's (2013) Spherical Cap Covering Inequality Holds on the 2- and 3-Sphere},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Open Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sd}{\mathbb{S}^d}
+\newcommand{\Sn}[1]{\mathbb{S}^{#1}}
+\newcommand{\Hilb}{\mathcal{H}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Area}{\operatorname{Area}}
+
+\title[Spherical Cap Covering on $\Sn{2}$ and $\Sn{3}$]{Bezdek's (2013) Spherical Cap Covering Inequality Holds on the 2- and 3-Sphere}
+\author{Dave Goel}
+\subjclass[2020]{Primary 52A55, 52C17; Secondary 52A40}
+\keywords{spherical cap covering, inradius, spherically convex body, Tarski's plank problem, Borell--Brascamp--Lieb inequality, Hilbert sphere}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\suppressfloats[t]
+\suppressfloats[b]
+
+\begin{center}
+\vspace{-1.15\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.24866582}{December 5, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/SPAKV.BXXWI}{mathpreprints.org/SPAKV.BXXWI}
+\end{center}
+\vspace{0.35\baselineskip}
+
+\begin{abstract}
+Suppose a spherical cap $B(o,a) \subset \Sd$ of radius $0 < a < \pi/2$ ($d \ge 2$) is covered by finitely many closed spherically convex bodies $K_1,\dots,K_m$. Akopyan--Karasev (2012) and Bezdek (2013) asked whether $\sum r(K_i) \ge a$, as Bezdek and Schneider (2010) proved for $\pi/2 \le a \le \pi$. We prove this on $\Sn{2}$ and $\Sn{3}$ (equivalently, for the clipped pieces $K_i \cap B(o,a)$). On $\Sn{3}$ we construct an explicit inscribed ball whose radius combines volume and boundary area on $\partial B(o,a)$; lifting the cover into $\Sn{3}$ gives $\Sn{2}$. We also extend the large-cap theorem ($\pi/2 \le a \le \pi$) to every real Hilbert sphere ($\dim \Hilb \ge 2$) and prove a dimension-free bound for $0 < a \le \pi/2$. Paired with Bezdek and Schneider's volume estimate in $d = 4, 5$, it beats Steinhagen's ratio by more than $1/100$ for all finite $d \ge 4$. A related projection inequality holds for all $d \ge 3$, with an extra term vanishing at $d = 3$.\footnotemark[2]
+\end{abstract}
+
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/SPAKV.BXXWI}{mathpreprints.org/SPAKV.BXXWI} and \href{https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-05, 16:34 UTC} --- v1.01: \href{https://doi.org/10.5281/zenodo.24866582}{doi:10.5281/zenodo.24866582} (latest \href{https://doi.org/10.5281/zenodo.24866581}{24866581}) $\cdot$ \href{https://hexagonmath.org/2612.00530}{Hexagon 2612.00530}
+\item \textbf{2026-12-06, 13:58 UTC} --- v2.00: \href{https://doi.org/10.5281/zenodo.24891160}{doi:10.5281/zenodo.24891160} $\cdot$ \href{https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/tree/v2.00}{GitHub v2.00}
+\item \textbf{2026-12-07, 20:07 UTC} --- v2.01: \href{https://doi.org/10.5281/zenodo.24951069}{doi:10.5281/zenodo.24951069} $\cdot$ \href{https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/tree/v2.01}{GitHub v2.01}
+\item \textbf{2026-12-20, 15:48 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25455354}{doi:10.5281/zenodo.25455354} $\cdot$ \href{https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/tree/v3}{GitHub v3}
+\item \textbf{2026-12-23, 03:42 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25550738}{doi:10.5281/zenodo.25550738} $\cdot$ \href{https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/tree/v4}{GitHub v4}
+\item \textbf{2026-12-27, 08:10 UTC} --- v5: \href{https://doi.org/10.5281/zenodo.25678764}{doi:10.5281/zenodo.25678764} $\cdot$ \href{https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/tree/v5}{GitHub v5}
+\end{itemize}
+Expanded version, with further higher-dimensional analytic results~\cite{Goel2026exp}: \url{https://hexagonmath.org/2612.00531}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean~4 source: \url{https://github.com/david44hello/paper_bezdek-2013-spherical-cap-covering/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+% Figures 1 and 2 (placed consecutively on Pages 2 and 3)
+\begin{figure}[p]
+\centering
+\resizebox{0.93\textwidth}{!}{\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    prior/.style={fill=houseGreenPriorFill, draw=houseGreenPrior, line width=0.85pt},
+    newres/.style={fill=houseGreenProvedFill, draw=houseGreenProved, line width=1.15pt, postaction={pattern=north east lines, pattern color=houseGreenProved!55}},
+    open/.style={fill=houseGrayOpen, draw=houseGrayEdge, dashed, line width=0.75pt}
+]
+
+% ---- Panel (a): Previous results ----
+\begin{scope}[yshift=8.15cm]
+  \node[anchor=west, font=\bfseries\normalsize, text=houseInk] at (0, 6.32) {(a) Previous results \normalfont\footnotesize (Kadets 2005; Bezdek--Schneider 2010; open for $0 < a < \pi/2$)};
+
+  \filldraw[open] (0.52, 0.2) rectangle (6.75, 4.1);
+  \foreach \y in {1.15, 2.15, 3.15} {
+    \draw[houseGrayEdge!45, densely dotted, line width=0.5pt] (0.52, \y) -- (6.75, \y);
+  }
+  \filldraw[open] (0.52, 4.5) rectangle (13.0, 5.35);
+
+  \filldraw[prior] (6.75, 0.2) rectangle (13.0, 4.1);
+  \foreach \y in {1.15, 2.15, 3.15} {
+    \draw[houseGreenPrior!40, densely dotted, line width=0.5pt] (6.75, \y) -- (13.0, \y);
+  }
+
+  \filldraw[prior, line width=0.9pt] (0.0, 0.2) rectangle (0.52, 4.1);
+  \filldraw[prior, line width=0.9pt] (0.0, 4.5) rectangle (0.52, 5.35);
+
+  \draw[houseInk!80, densely dashed, line width=0.9pt] (6.75, 0.0) -- (6.75, 5.50);
+  \filldraw[fill=white, draw=houseGrayEdge, line width=1.2pt] (6.75, 4.925) circle (3.5pt);
+  \node[anchor=south, font=\scriptsize, text=houseInkMuted, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.2pt]
+    at (6.75, 5.44) {open at $a=\pi/2$};
+
+  \node[anchor=east, font=\small\bfseries, text=houseInk] at (-0.18, 0.675) {$\mathbb{S}^2$ ($d=2$)};
+  \node[anchor=east, font=\small\bfseries, text=houseInk] at (-0.18, 1.65) {$\mathbb{S}^3$ ($d=3$)};
+  \node[anchor=east, font=\small\bfseries, text=houseInk] at (-0.18, 2.65) {$\mathbb{S}^4$ ($d=4$)};
+  \node[anchor=east, font=\small\bfseries, text=houseInk] at (-0.18, 3.625) {$\mathbb{S}^d$ ($d \ge 5$)};
+  \node[anchor=east, font=\small\bfseries, text=houseInk] at (-0.18, 4.925) {$\mathbb{S}(\mathcal{H})$ ($\infty$)};
+  \node[font=\footnotesize, text=houseInkMuted] at (-0.85, 4.30) {$\vdots$};
+  \draw[houseGrayEdge!60, dotted, line width=0.8pt] (0.0, 4.30) -- (13.0, 4.30);
+
+  \node[font=\footnotesize\bfseries, scale=0.88, text=houseInkMuted, align=center, fill=white, fill opacity=0.94, text opacity=1, inner sep=2.5pt, rounded corners=1.5pt]
+    at (3.635, 2.15)
+    {Open for all $d \ge 2$, $0 < a < \pi/2$\\[2pt]
+     \normalfont\scriptsize (Akopyan--Karasev 2012; Bezdek 2013, Prob.\ 7.3.5)};
+  \node[font=\footnotesize\bfseries, text=houseGreenProved!75!black, align=center, fill=houseGreenPriorFill, inner sep=3pt, rounded corners=1.5pt]
+    at (9.875, 2.15)
+    {Proved: $\sum r(K_i) \ge a$\\[2pt]
+     \normalfont\scriptsize (Bezdek--Schneider 2010, finite $d \ge 2$)};
+  \node[font=\footnotesize, text=houseInkMuted] at (3.55, 4.925) {Open ($a < \pi/2$)};
+  \node[font=\footnotesize, scale=0.85, text=houseInkMuted] at (10.15, 4.925) {Not treated (no Lebesgue measure, $a \ge \pi/2$)};
+
+  \node[rotate=90, font=\tiny\bfseries, scale=0.82, text=houseGreenProved!75!black] at (0.26, 2.15) {Euclidean $a\!\to\!0^+$ (Kadets 2005)};
+
+  \draw[houseInk, line width=0.7pt] (0.0, 0.05) -- (13.0, 0.05);
+  \foreach \x/\lbl in {0.0/{$0^+$}, 3.625/{$\pi/4$}, 6.75/{$\pi/2$ (hemisphere)}, 9.875/{$3\pi/4$}, 13.0/{$\pi$ (full sphere)}} {
+    \draw[houseInk] (\x, 0.05) -- (\x, -0.08);
+    \node[anchor=north, font=\scriptsize, text=houseInk] at (\x, -0.10) {\lbl};
+  }
+\end{scope}
+
+% Transition arrow
+\draw[->, line width=1.6pt, houseGreenProved] (6.75, 7.42) -- (6.75, 6.72);
+\node[anchor=west, font=\footnotesize\bfseries, text=houseGreenProved] at (6.98, 7.07) {This paper (Theorems 1.1--1.3)};
+
+% ---- Panel (b): After this paper ----
+\begin{scope}[yshift=0.0cm]
+  \node[anchor=west, font=\bfseries\normalsize, text=houseInk] at (0, 6.32) {(b) After this paper \normalfont\footnotesize (Sharp $\mathbb{S}^2,\mathbb{S}^3$, Hilbert sphere, and dimension-free bound)};
+
+  \filldraw[open] (0.52, 2.2) rectangle (6.75, 4.1);
+  \draw[houseGrayEdge!45, densely dotted, line width=0.5pt] (0.52, 3.15) -- (6.75, 3.15);
+  \filldraw[open] (0.52, 4.5) rectangle (6.75, 5.35);
+
+  \filldraw[prior] (6.75, 0.2) rectangle (13.0, 4.1);
+  \foreach \y in {1.15, 2.15, 3.15} {
+    \draw[houseGreenPrior!40, densely dotted, line width=0.5pt] (6.75, \y) -- (13.0, \y);
+  }
+  \filldraw[prior, line width=0.9pt] (0.0, 0.2) rectangle (0.52, 4.1);
+  \filldraw[prior, line width=0.9pt] (0.0, 4.5) rectangle (0.52, 5.35);
+
+  \filldraw[newres] (0.52, 0.20) rectangle (6.75, 1.12);
+  \filldraw[newres] (0.52, 1.20) rectangle (6.75, 2.12);
+  \filldraw[newres] (6.75, 4.50) rectangle (13.0, 5.35);
+
+  \draw[houseInk!80, densely dashed, line width=0.9pt] (6.75, 0.0) -- (6.75, 5.50);
+  \filldraw[fill=houseGreenProved, draw=houseInk, line width=1.0pt] (6.75, 4.925) circle (4.0pt);
+  \node[anchor=south, font=\scriptsize\bfseries, text=houseGreenProved!80!black, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.2pt]
+    at (6.75, 5.44) {proved (clipped) at $a=\pi/2$};
+
+  \node[anchor=east, font=\small\bfseries, text=houseInk] at (-0.18, 0.66) {$\mathbb{S}^2$ ($d=2$)};
+  \node[anchor=east, font=\small\bfseries, text=houseInk] at (-0.18, 1.66) {$\mathbb{S}^3$ ($d=3$)};
+  \node[anchor=east, font=\small\bfseries, text=houseInk] at (-0.18, 2.65) {$\mathbb{S}^4$ ($d=4$)};
+  \node[anchor=east, font=\small\bfseries, text=houseInk] at (-0.18, 3.625) {$\mathbb{S}^d$ ($d \ge 5$)};
+  \node[anchor=east, font=\small\bfseries, text=houseInk] at (-0.18, 4.925) {$\mathbb{S}(\mathcal{H})$ ($\infty$)};
+  \node[font=\footnotesize, text=houseInkMuted] at (-0.85, 4.30) {$\vdots$};
+  \draw[houseGrayEdge!60, dotted, line width=0.8pt] (0.0, 4.30) -- (13.0, 4.30);
+
+  \node[font=\scriptsize\bfseries, scale=0.90, text=houseInk, fill=white, fill opacity=0.94, text opacity=1, inner sep=2.0pt, rounded corners=1.5pt]
+    at (3.635, 0.66) {Sharp: $\sum r_i \ge a$ (cylinder lift, Thm.~1.1)};
+  \node[font=\scriptsize\bfseries, scale=0.77, text=houseInk, fill=white, fill opacity=0.94, text opacity=1, inner sep=1.4pt, rounded corners=1.5pt]
+    at (3.635, 1.66) {Sharp: $B(q,M(K))\subseteq K$, $\sum r_i \ge a$ (Thms.~1.1--1.2)};
+
+  \node[font=\footnotesize\bfseries, scale=0.90, text=houseInkMuted, align=center, fill=white, fill opacity=0.95, text opacity=1, inner sep=2.2pt, rounded corners=1.5pt]
+    at (3.635, 3.15)
+    {Open (first open dim.\ $\mathbb{S}^4$)\\[2pt]
+     \normalfont\scriptsize Lower bound $> 1/c_d + 0.01$ (Thm.~1.3(c))};
+
+  \node[font=\footnotesize\bfseries, text=houseGreenProved!75!black, align=center, fill=houseGreenPriorFill, inner sep=3pt, rounded corners=1.5pt]
+    at (9.875, 2.15)
+    {Proved: $\sum r(K_i) \ge a$\\[2pt]
+     \normalfont\scriptsize (Bezdek--Schneider 2010, finite $d \ge 2$)};
+
+  \node[font=\scriptsize\bfseries, scale=0.85, text=houseInk, fill=white, fill opacity=0.94, text opacity=1, inner sep=2.0pt, rounded corners=1.5pt]
+    at (10.00, 4.925) {Proved: $\sum r(K_i) \ge a$ (Thm.~1.3(b))};
+  \node[font=\scriptsize, scale=0.90, text=houseInkMuted, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.5pt, rounded corners=1.5pt]
+    at (3.55, 4.925) {Open (lower bound $B(a)$, Thm.~1.3(a))};
+
+  \node[rotate=90, font=\tiny\bfseries, scale=0.82, text=houseGreenProved!75!black] at (0.26, 2.15) {Euclidean $a\!\to\!0^+$ (Kadets 2005)};
+
+  \draw[houseInk, line width=0.7pt] (0.0, 0.05) -- (13.0, 0.05);
+  \foreach \x/\lbl in {0.0/{$0^+$}, 3.625/{$\pi/4$}, 6.75/{$\pi/2$ (hemisphere)}, 9.875/{$3\pi/4$}, 13.0/{$\pi$ (full sphere)}} {
+    \draw[houseInk] (\x, 0.05) -- (\x, -0.08);
+    \node[anchor=north, font=\scriptsize, text=houseInk] at (\x, -0.10) {\lbl};
+  }
+  \node[anchor=north, font=\small\bfseries, text=houseInk] at (6.5, -0.60) {Spherical cap angular radius $a$};
+\end{scope}
+
+% Legend
+\begin{scope}[yshift=-1.80cm]
+  \filldraw[prior] (0.0, 0.0) rectangle (0.58, 0.34);
+  \node[anchor=west, font=\scriptsize, text=houseInk] at (0.72, 0.17) {Previously proved};
+
+  \filldraw[newres] (4.85, 0.0) rectangle (5.43, 0.34);
+  \node[anchor=west, font=\scriptsize\bfseries, text=houseInk] at (5.57, 0.17) {Proved in this paper};
+
+  \filldraw[open] (10.35, 0.0) rectangle (10.93, 0.34);
+  \node[anchor=west, font=\scriptsize, text=houseInk] at (11.07, 0.17) {Open};
+\end{scope}
+
+\end{tikzpicture}}
+\caption{Status of the spherical cap covering problem by intrinsic dimension $d$ (plus real Hilbert spheres $\mathbb{S}(\Hilb)$) and cap radius $a \in (0,\pi]$. Panel~(a) shows the prior results of Kadets \cite{Kadets2005} (with \cite{ABezdek2007} for $d=2$) and Bezdek--Schneider \cite{BezdekSchneider2010}. Panel~(b) adds Theorems~\ref{thm:s2s3}--\ref{thm:hilbert-steinhagen}: sharp bounds on $\Sn{2}$ and $\Sn{3}$, the Hilbert-sphere extension for $a \ge \pi/2$, and the lower bounds for $d \ge 4$ and $\mathbb{S}(\Hilb)$.}
+\label{fig:before-after}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\resizebox{0.92\textwidth}{!}{\begin{tikzpicture}
+\begin{axis}[
+    width=13.2cm,
+    height=7.6cm,
+    xmin=0, xmax=1.63,
+    ymin=0.18, ymax=1.44,
+    xlabel={Cap angular radius $a$ (radians)},
+    ylabel={Guaranteed ratio $\textstyle\sum r_i / a$},
+    xtick={0, 0.3927, 0.7854, 1.0996, 1.2566, 1.5708},
+    xticklabels={$0$, $\frac{\pi}{8}$, $\frac{\pi}{4}$, $\frac{7\pi}{20}$, $\frac{2\pi}{5}$, $\frac{\pi}{2}$},
+    ytick={0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 1.00},
+    grid=major,
+    grid style={gray!22, line width=0.45pt},
+    legend style={at={(0.50,0.985)}, anchor=north, font=\scriptsize, fill=white, fill opacity=0.96, draw=houseGrayEdge!70, cells={anchor=west}},
+    tick label style={font=\scriptsize, text=houseInk},
+    label style={font=\small\bfseries, text=houseInk},
+    clip=true
+]
+
+\addplot[ultra thick, houseGreenProved, forget plot] coordinates {(0,1) (0.02, 0.98033)};
+\addplot[domain=0.02:1.5708, samples=160, ultra thick, houseGreenProved]
+  {2*sin(deg(x/2)) / (x * (2*sin(deg(x/2)) + cos(deg(x/2))))};
+\addlegendentry{This paper: $B(a)/a = \frac{2}{a(2+\cot(a/2))}$ (all $d \ge 2$ and $\mathbb{S}(\mathcal{H})$)}
+
+\addplot[domain=0.44:1.5708, samples=140, very thick, dashed, houseBlueAccent]
+  {(pi / x) * (2 - 3*cos(deg(x)) + (cos(deg(x)))^3) / 4};
+\addlegendentry{Previous volume ratio $R_4(a)$ on $\mathbb{S}^4$ (Bezdek--Schneider)}
+
+\addplot[domain=0.68:1.5708, samples=120, very thick, dashdotted, houseAmberAccent]
+  {(8 / (3 * x)) * (3*x/8 - sin(deg(2*x))/4 + sin(deg(4*x))/32)};
+\addlegendentry{Previous volume ratio $R_5(a)$ on $\mathbb{S}^5$ (Bezdek--Schneider)}
+
+\addplot[domain=0:1.5708, samples=2, houseGrayEdge, dotted, line width=1.05pt] {0.489898};
+\addlegendentry{Previous Steinhagen lower bounds: $1/c_4$, $1/c_5$, and $1/\sqrt{6} \ge 1/c_d$ ($d \ge 6$)}
+\addplot[domain=0:1.5708, samples=2, houseGrayEdge, dotted, line width=1.05pt, forget plot] {0.447214};
+\addplot[domain=0:1.5708, samples=2, houseGrayEdge, dotted, line width=1.05pt, forget plot] {0.408248};
+
+\node[anchor=south west, font=\scriptsize, text=houseInkMuted] at (axis cs:0.03, 0.500) {$1/c_4 = \sqrt{6}/5 \approx 0.490$};
+\node[anchor=west, font=\scriptsize, text=houseInkMuted, fill=white, fill opacity=0.94, text opacity=1, inner sep=1.0pt] at (axis cs:0.03, 0.466) {$1/c_5 = 1/\sqrt{5} \approx 0.447$};
+\node[anchor=north west, font=\scriptsize, text=houseInkMuted] at (axis cs:0.03, 0.398) {$1/\sqrt{6} \approx 0.408 \ge 1/c_d$ ($d \ge 6$)};
+
+\addplot[only marks, mark=*, mark size=2.9pt, draw=houseInk, fill=houseBlueAccent, forget plot] coordinates {(1.09956, 0.50082)};
+\addplot[only marks, mark=square*, mark size=2.7pt, draw=houseInk, fill=houseAmberAccent, forget plot] coordinates {(1.25664, 0.47138)};
+\addplot[only marks, mark=diamond*, mark size=3.2pt, draw=houseInk, fill=houseGreenProved, forget plot] coordinates {(1.5708, 0.42441)};
+
+\node[anchor=south east, font=\scriptsize, text=houseBlueAccent, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.5pt]
+  (c4) at (axis cs:1.06, 0.76) {$d=4$ split ($a_0 = 7\pi/20$): $> 1/2$};
+\draw[->, >=Latex, houseBlueAccent, line width=0.75pt] (c4.south east) -- (axis cs:1.095, 0.518);
+
+\node[anchor=north, align=center, font=\scriptsize, text=houseAmberAccent!65!black, fill=white, fill opacity=0.96, text opacity=1, inner sep=1.5pt]
+  (c5) at (axis cs:1.25, 0.388) {$d=5$ split ($a_1 = 2\pi/5$): $> 0.46$};
+\draw[->, >=Latex, houseAmberAccent!65!black, line width=0.75pt] (c5.north) -- (axis cs:1.256, 0.460);
+
+\node[anchor=east, font=\scriptsize\bfseries, text=houseGreenProved, fill=white, fill opacity=0.96, text opacity=1, inner sep=1.5pt]
+  (c6) at (axis cs:1.58, 0.232) {$d \ge 6$: $B(\pi/2)/(\pi/2) = 4/(3\pi) \approx 0.424$};
+\draw[->, >=Latex, houseGreenProved, line width=0.8pt] (c6.north east) -- (axis cs:1.568, 0.412);
+
+\end{axis}
+\end{tikzpicture}}
+\caption{Lower bounds on $\sum r_i / a$ for $0 < a \le \pi/2$ in dimensions $d \ge 4$ and on $\mathbb{S}(\Hilb)$. Here $B(a)$ is defined in Theorem~\ref{thm:hilbert-steinhagen}(a), $c_d$ before Theorem~\ref{thm:hilbert-steinhagen}, and $R_d$ in Section~\ref{sec:hilbert}. The curve $B(a)/a$ stays above $1/c_d + 0.01$ for all $d \ge 6$; in $d = 4, 5$, pairing it with $R_d(a)$ exceeds $1/c_d + 0.01$ on $(0,\pi/2]$ (Theorem~\ref{thm:hilbert-steinhagen}(c)).}
+\label{fig:lower-bounds}
+\end{figure}
+
+\subsection{Background and notation}
+
+Tarski's plank problem (1932) asks whether strips (planks) covering a convex body in Euclidean space must have total width at least the minimal width of the body. Bang \cite{Bang1950,Bang1951} solved this for every convex body, and Ball \cite{Ball1991} proved the affine plank theorem for symmetric Banach-space balls (see \cite{Bezdek2010,BrassMoserPach2005}). Later, Kadets \cite{Kadets2005} replaced planks by closed convex sets in a real Hilbert space $\Hilb$: if finitely many closed convex sets $C_1,\dots,C_m$ cover a ball $B$ of radius $R$, then
+\[
+\sum_{i=1}^m r(C_i) \;\ge\; \sum_{i=1}^m r(C_i \cap B) \;\ge\; R.
+\]
+In the Euclidean plane, A.~Bezdek \cite{ABezdek2007} gave an independent proof.
+
+Throughout, $\Sd$ sits in $\R^{d+1}$ ($d \ge 2$), so $d$ is its intrinsic dimension (whereas Bezdek and L\'angi \cite{BezdekLangi2024} write $\Sn{d-1} \subset \R^d$). A \emph{closed spherically convex set} in a closed hemisphere of $\Sd$ is the intersection of $\Sd$ with a closed convex cone in $\R^{d+1}$ lying in the corresponding closed half-space; we allow sets with empty interior, which lie in a proper great subsphere. For $q \in \Sd$ and $r \in [0,\pi]$, we set $B_{\Sd}(q,r) := \{X \in \Sd : X \cdot q \ge \cos r\}$, shortened to $B(o,a)$ when the dimension is clear. The \emph{spherical inradius} $r(K)$ is the supremum of radii $r \ge 0$ for which $K$ contains some cap $B_{\Sd}(q,r)$, with $r(\emptyset) := 0$.
+
+Akopyan and Karasev \cite[Problem~6.2]{AkopyanKarasev2012} (attributing it to Bezdek and Schneider \cite{BezdekSchneider2010}) and K.~Bezdek \cite[Problem~7.3.5]{Bezdek2013} posed the subhemispherical covering problem, reiterated in \cite[Conjecture~5]{JiangPolyanskii2017}, \cite[Conjecture~7]{Polyanskii2021}, and \cite[Problem~3, p.~10]{BezdekLangi2024}:
+
+\begin{quote}
+\emph{If a spherical cap $B(o,a) \subset \Sd$ of angular radius $0 < a < \pi/2$ ($d \ge 2$) is covered by finitely many closed spherically convex bodies $K_1,\dots,K_m$, must $\sum_{i=1}^m r(K_i) \ge a$?}
+\end{quote}
+
+For $a < \pi/2$, this had been open in every dimension $d \ge 2$, even on $\Sn{2}$. When $a \ge \pi/2$ and $d \ge 2$ is finite, K.~Bezdek and Schneider \cite{BezdekSchneider2010} proved $\sum_{i=1}^m r(K_i) \ge a$, and at $a = \pi/2$ also $\sum_{i=1}^m r(K_i \cap B(o,\pi/2)) \ge \pi/2$ (see \cite[Section~6]{AkopyanKarasev2012}). They deduce this from the sharp bound $\Vol_d(K) \le (\Vol_d(\Sd)/\pi)\, r(K)$, with equality for lunes. For $a < \pi/2$, however, $\Vol_d(B(o,a))/\Vol_d(\Sd) < a/\pi$, so volume alone cannot give $\sum r_i \ge a$, and on an infinite-dimensional Hilbert sphere spherical volume does not exist. For spherical zones (strips around great subspheres), L.~Fejes T\'oth's zone conjecture \cite{FejesToth1973} was proved by Jiang and Polyanskii \cite{JiangPolyanskii2017} (see also \cite{GlazyrinKarasevPolyanskii2023,OrtegaMoreno2021,Polyanskii2021,Zhao2022}). Figures~\ref{fig:before-after} and \ref{fig:lower-bounds} compare our bounds with earlier work.
+
+\subsection{Main results}
+
+Our first theorem settles the problem on $\Sn{2}$ and $\Sn{3}$. Since $B(o,a)$ is spherically convex for $a \le \pi/2$, passing to $K_i \cap B(o,a)$ is equivalent.
+
+\begin{theorem}\label{thm:s2s3}
+Let $d \in \{2,3\}$ and $0 < a \le \pi/2$. If finitely many closed spherically convex sets $K_1,\dots,K_m$ cover $B(o,a) \subset \Sd$, then
+\[
+\sum_{i=1}^m r(K_i) \;\ge\; \sum_{i=1}^m r(K_i \cap B(o,a)) \;\ge\; a.
+\]
+Equality holds for $K_1 = B(o,a)$, and more generally whenever the pieces partition $B(o,a)$ into consecutive full slices bounded by great spheres through a common great $(d-2)$-sphere in $o^\perp \cap \Sd$ (which are lunes at $a = \pi/2$).
+\end{theorem}
+
+On $\Sn{3}$, $B(o,a)$ has volume $2\pi(a - \sin a \cos a)$, so $\Vol(B(o,a))/(2\pi)$ misses $a$ by $\sin a \cos a$. Since $\partial B(o,a)$ has area $4\pi \sin^2 a$, adding $\frac{\cot a}{4\pi}\Area(A)$ makes up the difference on the full cap. Given a closed spherically convex set $K \subseteq B(o,a) \subset \Sn{3}$ ($0 < a < \pi/2$), write $A := K \cap \partial B(o,a)$, let $dV$ be $3$-dimensional volume on $\Sn{3}$ and $dA$ be $2$-dimensional area on $\partial B(o,a)$, and define
+\begin{equation}\label{eq:M-and-Q}
+M(K) := \frac{\Vol(K)}{2\pi} + \frac{\cot a}{4\pi}\,\Area(A),
+\qquad
+Q(K) := 3\int_K X\,dV + \cot a \int_A X\,dA \in \R^4.
+\end{equation}
+When $a = \pi/2$, we set $M(K) := \Vol(K)/(2\pi)$ and $Q(K) := 3\int_K X\,dV$.
+
+\begin{theorem}\label{thm:s3-ball}
+Let $0 < a \le \pi/2$ and let $K \subseteq B(o,a) \subset \Sn{3}$ be closed and spherically convex with $M(K) > 0$. Then $\Vol(K) > 0$, $Q(K) \neq 0$, and with $q := Q(K)/|Q(K)| \in \Sn{3}$,
+\[
+B_{\Sn{3}}\bigl(q, M(K)\bigr) \;\subseteq\; K.
+\]
+In particular, $r(K) \ge M(K)$.
+\end{theorem}
+
+We also treat higher finite dimensions and real Hilbert spheres $\mathbb{S}(\Hilb)$ ($\dim \Hilb \ge 2$). By a closed spherically convex set in a closed hemisphere of $\mathbb{S}(\Hilb)$ we mean $C \cap \mathbb{S}(\Hilb)$ for a norm-closed convex cone $C \subseteq \{x \in \Hilb : x \cdot w \ge 0\}$ ($w \in \mathbb{S}(\Hilb)$). Steinhagen's theorem \cite{Steinhagen1922} states that any convex body in $\R^d$ of inradius $r$ lies in a plank of width at most $2 c_d r$, where
+\[
+c_d := \begin{cases}
+\sqrt{d}, & d \text{ odd},\\[2pt]
+(d+1)/\sqrt{d+2}, & d \text{ even}.
+\end{cases}
+\]
+Gnomonic projection from the incenter of $K_i \cap B(o,a)$ and Steinhagen's theorem put $K_i \cap B(o,a)$ inside a spherical zone of half-width at most $c_d r_i$; the spherical zone theorem \cite[Corollary~8]{JiangPolyanskii2017} then gives $\frac{1}{a}\sum r_i \ge 1/c_d$ for $0 < a \le \pi/2$.
+
+\begin{theorem}\label{thm:hilbert-steinhagen}
+Let $\Hilb$ be a real Hilbert space with $\dim \Hilb \ge 2$, let $o \in \mathbb{S}(\Hilb)$, and let finitely many closed spherically convex sets $K_1,\dots,K_m$ cover $B(o,a) \subset \mathbb{S}(\Hilb)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item \emph{Dimension-free bound ($0 < a \le \pi/2$):} With $r_i := r(K_i \cap B(o,a))$, $\frac{\tan(\pi/2)}{1+\tan(\pi/2)} := 1$, and $B(a) := \frac{2}{2 + \cot(a/2)}$,
+\begin{equation}\label{eq:dim-free}
+\sum_{i=1}^m r_i \;\ge\; \sum_{i=1}^m \frac{\tan r_i}{1 + \tan r_i} \;\ge\; B(a).
+\end{equation}
+\item \emph{Large caps on Hilbert spheres ($\pi/2 \le a \le \pi$):} We have $\sum_{i=1}^m r(K_i) \ge a$, and at $a = \pi/2$ also $\sum_{i=1}^m r(K_i \cap B(o,\pi/2)) \ge \pi/2$.
+\item \emph{Improvement over Steinhagen's bound ($d \ge 4$, $0 < a \le \pi/2$):} In every finite dimension $d \ge 4$ and for every $0 < a \le \pi/2$,
+\[
+\frac{1}{a}\sum_{i=1}^m r(K_i \cap B(o,a)) \;>\; \frac{1}{c_d} + \frac{1}{100}.
+\]
+\end{enumerate}
+\end{theorem}
+
+The integral estimate behind Theorem~\ref{thm:s3-ball} holds in every dimension $d \ge 3$, with one extra term disappearing at $d = 3$.
+
+\begin{theorem}\label{thm:higher-d}
+Let $d \ge 3$, $0 < a < \pi/2$, and let $K \subseteq B(o,a) \subset \Sd$ be closed and spherically convex with $\Vol_d(K) > 0$ and rim patch $A = K \cap \partial B(o,a)$. Let $q \in \Sd$ be the unit vector along $d\int_K X\,dV + \cot a \int_A X\,dA$. For every $2$-plane $E \subset \R^{d+1}$ containing $q$, with $s(X) := |\proj_E X|$,
+\begin{equation}\label{eq:higher-d-proj}
+\int_K \left((d-1) - d\,s - \frac{d-3}{1+s}\right) dV + \cot a \int_A (1 - s)\,dA \;\le\; 0.
+\end{equation}
+\end{theorem}
+
+This paper is self-contained; further higher-dimensional analytic estimates in dimensions $d \ge 4$ appear in the companion expanded preprint \cite{Goel2026exp}.
+
+\subsection{Overview of the proofs}
+
+Section~\ref{sec:s2s3} gives the geometric proof first, taking the $d = 3$ case of Theorem~\ref{thm:higher-d} (Corollary~\ref{lem:s3-proj}) on trust until Section~\ref{sec:higher-d}. For Theorem~\ref{thm:s3-ball}, fix a supporting hemisphere $H_w \supseteq K$ and project the weighted measure of $K$ onto $\operatorname{span}\{q,w\}$. A direct slice computation bounds its angular density on $B(o,a)$ by $1/2$, while Corollary~\ref{lem:s3-proj} bounds its total mass below by $M(K)$. A short rearrangement on $[0,\pi]$ then keeps $q$ at distance at least $M(K)$ from $\partial H_w$. Summing over a cover proves Theorem~\ref{thm:s2s3} on $\Sn{3}$; for $\Sn{2}$, we lift each piece into $\Sn{3}$ as a cone-cylinder and project the $\Sn{3}$-inball back.
+
+Sections~\ref{sec:bbl} and \ref{sec:higher-d} prove Theorem~\ref{thm:higher-d} independently of Section~\ref{sec:s2s3}. In Section~\ref{sec:bbl}, we deform the sphere radially inside a truncated cone over $K$ and apply the critical Borell--Brascamp--Lieb theorem \cite{Borell1975,BrascampLieb1976}; differentiating twice at $t = 0$ gives a weighted Poincar\'e inequality on $K$ with a boundary term on $\partial B(o,a)$ (Proposition~\ref{prop:bbl-trace}). In Section~\ref{sec:higher-d}, we apply it to coordinates orthogonal to $E$ after splitting $(1+s)^{-1}$ into two admissible weights, proving Theorem~\ref{thm:higher-d} for all $d \ge 3$ at once.
+
+Section~\ref{sec:hilbert} is self-contained and proves Theorem~\ref{thm:hilbert-steinhagen}. Following Bang and Kadets, we combine $o$ with one supporting tangent from each piece; unless \eqref{eq:dim-free} holds, a norm-maximizing choice lands in $B(o,a)$ outside every piece. A bipolar formula for the inradius extends \eqref{eq:dim-free} and Bezdek--Schneider's theorem from finite sections to any real Hilbert sphere, and Appendix~\ref{app:steinhagen-numerics} checks $d = 4, 5$ against Steinhagen's constant.
+
+% ==============================================================================
+% SECTION 2: GEOMETRY ON S^3 AND S^2 FIRST (PAYOFF BEFORE MACHINERY)
+% ==============================================================================
+\section{Inscribed ball on \texorpdfstring{$\Sn{3}$}{S3} and cap covering on \texorpdfstring{$\Sn{2}$}{S2} and \texorpdfstring{$\Sn{3}$}{S3}}\label{sec:s2s3}
+
+In this section we prove Theorems~\ref{thm:s3-ball} and \ref{thm:s2s3} from two elementary lemmas and Corollary~\ref{lem:s3-proj}, the $d = 3$ case of Theorem~\ref{thm:higher-d} (proved independently in Sections~\ref{sec:bbl}--\ref{sec:higher-d}). Figure~\ref{fig:geometry-lift} illustrates both arguments.
+
+\begin{figure}[t!]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[>=Latex, font=\small]
+
+% ---- Panel (a): Weighted-centroid inscribed ball on S^3 ----
+\begin{scope}[xshift=0cm]
+  \node[anchor=south, font=\bfseries\small, align=center, text=houseInk] at (0, 2.98)
+    {(a) Weighted-centroid inscribed ball\strut\\$B_{\mathbb{S}^3}(q, M(K)) \subseteq K$ on $\mathbb{S}^3$\strut};
+
+  \def\Rcap{2.60}
+  \fill[houseGrayOpen!55] (0,0) circle (\Rcap);
+  \draw[houseInk!75, thick] (0,0) circle (\Rcap);
+
+  \begin{scope}
+    \clip (0,0) circle (\Rcap);
+    \fill[houseBlueFill!42] (-0.55, -1.10) -- (-0.20, 2.90) -- (3.0, 2.90) -- (3.0, -1.25) -- cycle;
+    \draw[houseRedExcluded, very thick] (-0.62, -2.7) -- (-0.22, 2.75);
+    \draw[houseBlueAccent, thick] (-0.50, -1.10) -- (2.8, -1.26);
+  \end{scope}
+
+  \draw[houseAmberAccent, line width=2.8pt] (-28.1:\Rcap) arc (-28.1:95.1:\Rcap);
+
+  \coordinate (Q) at (0.94, 0.45);
+  \fill[houseGreenProvedFill!65, draw=houseGreenProved, very thick] (Q) circle (1.12);
+
+  \coordinate (F) at (-0.38, 0.54);
+  \draw[houseGreenProved, thick, <->] (F) -- (Q);
+  \node[anchor=south, font=\scriptsize\bfseries, text=houseGreenProved!80!black, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt]
+    at (0.28, 0.68) {$\alpha \ge M(K)$};
+
+  \draw[->, houseRedExcluded, very thick] (-0.47, -0.78) -- (0.20, -0.83);
+  \node[anchor=west, font=\scriptsize\bfseries, text=houseRedExcluded] at (0.24, -0.83) {$w$};
+
+  \fill[houseInk] (-0.06, -0.02) circle (1.8pt);
+  \node[anchor=north east, font=\scriptsize\bfseries, text=houseInk] at (-0.12, -0.06) {$o$};
+  \fill[houseGreenProved] (Q) circle (2.2pt);
+  \node[anchor=west, font=\scriptsize\bfseries, text=houseGreenProved!80!black] at (1.02, 0.45) {$q$};
+
+  \node[font=\footnotesize\bfseries, text=houseBlueAccent] at (1.84, 1.48) {$K$};
+  \node[font=\scriptsize\bfseries, text=houseGreenProved!80!black] at (0.92, -0.22) {$B(q, M(K))$};
+  \node[anchor=south west, font=\scriptsize\bfseries, text=houseAmberAccent!90!black] at (48:2.74) {$A = K \cap \partial B(o,a)$};
+  \node[anchor=east, font=\scriptsize\bfseries, text=houseRedExcluded] at (-0.44, 2.00) {$\partial H_w$};
+  \node[anchor=north east, font=\scriptsize, text=houseInkMuted] at (-132:2.72) {$B(o,a)$};
+
+  \draw[houseInkMuted, dashed, ->] (-0.06, -0.02) -- (152:\Rcap);
+  \node[anchor=south, font=\scriptsize, text=houseInkMuted] at (152:1.42) {$a$};
+\end{scope}
+
+% ---- Panel (b): Cone-cylinder lift S^2 -> S^3 ----
+\begin{scope}[xshift=7.9cm]
+  \node[anchor=south, font=\bfseries\small, align=center, text=houseInk] at (0, 2.98)
+    {(b) Cone-cylinder lift $\smash{\widetilde{K}}_i = (C_i \times \mathbb{R}) \cap B_{\mathbb{S}^3}(o,a)$\strut\\($\mathbb{S}^2 \hookrightarrow \mathbb{S}^3$)\strut};
+
+  \def\cx{0}
+  \def\cy{-0.25}
+  \def\rx{2.50}
+  \def\ry{0.88}
+
+  \fill[houseGrayOpen!45] (\cx,\cy) circle (\rx);
+  \draw[houseInk!70, thick] (\cx,\cy) circle (\rx);
+
+  \fill[houseBlueFill!32] (\cx,\cy) ellipse (\rx cm and \ry cm);
+  \draw[houseBlueAccent, thick, densely dashed] (\cx-\rx,\cy) arc (180:0:\rx cm and \ry cm);
+  \draw[houseBlueAccent, thick] (\cx-\rx,\cy) arc (180:360:\rx cm and \ry cm);
+
+  \draw[houseInkMuted, ->] (0, \cy-2.35) -- (0, \cy+2.85);
+  \node[anchor=west, font=\scriptsize, text=houseInkMuted] at (0.06, \cy+2.75) {extra coord.\ $x_4$};
+
+  \coordinate (B1) at (0.28, -0.78);
+  \coordinate (B2) at (1.52, -0.72);
+  \coordinate (B3) at (1.80, -0.22);
+  \coordinate (B4) at (1.02,  0.14);
+  \coordinate (B5) at (0.24, -0.20);
+
+  \coordinate (T1) at (0.28, 1.46);
+  \coordinate (T2) at (1.52, 1.18);
+  \coordinate (T3) at (1.80, 0.85);
+  \coordinate (T4) at (1.02, 1.56);
+  \coordinate (T5) at (0.24, 1.66);
+
+  \draw[houseAmberAccent!80!black, dashed] (B5) -- (T5);
+  \draw[houseAmberAccent!80!black, dashed] (B4) -- (T4);
+  \draw[houseAmberAccent!80!black, dashed] (T5) .. controls (0.63, 1.68) .. (T4) .. controls (1.44, 1.28) .. (T3);
+  \draw[houseAmberAccent!80!black, dashed] (T5) -- (T1);
+
+  \fill[houseAmberFill!65, draw=houseAmberAccent!90!black, very thick]
+    (B1) -- (B2) -- (B3) -- (B4) -- (B5) -- cycle;
+
+  \fill[houseAmberFill!45, fill opacity=0.60] (B1) -- (T1) .. controls (0.92, 1.40) .. (T2) -- (B2) -- cycle;
+  \fill[houseAmberFill!35, fill opacity=0.50] (B2) -- (T2) .. controls (1.68, 1.04) .. (T3) -- (B3) -- cycle;
+  \draw[houseAmberAccent!90!black, thick] (B1) -- (T1);
+  \draw[houseAmberAccent!90!black, thick] (B2) -- (T2);
+  \draw[houseAmberAccent!90!black, thick] (B3) -- (T3);
+
+  \draw[houseAmberAccent!95!black, very thick] (T1) .. controls (0.92, 1.40) .. (T2) .. controls (1.68, 1.04) .. (T3);
+  \draw[houseAmberAccent!85!black, thick] (T1) -- (T5) .. controls (0.63, 1.68) .. (T4) .. controls (1.44, 1.28) .. (T3);
+
+  \coordinate (P) at (1.02, 0.78);
+  \coordinate (Qbase) at (1.02, -0.36);
+  \fill[houseGreenProvedFill!70, draw=houseGreenProved, thick] (P) circle (0.40);
+  \fill[houseGreenProved] (P) circle (1.8pt);
+  \node[anchor=west, font=\scriptsize\bfseries, text=houseGreenProved!80!black] at (1.08, 0.84) {$p$};
+
+  \fill[houseGreenProvedFill!80, draw=houseGreenProved, thick] (Qbase) ellipse (0.50 cm and 0.21 cm);
+  \fill[houseGreenProved] (Qbase) circle (1.8pt);
+  \node[anchor=west, font=\scriptsize\bfseries, text=houseGreenProved!80!black] at (1.07, -0.36) {$q$};
+
+  \draw[->, very thick, houseGreenProved, densely dashed] (1.02, 0.70) -- (1.02, -0.28);
+
+  \fill[houseInk] (0, \cy) circle (1.8pt);
+  \node[anchor=east, font=\scriptsize\bfseries, text=houseInk] at (-0.08, \cy-0.05) {$o$};
+
+  \node[anchor=east, font=\scriptsize\bfseries, text=houseBlueAccent] at (-0.65, -0.45) {$B_{\mathbb{S}^2}(o,a)$};
+  \node[anchor=west, font=\scriptsize\bfseries, text=houseAmberAccent!90!black] at (1.86, 0.58) {$\widetilde{K}_i$};
+  \node[anchor=north west, font=\scriptsize\bfseries, text=houseAmberAccent!65!black] at (1.62, -1.04) {$K'_i$};
+  \draw[->, houseAmberAccent!65!black, thin] (1.64, -1.04) -- (1.42, -0.74);
+  \node[anchor=south east, font=\scriptsize, text=houseInkMuted] at (-1.75, 1.78) {$B_{\mathbb{S}^3}(o,a)$};
+\end{scope}
+
+\end{tikzpicture}}
+\caption{The two geometric steps in Section~\ref{sec:s2s3}. \textbf{(a)}~On $\Sn{3}$, we project $s\,d\mu_K$ onto $E = \operatorname{span}\{q,w\}$ to get $\alpha \ge M(K)$. \textbf{(b)}~For $\Sn{2}$, the cone-cylinders $\widetilde{K}_i = (C_i \times \R) \cap B_{\Sn{3}}(o,a)$ still cover $B_{\Sn{3}}(o,a)$, and normalizing an inball center $p$ back to $\Sn{2}$ gives $r(K'_i) \ge r(\widetilde{K}_i)$.}
+\label{fig:geometry-lift}
+\end{figure}
+
+\subsection{Slice density and angular rearrangement on \texorpdfstring{$\Sn{3}$}{S3}}
+
+Fix $0 < a < \pi/2$ and a $2$-plane $E \subset \R^4$ with orthonormal basis $\{e_1, e_2\}$. For $\theta \in [0, 2\pi)$, set
+\[
+v(\theta) := (\cos\theta)\, e_1 + (\sin\theta)\, e_2,
+\qquad
+u(\theta) := (-\sin\theta)\, e_1 + (\cos\theta)\, e_2.
+\]
+Every $X \in \Sn{3} \setminus (E \cup E^\perp)$ decomposes uniquely as $X = s\, v(\theta) + \sqrt{1-s^2}\, w(\phi)$ with $s = |\proj_E X| \in (0, 1)$, $\theta \in [0, 2\pi)$, and $w(\phi) \in E^\perp \cap \Sn{3} \cong \Sn{1}$. Both $E \cap \Sn{3}$ and $E^\perp \cap \Sn{3}$ have $dV$-measure zero, and their intersections with $\partial B(o,a)$ have $dA$-measure zero.
+
+\begin{lemma}\label{lem:slice-density}
+Let $0 < a < \pi/2$ and let $E \subset \R^4$ be a $2$-plane. Define the Borel measure
+\[
+\mu_0 := \frac{1}{4\pi}\bigl(3\, dV|_{B(o,a)} + \cot a\, dA|_{\partial B(o,a)}\bigr)
+\]
+on $B(o,a) \subset \Sn{3}$. Then the pushforward of $s\, d\mu_0$ by $\theta : \Sn{3} \setminus E^\perp \to [0, 2\pi)$ has a density $\rho_0(\theta) \le 1/2$ with respect to $d\theta$.
+\end{lemma}
+
+\begin{proof}
+On $\Sn{3} \setminus (E \cup E^\perp)$, the orthogonal vectors $\partial_\theta X$, $\partial_\phi X$, $\partial_s X$ have lengths $s$, $\sqrt{1-s^2}$, $(1-s^2)^{-1/2}$, so $dV = s\, ds\, d\phi\, d\theta$. On the open great $2$-hemisphere
+\[
+H^+(\theta) := \{X \in u(\theta)^\perp \cap \Sn{3} : X \cdot v(\theta) > 0\},
+\]
+the area element is $dA_2 = ds\, d\phi$ and $s = (X \cdot v(\theta))_+$. Thus $s\, dV = (X \cdot v(\theta))_+^2\, dA_2\, d\theta$.
+
+For the rim, consider the slice $D(\theta) := B(o,a) \cap u(\theta)^\perp$. If $|\proj_{u(\theta)^\perp} o| \le \cos a$, then $D(\theta)$ is empty or a single point and contributes nothing. Otherwise $D(\theta)$ is a spherical disk in $u(\theta)^\perp \cap \Sn{3}$ centered at $\hat{o}_u := \proj_{u(\theta)^\perp} o / |\proj_{u(\theta)^\perp} o|$, with radius $h \in (0, a]$ given by $\cos h = \cos a / |\proj_{u(\theta)^\perp} o|$.
+
+In $\Sn{3}$, we have $\nabla_{\Sn{3}}\theta = u(\theta)/s$, and the unit normal to $\partial B(o,a)$ is $\nu_{\mathrm{rim}}(X) = (o - (\cos a) X)/\sin a$. Since $u(\theta) \perp X$ on $H^+(\theta)$, we have $u(\theta) \cdot \nu_{\mathrm{rim}} = (u(\theta) \cdot o)/\sin a$. Projecting $\nabla_{\Sn{3}}\theta$ onto $T(\partial B(o,a))$ gives
+\[
+|\nabla_{\partial B}\theta|
+= \frac{1}{s}\sqrt{1 - \frac{(u(\theta) \cdot o)^2}{\sin^2 a}}
+= \frac{\sqrt{|\proj_{u(\theta)^\perp} o|^2 - \cos^2 a}}{s \sin a}
+= \frac{|\proj_{u(\theta)^\perp} o|\sin h}{s \sin a}.
+\]
+The critical set $\{|\nabla_{\partial B}\theta| = 0\}$ consists of at most four points. Away from it, the coarea formula on $\partial B(o,a)$ gives $dA = |\nabla_{\partial B}\theta|^{-1}\, dl\, d\theta$, where $dl$ is arc length along $\partial D(\theta)$. Multiplying by $\cot(a)\, s$ cancels $\sin a$ and turns $\cos a / |\proj_{u(\theta)^\perp} o|$ into $\cos h$:
+\[
+\cot(a)\, s\, dA = \cot(h)\, (X \cdot v(\theta))_+^2\, dl\, d\theta
+\qquad \text{on } \partial D(\theta) \cap H^+(\theta).
+\]
+
+Combining both parts at any $\theta$ where $D = D(\theta)$ is a disk of radius $h \in (0, a]$, we have
+\[
+4\pi\,\rho_0(\theta)
+= 3\int_D (X \cdot v)_+^2\, dA_2 + \cot h \int_{\partial D} (X \cdot v)_+^2\, dl
+\;\le\; 3\int_D (X \cdot v)^2\, dA_2 + \cot h \int_{\partial D} (X \cdot v)^2\, dl.
+\]
+The right-hand side is a quadratic form in $v \in u(\theta)^\perp \cong \R^3$ symmetric about $\hat{o}_u$. Its axial eigenvalue ($v = \hat{o}_u$) is
+\[
+3\int_0^h \cos^2\phi \cdot 2\pi\sin\phi\, d\phi + \cot h \cdot \cos^2 h \cdot 2\pi\sin h
+= 2\pi(1 - \cos^3 h) + 2\pi\cos^3 h = 2\pi.
+\]
+Its trace is $3 \cdot 2\pi(1 - \cos h) + \cot h \cdot 2\pi\sin h = 2\pi(3 - 2\cos h)$, so each transverse eigenvalue equals $2\pi(1 - \cos h) < 2\pi$ (since $h \le a < \pi/2$). Dividing by $4\pi$ yields $\rho_0(\theta) \le 1/2$.
+\end{proof}
+
+\begin{lemma}\label{lem:rearrangement}
+Let $\rho : [0, \pi] \to [0, 1/2]$ be measurable with $m^* := \int_0^\pi \rho(\theta)\, d\theta > 0$. If
+\[
+\int_0^\pi (\cos\theta, \sin\theta)\,\rho(\theta)\, d\theta = R(\cos\alpha, \sin\alpha)
+\]
+for some $R > 0$ and $\alpha \in (0, \pi/2]$, then $\alpha \ge m^*$.
+\end{lemma}
+
+\begin{proof}
+Set $\rho_* := \frac{1}{2}\mathbf{1}_{[0, 2m^*]}$. Then $\int_0^\pi \rho_* = m^*$ and $\int_0^\pi \sin(\theta - m^*)\rho_*(\theta)\, d\theta = \frac{1}{2}\int_{-m^*}^{m^*} \sin u\, du = 0$. Taking the inner product with $(-\sin m^*, \cos m^*)$ and subtracting $\sin m^* \int_0^\pi (\rho - \rho_*)\, d\theta = 0$ gives
+\[
+R\sin(\alpha - m^*)
+= \int_0^\pi \bigl(\sin(\theta - m^*) - \sin m^*\bigr)\bigl(\rho(\theta) - \rho_*(\theta)\bigr)\, d\theta.
+\]
+Both factors are nonpositive on $[0, 2m^*]$ and nonnegative on $(2m^*, \pi]$, so $\sin(\alpha - m^*) \ge 0$. Since $\alpha, m^* \in (0, \pi/2]$, it follows that $\alpha \ge m^*$.
+\end{proof}
+
+\subsection{Proofs of Theorems~\ref{thm:s3-ball} and \ref{thm:s2s3}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:s3-ball}]
+Assume first that $0 < a < \pi/2$. If $\Area(A) > 0$, then $A$ cannot lie in any $2$-plane inside $\{x \in \R^4 : x \cdot o = \cos a\}$, so $A$ contains four affinely independent points there; these are linearly independent in $\R^4$, and their positive cone lies inside the cone over $K$, giving $\Vol(K) > 0$. Thus $M(K) > 0$ forces $\Vol(K) > 0$, whence $Q(K) \cdot o \ge 3\cos(a)\Vol(K) > 0$ and $q = Q(K)/|Q(K)|$ is well defined.
+
+Let $H_w := \{X \in \Sn{3} : X \cdot w \ge 0\}$ ($|w| = 1$) be any closed hemisphere containing $K$. Since $\Vol(K) > 0$, we have $Q(K) \cdot w > 0$ and hence $q \cdot w > 0$. If $q = w$, the angular distance from $q$ to $\partial H_w$ is $\pi/2 > a \ge M(K)$. Otherwise, set $E := \operatorname{span}\{q, w\}$ with orthonormal basis $\{e_1, e_2\}$ satisfying $e_2 = w$ and $e_1 \cdot q > 0$, so $q = (\cos\alpha)\, e_1 + (\sin\alpha)\, e_2$, where $\alpha \in (0, \pi/2)$ is the distance from $q$ to $\partial H_w$.
+
+Let $\nu_E$ be the angular pushforward of $s\, d\mu_K := \frac{s}{4\pi}(3\, dV|_K + \cot a\, dA|_A)$ to $[0, 2\pi)$. Since $K \subseteq H_w \cap B(o,a)$, the measure $\nu_E$ lives on $[0, \pi]$ and is bounded above by the full-cap pushforward of Lemma~\ref{lem:slice-density}; its density therefore satisfies $\rho_E \le 1/2$. By Corollary~\ref{lem:s3-proj} (equation \eqref{eq:s3-mass}), its total mass satisfies $m^* \ge M(K) > 0$. Moreover, since $q \in E$,
+\[
+\int_0^\pi (\cos\theta, \sin\theta)\,\rho_E(\theta)\, d\theta
+= \proj_E\left(\int_K X\, d\mu_K(X)\right)
+= \frac{|Q(K)|}{4\pi}(\cos\alpha, \sin\alpha).
+\]
+Lemma~\ref{lem:rearrangement} gives $\alpha \ge m^* \ge M(K)$, so $B_{\Sn{3}}(q, M(K)) \subseteq H_w$. Intersecting over all supporting hemispheres $H_w \supseteq K$ yields $B_{\Sn{3}}(q, M(K)) \subseteq K$.
+
+For $a = \pi/2$, take $a_k \uparrow \pi/2$ and set $K_k := K \cap B(o, a_k)$. Since $X \cdot o > 0$ on the interior of $K$ and $\Vol(K) > 0$, we have $Q(K) \cdot o = 3\int_K X \cdot o\, dV > 0$, so $q = Q(K)/|Q(K)|$ is well defined. As $k \to \infty$, $\Vol(K_k) \to \Vol(K) > 0$ while $\cot(a_k)\Area(K_k \cap \partial B(o, a_k)) \le 4\pi \sin a_k \cos a_k \to 0$. Hence $M(K_k) \to M(K) > 0$ and $q_k := Q(K_k)/|Q(K_k)| \to q$. Since $B_{\Sn{3}}(q_k, M(K_k)) \subseteq K_k \subseteq K$ for large $k$ and $K$ is closed, taking $k \to \infty$ gives $B_{\Sn{3}}(q, M(K)) \subseteq K$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:s2s3}]
+For $d = 3$ and $0 < a \le \pi/2$, set $K'_i := K_i \cap B(o,a)$ and $r_i := r(K'_i)$. Theorem~\ref{thm:s3-ball} gives $r_i \ge M(K'_i)$ whenever $M(K'_i) > 0$, and $r_i \ge 0 = M(K'_i)$ otherwise. By finite subadditivity of $\Vol$ and $\Area$,
+\[
+\sum_{i=1}^m r_i \;\ge\; \sum_{i=1}^m M(K'_i) \;\ge\; M\bigl(B(o,a)\bigr) = a.
+\]
+Indeed, for $0 < a < \pi/2$ we have $\Vol(B(o,a)) = 2\pi(a - \sin a \cos a)$ and $\Area(\partial B(o,a)) = 4\pi\sin^2 a$, while for $a = \pi/2$ we have $\Vol(B(o, \pi/2)) = \pi^2$.
+
+For $d = 2$, discard empty clipped pieces $K'_i = K_i \cap B_{\Sn{2}}(o,a)$ and identify $\Sn{2} = \Sn{3} \cap \{x_4 = 0\}$ inside $\R^4 = \R^3 \times \R$, with $o \in \Sn{2}$. Let $C_i \subseteq \R^3$ be the closed convex cone over $K'_i$, and define the closed spherically convex cone-cylinder
+\[
+\widetilde{K}_i := (C_i \times \R) \cap B_{\Sn{3}}(o,a) \;\subseteq\; \Sn{3}.
+\]
+Take any $z = (y, t) \in B_{\Sn{3}}(o,a)$. If $y = 0$, then $z \cdot o = 0$, which occurs only at $a = \pi/2$ and places $z = (0, \pm 1)$ in every $\widetilde{K}_i$ since $0 \in C_i$. If $y \neq 0$, then $\hat{y} := y/|y| \in \Sn{2}$ satisfies $\hat{y} \cdot o = (z \cdot o)/|y| \ge \cos a$, so $\hat{y} \in K'_i$ for some $i$ and therefore $z \in \widetilde{K}_i$. Thus $\widetilde{K}_1,\dots,\widetilde{K}_m$ cover $B_{\Sn{3}}(o,a)$.
+
+Now suppose $B_{\Sn{3}}(p, r) \subseteq \widetilde{K}_i$ with $r > 0$ and $p = (y_0, t_0)$. Extending the geodesic from $o$ through $p$ by distance $r$ stays inside $B_{\Sn{3}}(p, r) \subseteq B_{\Sn{3}}(o,a)$, so $d_{\Sn{3}}(o, p) \le a - r$ and $y_0 \cdot o = p \cdot o \ge \cos(a - r) > 0$. Thus $q := y_0/|y_0| \in \Sn{2}$ is well defined. If a closed hemisphere $\{x \in \Sn{2} : x \cdot w \ge 0\}$ contains $K'_i$, then $\{(y, t) \in \Sn{3} : y \cdot w \ge 0\}$ contains $\widetilde{K}_i$ and hence $B_{\Sn{3}}(p, r)$, which gives $y_0 \cdot w \ge \sin r$. Dividing by $|y_0| \le 1$ yields $q \cdot w \ge \sin r$ (and likewise $q \cdot o \ge \cos(a - r)$). By cone duality on $\Sn{2}$, $B_{\Sn{2}}(q, r) \subseteq K'_i$, so $r(K'_i) \ge r(\widetilde{K}_i)$. Applying the $\Sn{3}$ bound gives $\sum r(K'_i) \ge \sum r(\widetilde{K}_i) \ge a$.
+
+For the equality cases, each full slice $K_i \subseteq B(o,a)$ of opening angle $b_i$ lies in a lune of angle $b_i$ (whose inradius is $b_i/2$); since the angles sum to $2a$, we obtain $\sum_{i=1}^m r(K_i) \le \sum_{i=1}^m b_i/2 = a$, forcing equality (with $K_1 = B(o,a)$ as the single-slice case $b_1 = 2a$).
+\end{proof}
+
+\begin{remark}\label{rem:descent}
+The same lift $(C_i \times \R) \cap B_{\Sn{d+1}}(o,a)$ works in every dimension $d \ge 2$: the cap-clipped covering bound at radius $a \in (0, \pi/2]$ on $\Sn{d+1}$ implies the same bound on $\Sd$.
+\end{remark}
+
+% ==============================================================================
+% SECTION 3: WEIGHTED TRACE INEQUALITY FROM BORELL-BRASCAMP-LIEB
+% ==============================================================================
+\section{A weighted trace inequality from Borell--Brascamp--Lieb}\label{sec:bbl}
+
+Let $\Sd = \Sn{N-1} \subset \R^N$ with $N = d + 1 \ge 4$. Fix $0 < a < \pi/2$, a closed spherically convex set $K \subseteq B(o,a)$ with $\Vol_d(K) > 0$, its rim patch $A := K \cap \partial B(o,a)$, and a $2$-plane $E \subset \R^N$. Set $s(X) := |\proj_E X|$ and write $\nabla_{\Sd} f$ for the spherical gradient of a Lipschitz function $f : \Sd \to \R$.
+
+Adapting the infinitesimal Brunn--Minkowski method of Colesanti \cite{Colesanti2008} and Kolesnikov--Milman \cite{KolesnikovMilman2018} to a truncated cone cut by $o \cdot z = \cos a$, we obtain a weighted Poincar\'e inequality with a rim trace term.
+
+\begin{proposition}\label{prop:bbl-trace}
+Let $m : [0, 1+\varepsilon_0] \to (0,\infty)$ be smooth ($\varepsilon_0 > 0$) with $g(r) := m(r)^{-1/N}$ convex and nondecreasing on $[0, 1+\varepsilon_0]$. Every Lipschitz function $f : \Sd \to \R$ satisfying $\int_K m(s) f\, dV = 0$ obeys
+\begin{equation}\label{eq:bbl-trace}
+\int_K \bigl((N-1)m(s) + s\,m'(s)\bigr) f^2\, dV + \cot a \int_A m(s) f^2\, dA
+\;\le\;
+\int_K m(s) |\nabla_{\Sd} f|^2\, dV.
+\end{equation}
+\end{proposition}
+
+We begin with a jointly convex radial deformation of the unit sphere.
+
+\begin{lemma}\label{lem:radial-def}
+Fix $0 < a < \pi/2$, $\varepsilon > 0$, $h \in C^\infty(\Sd)$, and $\eta > 0$. Set
+\[
+\Omega_\varepsilon := \{z \in \R^N : o \cdot z \ge \cos a \text{ and } |z| \le 1 + \varepsilon\},
+\]
+extend $h$ by $H(z) := |z|\, h(z/|z|)$ on $\R^N \setminus \{0\}$, and set
+\[
+\Phi(z, t) := \frac{|z|^2}{2} + t H(z) + \frac{t^2}{2}\bigl(|\nabla H(z)|^2 + \eta\bigr).
+\]
+There exists $\delta > 0$ such that $\Phi$ is jointly convex on $\Omega_\varepsilon \times [-\delta, \delta]$, and for all $|t| \le \delta$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt]
+\item For each $X \in \Sd$, the equation $\Phi(r X, t) = 1/2$ has a unique root $r(X, t)$ in $[\cos a, \infty)$, namely
+\begin{equation}\label{eq:exact-r}
+r(X, t) = -t h(X) + \sqrt{1 - t^2\bigl(|\nabla_{\Sd} h(X)|^2 + \eta\bigr)},
+\end{equation}
+satisfying $\cos a < r(X, t) < 1 + \varepsilon$, $r_t(X, 0) = -h(X)$, and $r_{tt}(X, 0) = -(|\nabla_{\Sd} h(X)|^2 + \eta)$.
+\item Writing $X = (\cos\rho)\, o + (\sin\rho)\, \xi$ ($\rho \in [0, \pi]$, $\xi \in \Sn{N-2} := o^\perp \cap \Sd$), the rim equation $r(X, t)\cos\rho = \cos a$ has a unique smooth root $\rho(\xi, t) \in (0, \pi/2)$ with $\rho(\xi, 0) = a$ and
+\begin{equation}\label{eq:rim-velocity}
+\rho_t(\xi, 0) = -\cot(a)\, h(X) \qquad \text{for } X = (\cos a)\, o + (\sin a)\, \xi \in \partial B(o,a).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Because $H$ is positively $1$-homogeneous, $\nabla H$ is $0$-homogeneous and splits orthogonally on $\Sd$:
+\[
+|\nabla H(r X)|^2 = |\nabla H(X)|^2 = h(X)^2 + |\nabla_{\Sd} h(X)|^2 \qquad (r > 0,\; X \in \Sd).
+\]
+At $t = 0$, the Hessian of $\Phi$ on $(v, u) \in \R^N \times \R$ is
+\[
+D^2\Phi(z, 0)\bigl[(v,u),(v,u)\bigr] = |v + u\nabla H(z)|^2 + \eta u^2,
+\]
+which is uniformly positive definite on the compact set $\Omega_\varepsilon$ (where $|z| \ge \cos a > 0$). By smoothness, $\Phi$ is jointly convex on $\Omega_\varepsilon \times [-\delta, \delta]$ for small $\delta > 0$. Shrinking $\delta$ further ensures $t^2(|\nabla_{\Sd} h|^2 + \eta) < 1$ and $r + t h(X) > 0$ on $[\cos a, \infty)$.
+
+Along a ray $z = r X$, completing the square turns $\Phi(r X, t) = 1/2$ into
+\[
+\bigl(r + t h(X)\bigr)^2 = 1 - t^2\bigl(|\nabla_{\Sd} h(X)|^2 + \eta\bigr),
+\]
+whose positive branch is \eqref{eq:exact-r}. Since $r(X, 0) \equiv 1$, shrinking $\delta$ gives $\cos a < r(X, t) < 1 + \varepsilon$, and differentiating \eqref{eq:exact-r} twice at $t = 0$ yields $r_t(X,0)$ and $r_{tt}(X,0)$.
+
+For~(ii), at $t = 0$ the product $r(X, 0)\cos\rho = \cos\rho$ exceeds $\cos a$ on $[0, a/2]$ and has derivative $-\sin\rho \le -\sin(a/2) < 0$ on $[a/2, \pi/2]$. By continuity on $\Sd \times [-\delta, \delta]$, both signs persist for small $|t|$, giving a unique root $\rho(\xi, t) \in (0, \pi/2)$ with $\rho(\xi, 0) = a$. Since $\partial_\rho(r\cos\rho)|_{t=0,\rho=a} = -\sin a \neq 0$, the implicit function theorem makes $\rho(\xi, t)$ smooth near $t = 0$; differentiating $r(X, t)\cos\rho(\xi, t) = \cos a$ at $t = 0$ (using $\partial_\rho r(X, 0) = 0$) gives \eqref{eq:rim-velocity}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:bbl-trace}]
+Let $C := \{r X : r \ge 0,\, X \in K\}$ be the closed convex cone over $K$, and fix $\varepsilon \in (0, \varepsilon_0)$. On $\Omega_\varepsilon$, every $z$ satisfies $|z| \ge \cos a > 0$ and $|\proj_E z| \le 1 + \varepsilon$. For $j \ge 1$, define
+\[
+w_j(z) := \bigl(g(|\proj_E z|) + j\,\dist(z, C)\bigr)^{-N}.
+\]
+Because $z \mapsto |\proj_E z|$ is convex, $g$ is convex and nondecreasing, and $z \mapsto \dist(z, C)$ is convex and $1$-homogeneous, $w_j^{-1/N}$ is positive and convex on $\Omega_\varepsilon$; hence $w_j$ is $(-1/N)$-concave.
+
+Assume first that $f \in C^\infty(\Sd)$, and fix $\eta > 0$. Set $h := f - c_j$ with
+\[
+c_j := \frac{\int_{B(o,a)} w_j f\, dV}{\int_{B(o,a)} w_j\, dV},
+\]
+so that $\int_{B(o,a)} w_j h\, dV = 0$. By Lemma~\ref{lem:radial-def}, the set $U := \{(z, t) \in \Omega_\varepsilon \times [-\delta, \delta] : \Phi(z, t) \le 1/2\}$ is jointly convex, so $F(z, t) := w_j(z)\mathbf{1}_U(z, t)$ is jointly $(-1/N)$-concave on $\R^N \times [-\delta, \delta]$. Since $-1/N$ is the critical exponent for integrating out $N$ spatial variables, the Borell--Brascamp--Lieb marginal theorem \cite[Theorem~3.3]{BrascampLieb1976} (see also \cite{Borell1975}) implies that $G(t) := \int_{\R^N} F(z, t)\, dz$ is quasiconcave on $[-\delta, \delta]$.
+
+In polar coordinates $z = r X$ with $X = (\cos\rho)\, o + (\sin\rho)\, \xi$, the outer cut $|z| \le 1 + \varepsilon$ is inactive near $r(X, t)$ by Lemma~\ref{lem:radial-def}, so
+\[
+G(t) = \int_{\Sn{N-2}} \int_0^{\rho(\xi,t)} \Psi(\rho, \xi, t)\sin^{N-2}\rho\, d\rho\, d\xi,
+\qquad
+\Psi(\rho, \xi, t) := \int_{\cos a / \cos\rho}^{r(X,t)} w_j(r X)\, r^{N-1}\, dr.
+\]
+Along each ray, $w_j(r X) = (g(r s(X)) + j r\,\dist(X, C))^{-N}$ is smooth in $r \in (0, 1+\varepsilon]$, with $w_j$ and $\partial_r w_j$ uniformly bounded and continuous on $\Sd \times [\cos a, 1 + \varepsilon]$. Because $\Psi(\rho(\xi, t), \xi, t) \equiv 0$, differentiating once gives no boundary term:
+\[
+G'(t) = \int_{\Sn{N-2}} \int_0^{\rho(\xi,t)} w_j\bigl(r(X,t) X\bigr)\, r(X,t)^{N-1}\, r_t(X,t)\, \sin^{N-2}\rho\, d\rho\, d\xi.
+\]
+At $t = 0$, $G'(0) = -\int_{B(o,a)} w_j h\, dV = 0$. Differentiating again at $t = 0$ produces a boundary term $\rho_t(\xi, 0)\, w_j(X)\, r_t(X, 0)\, \sin^{N-2} a = \cot(a)\, w_j(X) h(X)^2 \sin^{N-2} a$ from \eqref{eq:rim-velocity}, while Lemma~\ref{lem:radial-def}(i) gives the interior terms. Hence $G \in C^2([-\delta, \delta])$ and
+\begin{equation}\label{eq:Gpp}
+G''(0) = \int_{B(o,a)} \Bigl(\bigl[(N-1)w_j + \partial_r w_j\bigr] h^2 - w_j\bigl(|\nabla_{\Sd} h|^2 + \eta\bigr)\Bigr) dV
++ \cot a \int_{\partial B(o,a)} w_j h^2\, dA.
+\end{equation}
+Quasiconcavity of $G$ and $G'(0) = 0$ force $G''(0) \le 0$ (otherwise $G(\pm\tau) > G(0)$ for small $\tau > 0$).
+
+Now let $j \to \infty$. Putting $D_j(X) := j\,\dist(X, C)$, we have
+\[
+\partial_r w_j(X) = -N\bigl(g(s) + D_j\bigr)^{-N-1}\bigl(s g'(s) + D_j\bigr).
+\]
+Since $g \ge g(0) > 0$ and $D_j/(g + D_j)^{N+1} \le g(0)^{-N}$, both $w_j$ and $\partial_r w_j$ are uniformly bounded on $\Sd$. Because $C$ is closed, $D_j = 0$ on $K$ and $D_j \to \infty$ off $K$, so $w_j \to m(s)\mathbf{1}_K$ and $\partial_r w_j \to s m'(s)\mathbf{1}_K$ pointwise on $B(o,a)$, including on $\partial B(o,a)$. By dominated convergence (using $\Vol_d(K) > 0$ and $\int_K m(s) f\, dV = 0$), $c_j \to 0$ and $h \to f$ uniformly with $\nabla_{\Sd} h = \nabla_{\Sd} f$. Passing to $j \to \infty$ in $G''(0) \le 0$ and then $\eta \to 0^+$ yields \eqref{eq:bbl-trace} for smooth $f$.
+
+For a general Lipschitz $f$ with $\int_K m(s) f\, dV = 0$, convolving with a smooth zonal approximate identity on $\Sd$ and recentering against $m(s)$ on $K$ gives smooth $f_k$ converging uniformly to $f$ with $\nabla_{\Sd} f_k \to \nabla_{\Sd} f$ in $L^2(\Sd)$, whence \eqref{eq:bbl-trace} passes to the limit.
+\end{proof}
+
+% ==============================================================================
+% SECTION 4: TWO-WEIGHT PROJECTION INEQUALITY FOR d >= 3
+% ==============================================================================
+\section{Two-weight projection inequality for \texorpdfstring{$d \ge 3$}{d >= 3}}\label{sec:higher-d}
+
+We now prove Theorem~\ref{thm:higher-d} for all $d \ge 3$ at once, and specialize to $d = 3$ to obtain Corollary~\ref{lem:s3-proj}.
+
+Applying Proposition~\ref{prop:bbl-trace} to the coordinate functions $x_j = X \cdot v_j$ of an orthonormal basis $\{v_1,\dots,v_{d-1}\}$ of $E^\perp$ yields the rim integrand $(1 - s^2)m(s)$. Matching the desired factor $1 - s$ in \eqref{eq:higher-d-proj} requires a total weight $(1+s)^{-1}$. Because $(1+s)^{1/N}$ ($N = d+1$) is concave, $(1+s)^{-1}$ is not admissible on its own; subtracting $k := \frac{d}{2(d+1)}$ splits it into two admissible weights, $m_0 \equiv k$ and $m_1(s) = (1+s)^{-1} - k$. Centering each $x_j$ by a multiple of $\gamma(s) := 1/m(s)$ then cancels $m'(s)$ in the cross term, reducing orthogonality to the single $m$-independent condition $Q_d(K) \cdot v_j = 0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:higher-d}]
+Write $Q_d(K) := d\int_K X\, dV + \cot a \int_A X\, dA$. Since $X \cdot o \ge \cos a > 0$ on $K$ and $\Vol_d(K) > 0$, we have $Q_d(K) \cdot o > 0$, so $q = Q_d(K)/|Q_d(K)|$ is well defined. Put $N := d + 1 \ge 4$, $k := \frac{d}{2(d+1)} = \frac{N-1}{2N} \in [\frac{3}{8}, \frac{1}{2})$, and
+\[
+m_0(r) := k, \qquad m_1(r) := \frac{1}{1+r} - k = \frac{(1 - k) - k r}{1 + r}.
+\]
+Both weights are smooth and positive on $[0, 1 + \varepsilon_0]$ for any $\varepsilon_0 \in (0, 2/d)$, with $m_0 + m_1 = (1+r)^{-1}$.
+
+For $m_0$, $g_0 := m_0^{-1/N}$ is constant. For $m_1$, $m_1'(r) = -(1+r)^{-2} < 0$, so $g_1 := m_1^{-1/N}$ is strictly increasing. Using $m_1''(r) = 2(1+r)^{-3}$ and $2k = 1 - 1/N$, we find
+\[
+\Bigl(1 + \frac{1}{N}\Bigr)\bigl(m_1'(r)\bigr)^2 - m_1(r)\, m_1''(r)
+= \frac{1 + \frac{1}{N} - 2 + 2k(1+r)}{(1+r)^4}
+= \frac{2k r}{(1+r)^4} \;\ge\; 0
+\]
+for $r \ge 0$, so $g_1'' = \frac{1}{N} m_1^{-2-1/N}((1+\frac{1}{N})(m_1')^2 - m_1 m_1'') \ge 0$. Thus both weights satisfy Proposition~\ref{prop:bbl-trace}.
+
+For $m \in \{m_0, m_1\}$, define the quadratic form $\mathcal{Q}_m$ and its associated bilinear form $\mathcal{B}_m$ by
+\begin{align*}
+\mathcal{Q}_m(u) &:= \int_K \bigl((d\,m(s) + s m'(s))u^2 - m(s)|\nabla_{\Sd} u|^2\bigr) dV + \cot a \int_A m(s) u^2\, dA, \\
+\mathcal{B}_m(u, w) &:= \int_K \bigl((d\,m(s) + s m'(s)) u w - m(s)\nabla_{\Sd} u \cdot \nabla_{\Sd} w\bigr) dV + \cot a \int_A m(s) u w\, dA.
+\end{align*}
+Fix a unit vector $v \in E^\perp$, and put $x(X) := X \cdot v$, $\gamma(s) := 1/m(s)$, $b := (\int_K m(s) x\, dV)/\Vol_d(K)$, and $f := x - b\gamma$. Then $f$ is Lipschitz on $\Sd$ and satisfies $\int_K m(s) f\, dV = 0$, so Proposition~\ref{prop:bbl-trace} gives $\mathcal{Q}_m(x - b\gamma) \le 0$.
+
+Off the measure-zero subsphere $\{s = 0\} = \Sd \cap E^\perp$, we have
+\[
+\nabla_{\Sd} x = v - x X, \qquad
+\nabla_{\Sd} s = \frac{\proj_E X}{s} - s X.
+\]
+Since $v \perp E$, we get $|\nabla_{\Sd} s|^2 = 1 - s^2$ and $\nabla_{\Sd} x \cdot \nabla_{\Sd} s = -s x$ almost everywhere. From $\nabla_{\Sd}\gamma = -(m'(s)/m(s)^2)\nabla_{\Sd} s$, we find $-m(s)\nabla_{\Sd} x \cdot \nabla_{\Sd}\gamma = -(s m'(s)/m(s))\, x$, which cancels $s m'(s)\, x\gamma$ in $\mathcal{B}_m(x, \gamma)$. Hence
+\[
+\mathcal{B}_m(x, \gamma) = d\int_K x\, dV + \cot a \int_A x\, dA = Q_d(K) \cdot v = 0,
+\]
+because $q \in E$ and $v \in E^\perp$.
+
+We next check $\mathcal{Q}_m(\gamma) \ge 0$. Setting $H(s) := -m'(s)/m(s)$, we have $|\nabla_{\Sd}\gamma|^2 = (1-s^2)H(s)^2/m(s)^2$ and
+\[
+\mathcal{Q}_m(\gamma) = \int_K \frac{d - s H(s) - (1-s^2) H(s)^2}{m(s)}\, dV + \cot a \int_A \frac{1}{m(s)}\, dA.
+\]
+This is clearly positive for $m_0$ ($H \equiv 0$). For $m_1$, we compute
+\[
+H(s) = \frac{1}{(1+s)\bigl(1 - k(1+s)\bigr)} = \frac{2(d+1)}{(1+s)\bigl(2 + d(1-s)\bigr)}.
+\]
+With $A_d := 1 + \frac{1}{d} \le \frac{4}{3}$ and $y := \frac{2}{2 + d(1-s)} \in (0, 1]$, we have $H(s) = \frac{d A_d y}{1+s}$ and $d(1-s)y = 2(1-y)$, so
+\[
+\frac{s H(s) + (1-s^2) H(s)^2}{d}
+= \frac{A_d s y + 2 A_d^2 y(1-y)}{1+s}.
+\]
+Maximizing the concave quadratic numerator over $y \in \R$ gives $(s + 2A_d)^2/8$. Therefore, on $[0, 1]$,
+\[
+\frac{s H(s) + (1-s^2) H(s)^2}{d}
+\;\le\; \frac{(s + 8/3)^2}{8(1+s)}
+\;<\; 1,
+\]
+since $(s + 8/3)^2 - 8(1+s) = s^2 - \frac{8}{3} s - \frac{8}{9} < 0$. Hence $\mathcal{Q}_{m_1}(\gamma) > 0$.
+
+Since $\mathcal{B}_m(x, \gamma) = 0$ and $\mathcal{Q}_m(\gamma) \ge 0$, expanding $\mathcal{Q}_m(x - b\gamma) \le 0$ gives $\mathcal{Q}_m(x) \le 0$ for both weights and every unit $v \in E^\perp$. Let $\{v_1,\dots,v_{d-1}\}$ be an orthonormal basis of $E^\perp$ and set $x_j(X) := X \cdot v_j$, so that $\sum x_j^2 = 1 - s^2$ and $\sum |\nabla_{\Sd} x_j|^2 = \sum (1 - x_j^2) = d - 2 + s^2$. Summing $\mathcal{Q}_{m_0}(x_j) + \mathcal{Q}_{m_1}(x_j) \le 0$ over $j = 1,\dots,d-1$ with $m_0 + m_1 = (1+s)^{-1}$ gives the solid integrand
+\[
+\bigl(d(1-s^2) - (d - 2 + s^2)\bigr)\frac{1}{1+s} - \frac{s(1-s^2)}{(1+s)^2}
+= \frac{2 - s - d s^2}{1+s}
+= (d - 1) - d\, s - \frac{d - 3}{1+s}
+\]
+and the rim integrand $(1 - s^2)/(1+s) = 1 - s$, proving \eqref{eq:higher-d-proj}.
+\end{proof}
+
+Setting $d = 3$ drops the plane-dependent term $-\frac{d-3}{1+s}$ and supplies the estimate used in Section~\ref{sec:s2s3}.
+
+\begin{corollary}\label{lem:s3-proj}
+Let $0 < a < \pi/2$ and let $K \subseteq B(o,a) \subset \Sn{3}$ be closed and spherically convex with $\Vol(K) > 0$. Then $Q(K) \neq 0$, and for every $2$-plane $E \subset \R^4$ containing $q = Q(K)/|Q(K)|$,
+\begin{equation}\label{eq:s3-proj}
+\int_K (2 - 3s)\, dV + \cot a \int_A (1 - s)\, dA \;\le\; 0,
+\end{equation}
+where $s(X) = |\proj_E X|$ and $A = K \cap \partial B(o,a)$. Equivalently,
+\begin{equation}\label{eq:s3-mass}
+\frac{1}{4\pi}\left(3\int_K s\, dV + \cot a \int_A s\, dA\right) \;\ge\; M(K).
+\end{equation}
+\end{corollary}
+
+% ==============================================================================
+% SECTION 5: CENTERED CONTACT BOUND, HILBERT SPHERES, AND STEINHAGEN'S RATIO
+% ==============================================================================
+\section{Centered contact bound, Hilbert spheres, and Steinhagen's ratio}\label{sec:hilbert}
+
+\subsection{Finite-dimensional centered contact bound}
+
+\begin{lemma}\label{lem:kkt}
+Let $K \subseteq B(o,a) \subset \Sd$ ($d \ge 1$, $0 < a \le \pi/2$) be closed and spherically convex with a maximal inball $B_{\Sd}(q, r) \subseteq K$ of radius $0 < r < \pi/2$. Then there exist unit tangent vectors $u_1,\dots,u_s \in q^\perp \cap \Sd$ and positive weights $\lambda_1,\dots,\lambda_s$ with $\sum \lambda_j = 1$ such that $\sum_{j=1}^s \lambda_j u_j = 0$ and
+\begin{equation}\label{eq:support-tangent}
+X \cdot u_j \;\le\; (\tan r)\,(X \cdot q) \qquad \text{for all } X \in K \text{ and } j = 1,\dots,s.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{W} \subset \Sd$ be the compact set of unit inward normals $w$ to closed hemispheres $\{X \cdot w \ge 0\}$ containing $K$ ($o \in \mathcal{W}$), and let $\mathcal{W}_0 := \{w \in \mathcal{W} : q \cdot w = \sin r\}$ be the active normals. By compactness and maximality of $r$, $\mathcal{W}_0$ is nonempty and compact. Each $w \in \mathcal{W}_0$ writes uniquely as $w = (\sin r)\, q - (\cos r)\, u_w$ with $u_w \in q^\perp \cap \Sd$, and $X \cdot w \ge 0$ is equivalent to $X \cdot u_w \le (\tan r)(X \cdot q)$.
+
+If $0 \notin \conv\{u_w : w \in \mathcal{W}_0\}$, hyperplane separation gives a unit vector $v \in q^\perp$ and $\eta > 0$ with $u_w \cdot v \ge \eta$ on $\mathcal{W}_0$. Along $q(\tau) := (\cos\tau)\, q - (\sin\tau)\, v$, we have
+\[
+\left.\frac{d}{d\tau}\right|_{\tau=0}\bigl(q(\tau) \cdot w\bigr) = (\cos r)(u_w \cdot v) \;\ge\; \eta \cos r \;>\; 0
+\]
+for every $w \in \mathcal{W}_0$. By compactness of $\mathcal{W}$, $\min_{w \in \mathcal{W}}(q(\tau) \cdot w) > \sin r$ for small $\tau > 0$, contradicting the maximality of $r$. Thus $0 \in \conv\{u_w : w \in \mathcal{W}_0\}$, and Carath\'eodory's theorem gives the finite combination.
+\end{proof}
+
+\begin{proposition}\label{prop:finite-dim-free}
+Let $d \ge 1$, $0 < a \le \pi/2$, and let closed spherically convex sets $K_1,\dots,K_m$ cover $B(o,a) \subset \Sd$ with $r_i := r(K_i \cap B(o,a))$. Then \eqref{eq:dim-free} holds:
+\[
+\sum_{i=1}^m r_i \;\ge\; \sum_{i=1}^m \frac{\tan r_i}{1 + \tan r_i} \;\ge\; \frac{2}{2 + \cot(a/2)}.
+\]
+\end{proposition}
+
+\begin{proof}
+Replace each $K_i$ by $K_i \cap B(o,a)$ and drop empty-interior pieces (each is nowhere dense in $\Sd$, so the remaining closed pieces still cover $B(o,a)$). If some $r_i = \pi/2$, the bound is immediate since $1 > \frac{2}{2 + \cot(a/2)}$. Assume $0 < r_i < \pi/2$ for all $i$, and put $k_i := \tan r_i$, $h_i := k_i/(1 + k_i)$, and $\sigma := \sin a$. Since $h(r) := \frac{\sin r}{\cos r + \sin r}$ satisfies $h(0) = 0$ and $h'(r) = (\cos r + \sin r)^{-2} \le 1$ on $[0, \pi/2]$, we have $r_i \ge h_i$.
+
+For each $i$, pick a maximal inball $B_{\Sd}(q_i, r_i) \subseteq K_i$ with a balanced contact family $\{u_{ij}\} \subset q_i^\perp \cap \Sd$ from Lemma~\ref{lem:kkt}, and set $\theta_i := \arccos(q_i \cdot o) \in [0, a]$, $A_i := \cos\theta_i$, and $B_i := \cos(a - \theta_i)$. Adapting the maximal-norm method of Bang \cite{Bang1951}, Fenchel \cite{Fenchel1951}, Bogn\'ar \cite{Bognar1961}, and Kadets \cite{Kadets2005}, suppose toward a contradiction that $\sum_{i=1}^m h_i < \frac{2}{2 + \cot(a/2)}$. We form a vector $Y = c_0 o + \sum_{i=1}^m t_i u_i$, where $c_0 o$ pulls $Y$ into $B(o,a)$ and the weights $t_i$ push $Y$ past a supporting tangent of each $K_i$.
+
+Suppose first that $t_1,\dots,t_m > 0$ and $c_0 \ge 0$ satisfy
+\begin{equation}\label{eq:strict-ti}
+c_0 = \frac{1}{\sigma}\sum_{i=1}^m t_i B_i,
+\qquad
+t_i > h_i(T + c_0 A_i) \quad (i = 1,\dots,m),
+\end{equation}
+where $T := \sum_{i=1}^m t_i$. Choose one vector $u_i$ from the contact family of each $K_i$ maximizing $|c_0 o + \sum_{i=1}^m t_i u_i|^2$, and set $Y := c_0 o + \sum_{i=1}^m t_i u_i$. For each $i$, put $Y_{-i} := Y - t_i u_i$. Maximality gives $Y_{-i} \cdot u_i \ge Y_{-i} \cdot u_{ij}$ for every $j$; averaging with the balance weights $\lambda_{ij}$ yields $Y_{-i} \cdot u_i \ge 0$, so $Y \cdot u_i \ge t_i > 0$ and $Y \neq 0$.
+
+Set $\hat{Y} := Y/|Y|$. For each $i$, the angle $\phi := \angle(o, u_i)$ lies in $[\frac{\pi}{2} - \theta_i,\, \frac{\pi}{2} + \theta_i]$ since $u_i \perp q_i$ and $\angle(o, q_i) = \theta_i$. Because $0 \le \theta_i \le a \le \pi/2$, we have $\phi - a \in [-\frac{\pi}{2}, \frac{\pi}{2}]$, so
+\begin{equation}\label{eq:cap-margin}
+(\cot a)|\proj_{o^\perp} u_i| - o \cdot u_i
+= \frac{\sin(\phi - a)}{\sin a}
+\;\le\; \frac{\sin(\frac{\pi}{2} + \theta_i - a)}{\sin a}
+= \frac{B_i}{\sigma}.
+\end{equation}
+By the triangle inequality on $\proj_{o^\perp} Y$, \eqref{eq:cap-margin}, and the first equation of \eqref{eq:strict-ti},
+\[
+(\cot a)|\proj_{o^\perp} Y| - Y \cdot o
+\;\le\; \sum_{i=1}^m t_i \frac{B_i}{\sigma} - c_0 = 0,
+\]
+whence $Y \cdot o \ge (\cot a)|\proj_{o^\perp} Y| \ge 0$ and $\hat{Y} \in B(o,a)$.
+
+On the other hand, since $u_i \perp q_i$ and $|u_j| = |q_i| = 1$,
+\[
+Y \cdot q_i = c_0(o \cdot q_i) + \sum_{j \neq i} t_j (u_j \cdot q_i) \;\le\; c_0 A_i + T - t_i.
+\]
+If $Y \cdot q_i \le 0$, then $Y \cdot u_i \ge t_i > 0 \ge k_i(Y \cdot q_i)$. If $Y \cdot q_i > 0$, then the second inequality in \eqref{eq:strict-ti} rearranges via $h_i = k_i/(1 + k_i)$ to $t_i > k_i(T + c_0 A_i - t_i) \ge k_i(Y \cdot q_i)$, so again $Y \cdot u_i > k_i(Y \cdot q_i)$. By \eqref{eq:support-tangent}, $\hat{Y} \notin K_i$ for every $i$, contradicting that $K_1,\dots,K_m$ cover $B(o,a)$.
+
+It remains to produce weights satisfying \eqref{eq:strict-ti}. Define the nonnegative $2 \times 2$ matrix
+\[
+P := \sum_{i=1}^m h_i \begin{pmatrix} 1 \\ B_i/\sqrt{\sigma} \end{pmatrix} \begin{pmatrix} 1 & A_i/\sqrt{\sigma} \end{pmatrix}.
+\]
+The $i$-th rank-$1$ outer product has operator norm $\sqrt{(1 + B_i^2/\sigma)(1 + A_i^2/\sigma)}$. By AM--GM and $\cos^2\theta_i + \cos^2(a - \theta_i) = 1 + \cos a \cos(2\theta_i - a) \le 1 + \cos a$, it is at most
+\[
+1 + \frac{A_i^2 + B_i^2}{2\sigma}
+\;\le\; 1 + \frac{1 + \cos a}{2\sin a}
+= \frac{2 + \cot(a/2)}{2}.
+\]
+Hence $\|P\|_{\mathrm{op}} \le \frac{2 + \cot(a/2)}{2}\sum_{i=1}^m h_i < 1$, so $(I - P)^{-1} = \sum_{\ell=0}^\infty P^\ell$ is entrywise nonnegative. Setting
+\[
+v := (I - P)^{-1} \sum_{i=1}^m \begin{pmatrix} 1 \\ B_i/\sqrt{\sigma} \end{pmatrix} \in (0, \infty) \times [0, \infty),
+\qquad
+t_i := 1 + h_i \begin{pmatrix} 1 & A_i/\sqrt{\sigma} \end{pmatrix} v \;>\; 0,
+\]
+and putting $T := \sum t_i$, $c_0 := \frac{1}{\sigma}\sum t_i B_i$, we have $(T,\, c_0\sqrt{\sigma})^\top = \sum (1,\, B_i/\sqrt{\sigma})^\top + P v = v$. Thus $t_i = 1 + h_i(T + c_0 A_i) > h_i(T + c_0 A_i)$, giving \eqref{eq:strict-ti}.
+\end{proof}
+
+\subsection{Hilbert spheres and the Steinhagen comparison}
+
+To pass from finite sections to $\mathbb{S}(\Hilb)$, we express $\sin r(K)$ via unit inward normals.
+
+\begin{lemma}\label{lem:hilbert-inradius}
+Let $\Hilb$ be a real Hilbert space ($\dim\Hilb \ge 2$), let $C \subseteq \{x \in \Hilb : x \cdot w_0 \ge 0\}$ ($w_0 \in \mathbb{S}(\Hilb)$) be a nonempty norm-closed convex cone, and set $K := C \cap \mathbb{S}(\Hilb)$. With $N := \{w \in \mathbb{S}(\Hilb) : x \cdot w \ge 0 \text{ on } C\}$ and $D := \overline{\conv}(N)$, we have
+\[
+\sin r(K) = \dist(0, D).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $w_0 \in N$, the closed convex set $D$ is nonempty and has a unique point $p \in D$ of minimal norm. By the bipolar theorem, $C = \{x \in \Hilb : x \cdot w \ge 0 \text{ for all } w \in N\}$, so $B(q, r) \subseteq K$ ($r \in [0, \pi/2]$) holds if and only if $q \cdot w \ge \sin r$ for all $w \in N$. For every $q \in \mathbb{S}(\Hilb)$,
+\[
+\inf_{w \in N} (q \cdot w) = \inf_{y \in D} (q \cdot y) \;\le\; q \cdot p \;\le\; |p|,
+\]
+so $\sin r(K) \le |p|$. Conversely, if $p = 0$ then $r(K) = 0$; if $p \neq 0$, the Hilbert projection inequality gives $p \cdot (y - p) \ge 0$ on $D$, so $q := p/|p|$ satisfies $q \cdot w \ge |p|$ for all $w \in N$, giving $B(q, \arcsin|p|) \subseteq K$ and $\sin r(K) \ge |p|$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hilbert-steinhagen}]
+When $\dim\Hilb = 2$ ($\mathbb{S}(\Hilb) = \Sn{1}$), Proposition~\ref{prop:finite-dim-free} ($d=1$) gives~(a), while~(b) follows from subadditivity of arc length since each $K_i$ is a circular arc of length $2r(K_i) \le \pi$ or has empty interior.
+
+Assume now $\dim\Hilb \ge 3$, with $K_i = C_i \cap \mathbb{S}(\Hilb)$ inside $\{x \cdot w_i \ge 0\}$. For $0 < a \le \pi/2$, replace $C_i$ by $C_i \cap \{x \cdot o \ge (\cos a)|x|\}$ and put $w_i := o$, so $r_i = r(K_i \cap B(o,a))$; for $\pi/2 < a \le \pi$, keep $K_i$ unclipped with $r_i := r(K_i)$. Drop empty pieces and let $N_i$ be the unit inward normals of $C_i$.
+
+Fix $\varepsilon > 0$. By Lemma~\ref{lem:hilbert-inradius}, each $i$ admits a finite convex combination $y_i = \sum_{j=1}^{k_i} \alpha_{ij} w_{ij}$ ($w_{ij} \in N_i$) with $|y_i| \le \sin r_i + \varepsilon$. Choose a finite-dimensional subspace $F \subset \Hilb$ ($\dim F \ge 3$) containing $o$, all $w_i$, and all $w_{ij}$. The sections $K_i \cap \mathbb{S}(F)$ cover $B_{\mathbb{S}(F)}(o,a)$. If $B_{\mathbb{S}(F)}(q, b) \subseteq K_i \cap \mathbb{S}(F)$, then $q \cdot w_{ij} \ge \sin b$ for all $j$, so
+\[
+\sin b \;\le\; \sum_{j=1}^{k_i} \alpha_{ij}(q \cdot w_{ij}) = q \cdot y_i \;\le\; |y_i| \;\le\; \sin r_i + \varepsilon.
+\]
+Hence $r_i^{(F)} := r(K_i \cap \mathbb{S}(F))$ obeys $\sin r_i^{(F)} \le \min(1, \sin r_i + \varepsilon)$.
+
+For $0 < a \le \pi/2$, Proposition~\ref{prop:finite-dim-free} on $\mathbb{S}(F)$ gives $\sum \frac{\tan r_i^{(F)}}{1 + \tan r_i^{(F)}} \ge \frac{2}{2 + \cot(a/2)}$. For $\pi/2 \le a \le \pi$, dropping empty-interior sections in $\mathbb{S}(F)$ and applying Bezdek--Schneider \cite[Theorem~1]{BezdekSchneider2010} on $\mathbb{S}(F)$ gives $\sum r_i^{(F)} \ge a$. Letting $\varepsilon \to 0^+$ yields both~(a) and~(b).
+
+For~(c), recall $B(a) = \frac{2}{2 + \cot(a/2)}$. With $t = \tan(a/2) \in (0, 1]$, we have $B(a) = \frac{2t}{1 + 2t}$ and $B'(a) = \frac{1 + t^2}{(1 + 2t)^2}$, whose $t$-derivative is $\frac{2(t - 2)}{(1 + 2t)^3} < 0$. Thus $B$ is strictly concave on $(0, \pi/2]$ with $B(0) = 0$, so $B(a)/a$ decreases strictly to $B(\pi/2)/(\pi/2) = 4/(3\pi) > 0.4244$. For every $d \ge 6$, we have $c_d \ge \sqrt{d} \ge \sqrt{6}$ (since $(d+1)^2/(d+2) > d$), so $1/c_d \le 1/\sqrt{6} < 0.4083$, and part~(a) gives
+\[
+\frac{1}{a}\sum_{i=1}^m r_i \;\ge\; \frac{B(a)}{a} \;\ge\; \frac{4}{3\pi} \;>\; \frac{1}{\sqrt{6}} + \frac{1}{100} \;\ge\; \frac{1}{c_d} + \frac{1}{100}.
+\]
+For $d = 4, 5$, we pair part~(a) with Bezdek and Schneider's volume bound \cite[Theorem~2]{BezdekSchneider2010}, $\Vol_d(K_i) \le (\Vol_d(\Sd)/\pi)\, r_i$, summed over the cover:
+\[
+\frac{1}{a}\sum_{i=1}^m r_i \;\ge\; R_d(a) := \frac{\pi}{a}\,\frac{\int_0^a \sin^{d-1} x\, dx}{\int_0^\pi \sin^{d-1} x\, dx}.
+\]
+Since $\sin^{d-1} x$ increases on $(0, \pi/2)$, its average increases as well, so $R_d(a)$ is strictly increasing on $(0, \pi/2]$. As in Figure~\ref{fig:lower-bounds}, both $B(a)/a$ and $R_d(a)$ exceed $1/c_d + 1/100$ at $a_0 = 7\pi/20$ ($d = 4$) and $a_1 = 2\pi/5$ ($d = 5$); see Appendix~\ref{app:steinhagen-numerics}.
+\end{proof}
+
+% ==============================================================================
+% SECTION 6: DISCUSSION
+% ==============================================================================
+\section{Discussion}\label{sec:discussion}
+
+After Theorem~\ref{thm:s2s3}, $\Sn{4}$ is the smallest dimension where the cap covering problem remains open. In our proof, $d = 3$ is special because $-\frac{d-3}{1+s}$ drops out of \eqref{eq:higher-d-proj}, leaving a lower bound on $\int_K s\, d\mu_K$ independent of the $2$-plane $E$.
+
+In the first preprint version of this paper, we left open the equality cases of Theorems~\ref{thm:s2s3} and \ref{thm:s3-ball} for $0 < a < \pi/2$. That question was soon settled independently by A.~Kravatskiy \cite{Kravatskiy2026} (whose note states that OpenAI Dot developed the proof) and Z.~He \cite{He2026}. Tracking equality through Lemmas~\ref{lem:slice-density} and \ref{lem:rearrangement} and working in gnomonic coordinates, both show that a closed spherically convex set $K \subseteq B(o,a) \subset \Sn{3}$ of positive volume has $r(K) = M(K)$ if and only if it is a full angular slice
+\[
+B(o,a) \cap \left\{X \in \Sn{3} : l \le \arctan\!\frac{X \cdot u}{X \cdot o} \le h\right\}
+\qquad (u \in o^\perp \cap \Sn{3},\; -a \le l < h \le a).
+\]
+On $\Sn{2}$ and $\Sn{3}$ ($0 < a < \pi/2$), equality $\sum_{i=1}^m r(K_i \cap B(o,a)) = a$ holds if and only if, once zero-inradius pieces are dropped, the clipped pieces cut $B(o,a)$ into consecutive full slices along one direction $u$; equality in $\sum r(K_i) = a$ also requires $r(K_i) = r(K_i \cap B(o,a))$ for every $i$. We thank both authors for resolving this question.
+
+\goodbreak\smallskip\noindent We close with three open problems.\nopagebreak[4]
+
+\begin{conjecture}[Akopyan--Karasev \cite{AkopyanKarasev2012}; Bezdek \cite{Bezdek2013}; Hilbert-sphere extension]\label{conj:higher-d}
+For every $d \ge 4$ (and every real Hilbert sphere $\mathbb{S}(\Hilb)$) and every $0 < a < \pi/2$, every finite covering of $B(o,a)$ by closed spherically convex sets $K_1,\dots,K_m$ satisfies
+\[
+\sum_{i=1}^m r\bigl(K_i \cap B(o,a)\bigr) \;\ge\; a.
+\]
+\end{conjecture}
+
+By Remark~\ref{rem:descent} and the finite-section argument in Section~\ref{sec:hilbert}, proving Conjecture~\ref{conj:higher-d} in infinitely many dimensions would settle every finite dimension and every real Hilbert sphere.
+
+\begin{conjecture}\label{conj:dim-free}
+There exists a continuous function $\psi : (0, \pi/2] \to (0, 1]$ with $\lim_{a \to 0^+} \psi(a) = 1$ and $\psi(\pi/2) = 1$ such that, for every real Hilbert space $\Hilb$ ($\dim \Hilb \ge 2$), every $a \in (0, \pi/2]$, and every finite covering of $B(o,a) \subset \mathbb{S}(\Hilb)$ by closed spherically convex sets $K_1,\dots,K_m$,
+\[
+\frac{1}{a}\sum_{i=1}^m r(K_i \cap B(o,a)) \;\ge\; \psi(a).
+\]
+\end{conjecture}
+
+In Theorem~\ref{thm:hilbert-steinhagen}(a), $B(a)/a$ approaches $1$ as $a \to 0^+$ (recovering Kadets \cite{Kadets2005}), yet drops to $4/(3\pi) \approx 0.4244$ at $a = \pi/2$, where Theorem~\ref{thm:hilbert-steinhagen}(b) already gives $1$. Even a bound with $\min \psi > 1/2$ would be real progress on Conjecture~\ref{conj:higher-d}.
+
+\begin{question}\label{q:hilbert-eq}
+For fixed $0 < a < \pi/2$ on an infinite-dimensional real Hilbert sphere $\mathbb{S}(\Hilb)$, what is the best constant $c(a)$ such that every finite covering of $B(o,a)$ by closed spherically convex sets satisfies $\sum_{i=1}^m r(K_i \cap B(o,a)) \ge c(a)$? In particular, is $c(a) > B(a)$ strictly for every $a \in (0, \pi/2)$?
+\end{question}
+
+% ==============================================================================
+% APPENDIX A: ELEMENTARY BOUNDS FOR d = 4 AND d = 5
+% ==============================================================================
+\appendix
+\section{Elementary bounds for \texorpdfstring{$d=4$}{d=4} and \texorpdfstring{$d=5$}{d=5}}\label{app:steinhagen-numerics}
+
+By Section~\ref{sec:hilbert}, $\frac{1}{a}\sum r_i \ge \max\{B(a)/a,\, R_d(a)\}$, where $B(a)/a$ decreases and $R_d(a)$ increases on $(0, \pi/2]$.
+
+For $d = 4$, we have $1/c_4 + 1/100 = \sqrt{6}/5 + 0.01 < 0.49 + 0.01 = 1/2$, so we split at $a_0 := 7\pi/20$. Since $3\pi/20 < 0.4713$, the alternating sine series gives
+\[
+c := \cos a_0 = \sin\!\left(\frac{3\pi}{20}\right) \;<\; 0.4713 - \frac{0.4713^3}{6} + \frac{0.4713^5}{120} \;<\; 0.455 \;<\; \frac{203}{445}.
+\]
+Because $(1 - 203/445)/(1 + 203/445) = (11/18)^2$, we get $\tan(a_0/2) = \sqrt{(1-c)/(1+c)} > 11/18$, hence
+\[
+\frac{B(a_0)}{a_0} \;>\; \frac{2}{a_0(2 + 18/11)} = \frac{11/20}{7\pi/20} = \frac{11}{7\pi} \;>\; \frac{1}{2}.
+\]
+For $R_4(a_0)$, the cap volume fraction $(2 - 3c + c^3)/4$ decreases in $c \in [0, 1]$, so $c < 0.455$ gives $(2 - 3c + c^3)/4 > 7/40$ and $R_4(a_0) > \frac{\pi}{7\pi/20}\cdot\frac{7}{40} = \frac{1}{2}$. By monotonicity, $\max\{B(a)/a,\, R_4(a)\} > 1/2$ on $(0, \pi/2]$.
+
+For $d = 5$, we have $1/c_5 + 1/100 = 1/\sqrt{5} + 0.01 < 0.46$, and we split at $a_1 := 2\pi/5$. From $\pi/5 > 0.6283$, the tangent series gives $\tan(\pi/5) > \pi/5 + (\pi/5)^3/3 > 0.70$, so $\cot(\pi/5) < 10/7$ and
+\[
+\frac{B(a_1)}{a_1} \;>\; \frac{2}{(2\pi/5)(2 + 10/7)} = \frac{35}{24\pi} \;>\; 0.46.
+\]
+Finally, $\int_0^\pi \sin^4 x\, dx = 3\pi/8$ and $\int_{a_1}^{\pi/2} \sin^4 x\, dx \le \pi/10$, so the cap volume fraction at $a_1$ is at least $\frac{1}{2} - \frac{\pi/10}{3\pi/8} = \frac{7}{30}$, giving $R_5(a_1) \ge \frac{\pi}{2\pi/5}\cdot\frac{7}{30} = \frac{7}{12} > 0.46$. Hence $\max\{B(a)/a,\, R_5(a)\} > 0.46$ on $(0, \pi/2]$.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.5pt plus 0.3pt}
+
+\bibitem{AkopyanKarasev2012}
+A.~Akopyan and R.~Karasev, \emph{Kadets-type theorems for partitions of a convex body}, Discrete Comput.\ Geom.\ \textbf{48} (2012), no.~3, 766--776.
+
+\bibitem{Ball1991}
+K.~Ball, \emph{The plank problem for symmetric bodies}, Invent.\ Math.\ \textbf{104} (1991), 535--543.
+
+\bibitem{Bang1950}
+T.~Bang, \emph{On covering by parallel-strips}, Mat.\ Tidsskr.\ B \textbf{1950} (1950), 49--53.
+
+\bibitem{Bang1951}
+T.~Bang, \emph{A solution of the ``plank problem''}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{2} (1951), 990--993.
+
+\bibitem{ABezdek2007}
+A.~Bezdek, \emph{On a generalization of Tarski's plank problem}, Discrete Comput.\ Geom.\ \textbf{38} (2007), 189--200.
+
+\bibitem{Bezdek2010}
+K.~Bezdek, \emph{Classical Topics in Discrete Geometry}, CMS Books in Mathematics, Springer, New York, 2010.
+
+\bibitem{Bezdek2013}
+K.~Bezdek, \emph{Lectures on Sphere Arrangements---the Discrete Geometric Side}, Fields Institute Monographs, vol.~32, Springer, New York, 2013.
+
+\bibitem{BezdekLangi2024}
+K.~Bezdek and Z.~L\'angi, \emph{On separability in discrete geometry}, arXiv:2407.20169 (2024; revised 2025), to appear in \emph{Discrete Geometry and Convexity}, Bolyai Soc.\ Math.\ Stud., Springer.
+
+\bibitem{BezdekSchneider2010}
+K.~Bezdek and R.~Schneider, \emph{Covering large balls with convex sets in spherical space}, Beitr\"age Algebra Geom.\ \textbf{51} (2010), no.~1, 229--235.
+
+\bibitem{Bognar1961}
+M.~Bogn\'ar, \emph{On W.~Fenchel's solution of the plank problem}, Acta Math.\ Acad.\ Sci.\ Hungar.\ \textbf{12} (1961), 269--270.
+
+\bibitem{Borell1975}
+C.~Borell, \emph{Convex set functions in $d$-space}, Period.\ Math.\ Hungar.\ \textbf{6} (1975), no.~2, 111--136.
+
+\bibitem{BrascampLieb1976}
+H.~J.~Brascamp and E.~H.~Lieb, \emph{On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation}, J.\ Funct.\ Anal.\ \textbf{22} (1976), no.~4, 366--389.
+
+\bibitem{BrassMoserPach2005}
+P.~Brass, W.~Moser, and J.~Pach, \emph{Research Problems in Discrete Geometry}, Springer, New York, 2005.
+
+\bibitem{Colesanti2008}
+A.~Colesanti, \emph{From the Brunn--Minkowski inequality to a class of Poincar\'e-type inequalities}, Commun.\ Contemp.\ Math.\ \textbf{10} (2008), no.~5, 765--772.
+
+\bibitem{FejesToth1973}
+L.~Fejes T\'oth, \emph{Exploring a planet}, Amer.\ Math.\ Monthly \textbf{80} (1973), 1043--1044.
+
+\bibitem{Fenchel1951}
+W.~Fenchel, \emph{On Th.~Bang's solution of the plank problem}, Mat.\ Tidsskr.\ B \textbf{1951} (1951), 49--51.
+
+\bibitem{GlazyrinKarasevPolyanskii2023}
+A.~Glazyrin, R.~Karasev, and A.~Polyanskii, \emph{Covering by planks and avoiding zeros of polynomials}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2023} (2023), no.~13, 11684--11700.
+
+\bibitem{Goel2026exp}
+D.~Goel, \emph{Expanded Version of ``Bezdek's (2013) Spherical Cap Covering Inequality Holds on the 2- and 3-Sphere''}, preprint, December 2026, \url{https://hexagonmath.org/2612.00531} (\href{https://doi.org/10.5281/zenodo.24866573}{doi:10.5281/zenodo.24866573}).
+
+\bibitem{He2026}
+Z.~He, \emph{Equality in strictly subhemispherical cap covering inequalities}, preprint, December 2026, \url{https://worldresearchstate.com/research/papers/WRS-P004625/v/1/}
+
+\bibitem{JiangPolyanskii2017}
+Z.~Jiang and A.~Polyanskii, \emph{Proof of L\'aszl\'o Fejes T\'oth's zone conjecture}, Geom.\ Funct.\ Anal.\ \textbf{27} (2017), no.~6, 1367--1377.
+
+\bibitem{Kadets2005}
+V.~Kadets, \emph{Coverings by convex bodies and inscribed balls}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{133} (2005), no.~5, 1491--1495.
+
+\bibitem{KolesnikovMilman2018}
+A.~V.~Kolesnikov and E.~Milman, \emph{Poincar\'e and Brunn--Minkowski inequalities on the boundary of weighted Riemannian manifolds}, Amer.\ J.\ Math.\ \textbf{140} (2018), no.~5, 1147--1185.
+
+\bibitem{Kravatskiy2026}
+A.~Kravatskiy, \emph{Equality in the sharp spherical cap-covering bound}, note, December 7, 2026, \url{https://mathnotslop.github.io/notes/goel-cap-cover-equality/}
+
+\bibitem{OrtegaMoreno2021}
+O.~Ortega-Moreno, \emph{An optimal plank theorem}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{149} (2021), no.~3, 1225--1237.
+
+\bibitem{Polyanskii2021}
+A.~Polyanskii, \emph{A cap covering theorem}, Combinatorica \textbf{41} (2021), no.~5, 695--702.
+
+\bibitem{Steinhagen1922}
+P.~Steinhagen, \emph{\"Uber die gr\"o\ss te Kugel in einer konvexen Punktmenge}, Abh.\ Math.\ Sem.\ Univ.\ Hamburg \textbf{1} (1922), 15--26.
+
+\bibitem{Zhao2022}
+Y.~Zhao, \emph{Exploring a planet, revisited}, Amer.\ Math.\ Monthly \textbf{129} (2022), no.~7, 678--680.
+
+\end{thebibliography}
+}
+
+\end{document}
